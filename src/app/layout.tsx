@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bodoni_Moda, Hanken_Grotesk } from "next/font/google";
+import { Cormorant_Garamond, Hanken_Grotesk } from "next/font/google";
 import "./globals.css";
 import { siteConfig, themeColor } from "@/lib/site-config";
 import { ogImage, ogImageUrl } from "@/lib/seo";
@@ -7,16 +7,16 @@ import { Analytics } from "@/components/seo/analytics";
 import { CookieConsent } from "@/components/seo/cookie-consent";
 import { SkipLink } from "@/components/seo/skip-link";
 
-// Única família display e única sans do site (DESIGN.md 2.2).
-// Orçamento: <= 150 kB, 3 arquivos (romano + itálico da Bodoni e a Hanken variável).
-const display = Bodoni_Moda({
+// Única família display e única sans do site (redesenho 2026-12).
+// Títulos em Cormorant Garamond, a serifa recomendada pelo manual de identidade da Dra. Ana
+// (Bodoni Moda saiu). Pesos 500 e 600, romano e itálico; a Hanken Grotesk segue no texto.
+const display = Cormorant_Garamond({
   subsets: ["latin"],
+  weight: ["500", "600"],
   style: ["normal", "italic"],
-  axes: ["opsz"], // eixo óptico 6..96; peso variável (omitimos "weight")
   display: "swap",
   variable: "--font-display",
-  // Sem "Bodoni 72": o next/font não coloca aspas e o nome com número invalida a declaração inteira.
-  fallback: ["Didot", "Georgia", "serif"],
+  fallback: ["Georgia", "Times New Roman", "serif"],
 });
 
 const sans = Hanken_Grotesk({

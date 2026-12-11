@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { localeTexto } from "@/lib/site-config";
+import { localeTexto, siteConfig } from "@/lib/site-config";
 import {
   breadcrumbSchema,
   buildMetadata,
@@ -13,19 +13,17 @@ import { waMessages } from "@/lib/whatsapp";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Container } from "@/components/ui/container";
 import { ArrowIcon } from "@/components/ui/icons";
-import { IndexList } from "@/components/ui/index-list";
 import { Section } from "@/components/ui/section";
 import { TrackedLink } from "@/components/ui/tracked-link";
 import { WhatsAppCTA } from "@/components/ui/cta";
+import { PageHero } from "@/components/sections/page-hero";
 import { BreathingGuide } from "@/components/sections/breathing-guide";
 import { FAQSection } from "@/components/sections/faq-section";
 import { CTASection } from "@/components/sections/cta-section";
-import { ApoioAneis } from "@/components/sections/apoio-aneis";
 import { ApoioCabeca } from "@/components/sections/apoio-cabeca";
+import { ApoioCartoes } from "@/components/sections/apoio-cartoes";
+import { ApoioPassos } from "@/components/sections/apoio-passos";
 import { ApoioDeclaracao } from "@/components/sections/apoio-declaracao";
-import { ApoioDuas } from "@/components/sections/apoio-duas";
-import { ApoioHero } from "@/components/sections/apoio-hero";
-import { ApoioSentimentos } from "@/components/sections/apoio-sentimentos";
 import { ApoioAutoria } from "@/components/sections/apoio-autoria";
 
 const PATH = "/medo-de-dentista";
@@ -118,9 +116,9 @@ const pageSchema = medicalWebPageSchema({
 });
 
 /**
- * /medo-de-dentista (DESIGN.md 5.10): osso (abertura com os anéis do guia) · papel (sentimentos) ·
- * noite #respirar (guia de respiração) · papel (como tornamos mais leve) · osso (o primeiro passo
- * é só uma conversa) · papel (dúvidas) · osso (fecho com waMessages.fear).
+ * /medo-de-dentista (briefing 7.2): salvia (abertura calma com retrato) · osso (sentimentos em cartões) ·
+ * noite #respirar (guia de respiração) · salvia (como tornamos mais leve) · osso (o primeiro passo é só
+ * uma conversa) · papel (dúvidas) · osso (fecho com waMessages.fear) · papel (autoria).
  */
 export default function MedoDeDentistaPage() {
   return (
@@ -136,14 +134,10 @@ export default function MedoDeDentistaPage() {
         ]}
       />
 
-      <ApoioHero
+      <PageHero
+        tone="salvia"
         kicker="Acolhimento"
-        title={
-          <>
-            <span className="block">Sente medo de ir ao dentista?</span>{" "}
-            <span className="block">Você não está só.</span>
-          </>
-        }
+        title="Sente medo de ir ao dentista? Você não está só."
         lede="O medo do dentista é mais comum do que parece, e não é motivo de vergonha. Aqui, o atendimento começa pela escuta e segue no seu ritmo, com explicação clara e foco no seu conforto a cada etapa."
         breadcrumbs={[{ name: "Início", href: "/" }, { name: "Medo de dentista" }]}
         actions={
@@ -159,11 +153,16 @@ export default function MedoDeDentistaPage() {
             </TrackedLink>
           </>
         }
-        mobileMark={<ApoioAneis mini />}
-        aside={<ApoioAneis />}
+        figure={{
+          src: "/dra-ana-retrato.jpg",
+          alt: `${siteConfig.doctorName}, cirurgiã-dentista, sorrindo, de jaleco branco`,
+          width: 600,
+          height: 800,
+          caption: `${siteConfig.doctorName} · ${siteConfig.cro}`,
+        }}
       />
 
-      <Section tone="papel" id="sentimentos" aria-labelledby="sentimentos-titulo">
+      <Section tone="osso" id="sentimentos" aria-labelledby="sentimentos-titulo">
         <Container>
           <ApoioCabeca
             id="sentimentos-titulo"
@@ -173,9 +172,7 @@ export default function MedoDeDentistaPage() {
             Se algo aqui soa familiar, saiba que é absolutamente compreensível, e que existe um
             caminho mais leve para cuidar da sua saúde bucal.
           </ApoioCabeca>
-          <div className="mt-12">
-            <ApoioSentimentos items={feelings} fecho="Você pode começar por uma conversa." />
-          </div>
+          <ApoioCartoes items={feelings} colunas={3} fecho="Você pode começar por uma conversa." />
         </Container>
       </Section>
 
@@ -183,29 +180,23 @@ export default function MedoDeDentistaPage() {
         <BreathingGuide />
       </Section>
 
-      <Section tone="papel" id="mais-leve" aria-labelledby="mais-leve-titulo">
+      <Section tone="salvia" id="mais-leve" aria-labelledby="mais-leve-titulo">
         <Container>
-          <ApoioDuas
-            esquerda={
-              <ApoioCabeca
-                id="mais-leve-titulo"
-                empilhar
-                kicker="Cuidado humanizado"
-                title="Como tornamos a experiência mais leve"
-              >
-                Cada detalhe do atendimento é pensado para devolver a você a sensação de confiança e
-                controle. O cuidado é construído junto, no seu tempo.
-              </ApoioCabeca>
-            }
-            direita={<IndexList variant="passos" items={care} />}
-          />
+          <ApoioCabeca
+            id="mais-leve-titulo"
+            kicker="Cuidado humanizado"
+            title="Como tornamos a experiência mais leve"
+          >
+            Cada detalhe do atendimento é pensado para devolver a você a sensação de confiança e
+            controle. O cuidado é construído junto, no seu tempo.
+          </ApoioCabeca>
+          <ApoioPassos items={care} />
         </Container>
       </Section>
 
       <ApoioDeclaracao
         id="primeiro-passo"
         tone="osso"
-        size="d3"
         kicker="Sem pressão"
         title="O primeiro passo é só uma conversa"
         actions={

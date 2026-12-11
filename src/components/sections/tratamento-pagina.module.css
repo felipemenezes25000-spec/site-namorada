@@ -1,0 +1,337 @@
+/* Página de tratamento (redesenho 2026-12): cartões leves, grades 5/7 e 7/5, um detalhe dourado por bloco. */
+.head {
+  min-width: 0;
+  max-width: 46rem;
+}
+.title {
+  margin: var(--s-4) 0 0;
+  text-wrap: balance;
+}
+.intro {
+  max-width: 38rem;
+  margin: var(--s-4) 0 0;
+  color: var(--fg-2);
+}
+
+/* ---- "O que é" + fatos rápidos ---- */
+.resumo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-6) var(--gap);
+}
+.resumoTexto {
+  min-width: 0;
+}
+.lead {
+  max-width: 40rem;
+  margin: var(--s-4) 0 0;
+}
+.corpo {
+  max-width: 40rem;
+  margin: var(--s-4) 0 0;
+}
+.fatos {
+  align-self: start;
+  min-width: 0;
+  margin: 0;
+  padding: var(--s-5);
+  border: 1px solid var(--borda);
+  border-radius: var(--r-md);
+  background: var(--superficie);
+}
+.fatosTitulo {
+  margin: 0 0 var(--s-3);
+}
+.fato {
+  padding: var(--s-3) 0;
+  border-top: 1px solid var(--borda);
+}
+.fato:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+.fatoK {
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  color: var(--fg-2);
+}
+.fatoV {
+  margin: var(--s-1) 0 0;
+  font-weight: 500;
+  color: var(--head);
+}
+.fatosNota {
+  margin: var(--s-3) 0 0;
+  color: var(--fg-2);
+}
+
+/* ---- listas em cartões (para quem, o que encontra, cuidados) ---- */
+.duas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-5);
+  margin-top: var(--s-6);
+}
+.cartao {
+  min-width: 0;
+  padding: var(--s-5);
+  border: 1px solid var(--borda);
+  border-radius: var(--r-md);
+  background: var(--superficie);
+}
+.cartaoTitulo {
+  margin: 0;
+}
+.lista {
+  display: grid;
+  gap: var(--s-3);
+  margin: var(--s-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.lista > li {
+  position: relative;
+  min-width: 0;
+  padding-left: var(--s-5);
+}
+.lista > li::before {
+  content: "";
+  position: absolute;
+  top: 0.7em;
+  left: 0;
+  width: 0.75rem;
+  height: 1px;
+  background: var(--ouro);
+}
+.forte {
+  font-weight: 600;
+  color: var(--head);
+}
+
+/* ---- etapas ---- */
+.etapas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-4);
+  margin: var(--s-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.etapa {
+  min-width: 0;
+  padding: var(--s-5);
+  border: 1px solid var(--borda);
+  border-radius: var(--r-md);
+  background: var(--superficie);
+}
+.etapaNum {
+  display: block;
+  font-family: var(--font-display-hy), Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.75rem;
+  line-height: 1;
+  color: var(--ouro-tinta);
+  font-variant-numeric: lining-nums;
+}
+.etapaTitulo {
+  margin: var(--s-3) 0 0;
+}
+.etapaTexto {
+  margin: var(--s-2) 0 0;
+}
+.etapasFim {
+  margin-top: var(--s-5);
+}
+
+/* ---- limites e cuidados ---- */
+.limite {
+  max-width: 40rem;
+  margin: var(--s-4) 0 0;
+}
+.grupos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-4);
+  margin-top: var(--s-6);
+}
+.alerta {
+  margin: var(--s-3) 0 0;
+  color: var(--fg-2);
+}
+.sinaisAcoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-5);
+  margin-top: var(--s-4);
+}
+.sinaisNota {
+  margin: var(--s-4) 0 0;
+  color: var(--fg-2);
+}
+.urgencia {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 44px;
+}
+
+/* ---- valores e onde fica ---- */
+.antes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-5);
+}
+.antesTitulo {
+  margin: 0;
+}
+.antesTexto {
+  margin: var(--s-3) 0 0;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-5);
+  margin: var(--s-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 44px;
+}
+.endereco {
+  display: grid;
+  gap: var(--s-1);
+  margin: var(--s-4) 0 0;
+  font-style: normal;
+}
+.rua {
+  font-weight: 500;
+  color: var(--head);
+}
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-5);
+  margin-top: var(--s-4);
+}
+
+/* ---- relacionados ---- */
+.rel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-4);
+  margin: var(--s-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.relItem {
+  min-width: 0;
+}
+.relLink {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--s-5);
+  border: 1px solid var(--borda);
+  border-radius: var(--r-md);
+  background: var(--superficie);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    border-color var(--d-toque) var(--ease-toque),
+    box-shadow var(--d-base) var(--ease-toque),
+    transform var(--d-base) var(--ease-toque);
+}
+.relNome {
+  display: block;
+  color: var(--head);
+}
+.relTexto {
+  display: block;
+  margin-top: var(--s-2);
+  flex: 1 1 auto;
+  color: var(--fg-2);
+}
+.relMais {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin-top: var(--s-4);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--head);
+}
+.relMais svg {
+  width: 18px;
+  height: 18px;
+  transition: transform var(--d-toque) var(--ease-toque);
+}
+@media (hover: hover) {
+  .relLink:hover {
+    border-color: var(--ouro);
+    box-shadow: var(--sombra-suave);
+    transform: translateY(-2px);
+  }
+  .relLink:hover .relMais svg {
+    transform: translateX(3px);
+  }
+}
+.relLink:focus-visible {
+  outline-offset: 3px;
+}
+.todos {
+  margin: var(--s-5) 0 0;
+}
+.rodape {
+  margin-top: var(--s-7);
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--borda);
+}
+.aviso {
+  max-width: 44rem;
+  margin: 0;
+  color: var(--fg);
+}
+.autoria {
+  margin-top: var(--s-3);
+  color: var(--fg-2);
+}
+
+@media (min-width: 760px) {
+  .resumo {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: clamp(2rem, 5vw, 6rem);
+  }
+  .duas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .etapas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grupos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .antes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rel {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  .etapas {
+    grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .relLink,
+  .relLink:hover {
+    transform: none;
+  }
+}

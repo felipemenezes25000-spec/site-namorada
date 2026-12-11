@@ -15,21 +15,23 @@ export function NavLinks() {
   return (
     <nav aria-label="Principal" className="hdr-nav">
       <ul className="m-0 flex list-none items-center p-0">
-        {mainNav.map((item) => {
-          const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
-          return (
-            <li key={item.href}>
-              <Link
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-                className={cn("nav-link", item.destaque && "nav-link--destaque")}
-              >
-                {item.destaque && <span className="nav-dia" aria-hidden="true" />}
-                {item.label}
-              </Link>
-            </li>
-          );
-        })}
+        {mainNav
+          .filter((item) => !item.soMenu)
+          .map((item) => {
+            const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+            return (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={cn("nav-link", item.destaque && "nav-link--destaque")}
+                >
+                  {item.destaque && <span className="nav-dia" aria-hidden="true" />}
+                  {item.label}
+                </Link>
+              </li>
+            );
+          })}
       </ul>
     </nav>
   );

@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { Section } from "@/components/ui/section";
 import { Container } from "@/components/ui/container";
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { DisplayHeading } from "@/components/ui/display-heading";
 import { Button } from "@/components/ui/button";
 import { WhatsAppCTA } from "@/components/ui/cta";
@@ -10,7 +11,7 @@ import { Logo, Symbol } from "@/components/brand/logo";
 import { waMessages } from "@/lib/whatsapp";
 
 /**
- * Erro inesperado (DESIGN.md 5.13): mesmo molde do 404, com chamada para o
+ * Erro inesperado (redesenho 2026-12): mesmo molde do 404, com chamada para o
  * WhatsApp. Fica fora do cabeçalho e do rodapé do site de propósito: se o erro
  * veio da moldura, a página precisa continuar de pé sozinha.
  */
@@ -32,7 +33,8 @@ export default function Error({
           <Logo />
           <div className="grid12 items-center py-16 tab:py-24">
             <div className="min-w-0 tab:col-span-7">
-              <DisplayHeading level={1} size="d1i">
+              <Eyebrow>Erro inesperado</Eyebrow>
+              <DisplayHeading level={1} size="d1i" className="mt-4">
                 Algo não saiu como esperado
               </DisplayHeading>
               <p className="t-lead mt-6 max-w-leitura">
@@ -62,7 +64,9 @@ export default function Error({
               </p>
             </div>
             <div className="hidden tab:col-span-5 tab:block">
-              <Symbol size={340} className="ml-auto h-auto w-full max-w-[340px]" />
+              <div aria-hidden="true" className="rounded-[var(--r-lg)] bg-[var(--salvia)] p-10">
+                <Symbol size={300} className="mx-auto h-auto w-full max-w-[300px]" />
+              </div>
             </div>
           </div>
         </Container>

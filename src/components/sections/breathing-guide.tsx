@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { buttonClasses } from "@/components/ui/button";
 import { WhatsAppCTA } from "@/components/ui/cta";
 import { Container } from "@/components/ui/container";
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { Monogram } from "@/components/brand/logo";
 import styles from "./breathing-guide.module.css";
 
@@ -168,7 +169,7 @@ export function BreathingGuide({
       <Container>
         <div className="grid12">
           <div className={styles.head}>
-            <p className="t-kicker">{kicker}</p>
+            <Eyebrow>{kicker}</Eyebrow>
             <h2 id={headingId} className={cn("t-d2", styles.title)}>
               {title}
             </h2>

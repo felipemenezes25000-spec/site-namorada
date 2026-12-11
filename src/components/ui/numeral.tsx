@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * Numeral em Bodoni itálica (DESIGN.md 3.3). `xl` é decorativo (cor ouro,
- * aria-hidden) e nunca carrega informação sozinho.
+ * Numeral de sequência em Cormorant itálica. O tamanho `xl` (numeral gigante decorativo) saiu do design
+ * no redesenho 2026-12: não renderiza nada. `lg` é um numeral discreto.
  */
 export function Numeral({
   children,
@@ -16,7 +16,8 @@ export function Numeral({
   decorative?: boolean;
   className?: string;
 }) {
-  const deco = decorative ?? size === "xl";
+  if (size === "xl") return null;
+  const deco = decorative ?? false;
   return (
     <span
       aria-hidden={deco || undefined}
@@ -25,7 +26,6 @@ export function Numeral({
         size === "sm" && "num-sm",
         size === "md" && "num-md",
         size === "lg" && "num-lg",
-        size === "xl" && "num-xl",
         className,
       )}
     >

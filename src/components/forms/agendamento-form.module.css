@@ -1,35 +1,22 @@
-/* Formulário de agendamento: sem caixa. Um fio vertical de 1px liga os três blocos (o essencial, o
-   opcional, o envio), cada um marcado por um losango, como o trilho da home em miniatura. Só tokens
-   (escala --s-*); sobram apenas os hairlines de 1px e a geometria do losango (8px + hairline). */
+/* Formulário de agendamento (redesenho 2026-12): o cartão leve (borda, raio e fundo) vem do contêiner
+   da página; aqui os três blocos (o essencial, o opcional, o envio) são separados por fios finos, sem
+   trilho e sem losangos. Só tokens da escala --s-*; sobram apenas os hairlines de 1px. */
 
 .form {
-  --fio-pad: var(--s-5);
   position: relative;
   display: grid;
-  gap: var(--s-7);
+  gap: var(--s-6);
   min-width: 0;
-  padding-left: var(--fio-pad);
-  border-left: 1px solid var(--rule);
 }
 
 .etapa {
   position: relative;
   min-width: 0;
 }
-/* losango do bloco, centrado no fio */
-.etapa::before {
-  content: "";
-  position: absolute;
-  left: calc(-1 * var(--fio-pad) - var(--s-1) - 1px);
-  top: var(--s-2);
-  width: calc(var(--s-2) + 1px);
-  height: calc(var(--s-2) + 1px);
-  border: 1px solid var(--accent);
-  background: var(--bg);
-  transform: rotate(45deg);
-}
-.etapaFim::before {
-  background: var(--accent);
+/* o bloco de envio vem depois de um fio fino */
+.etapaFim {
+  padding-top: var(--s-6);
+  border-top: 1px solid var(--borda);
 }
 
 .fieldset {
@@ -226,9 +213,6 @@
 }
 
 @media (min-width: 760px) {
-  .form {
-    --fio-pad: var(--s-6);
-  }
   .par {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: var(--gap);
@@ -240,26 +224,5 @@
   .submit {
     width: auto;
     min-width: 21rem;
-  }
-}
-
-@media (min-width: 1100px) {
-  /* O fio mora na calha de 56px do gutter: rótulos e campos ficam no mesmo eixo do título. */
-  .form {
-    --fio-pad: 0px;
-    padding-left: 0;
-    border-left: 0;
-  }
-  .form::after {
-    content: "";
-    position: absolute;
-    left: calc(-1 * (var(--s-5) + var(--s-1)));
-    top: calc(-1 * (var(--s-5) + var(--s-6)));
-    bottom: 0;
-    width: 1px;
-    background: var(--rule);
-  }
-  .etapa::before {
-    left: calc(-1 * var(--s-6) - 0.5px);
   }
 }

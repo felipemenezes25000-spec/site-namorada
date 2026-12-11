@@ -1,4 +1,4 @@
-import { dentistSchema, websiteSchema } from "@/lib/seo";
+import { dentistSchema, personSchema, websiteSchema } from "@/lib/seo";
 import { SiteShell } from "@/components/layout/site-shell";
 import { JsonLd } from "@/components/seo/json-ld";
 
@@ -10,7 +10,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 export default function SiteLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <>
-      <JsonLd data={[dentistSchema(), websiteSchema()]} />
+      <JsonLd data={[dentistSchema(), personSchema(), websiteSchema()]} />
       <SiteShell>{children}</SiteShell>
     </>
   );

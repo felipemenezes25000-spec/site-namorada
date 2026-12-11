@@ -6,27 +6,26 @@ import { ButtonLink } from "@/components/ui/button";
 import { MapCTA } from "@/components/ui/cta";
 import { MapFacade } from "@/components/ui/map-facade";
 import { ArrowIcon } from "@/components/ui/icons";
-import { FioRule } from "@/components/brand/fio-rule";
 import { EnderecoLinha } from "./contato-endereco";
 import styles from "./sobre-sections.module.css";
 
 /** "Freguesia do Ó" nunca deixa o "Ó" sozinho na linha. */
-const REGIAO = locale.regiao.replace(/ (\S+)$/, " $1");
+const REGIAO = locale.regiao.replace(/ (\S+)$/, " $1");
 
 /**
- * O consultório (DESIGN.md 5.2, momento 5), tom noite: o endereço em Bodoni e o mapa em arco
- * (`MapFacade`: o iframe do Google só entra depois do toque). Nenhuma foto: não há imagem
- * autorizada do espaço, e imagem de procedimento nunca ilustra esta seção. Sem alegações sobre o
- * espaço (só endereço, referência de via e botões). Servidor, com a fachada do mapa como ilha.
+ * O consultório (redesenho 2026-12), tom noite: endereço em serifa e o mapa em fachada de canto suave
+ * (`MapFacade`: o iframe do Google só entra depois do toque). Nenhuma foto: não há imagem autorizada
+ * do espaço, e imagem de procedimento nunca ilustra esta seção. Sem alegações sobre o espaço (só
+ * endereço, referência de via e botões). Servidor, com a fachada do mapa como ilha.
  */
 export function SobreConsultorio({ id = "consultorio" }: { id?: string }) {
   return (
     <Section tone="noite" id={id} aria-labelledby={`${id}-titulo`}>
       <Container>
-        <div className={`grid12 ${styles.officeGrid}`}>
+        <div className={styles.officeGrid}>
           <div className={styles.office}>
             <Eyebrow>O consultório</Eyebrow>
-            <h2 id={`${id}-titulo`} className="t-d2">
+            <h2 id={`${id}-titulo`} className={`t-d2 ${styles.officeTitle}`}>
               Onde fica o consultório
             </h2>
             <p className={`t-lead ${styles.officeLead}`}>
@@ -34,7 +33,6 @@ export function SobreConsultorio({ id = "consultorio" }: { id?: string }) {
             </p>
 
             <div className={styles.addr}>
-              <FioRule />
               <p className={`t-d3 display ${styles.addrLine}`}>{locale.ruaNumero}</p>
               <p className={`t-body ${styles.addrSub}`}>
                 <EnderecoLinha />

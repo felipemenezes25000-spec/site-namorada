@@ -1,10 +1,9 @@
 import { Section } from "@/components/ui/section";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
-import { FioRule } from "@/components/brand/fio-rule";
 import styles from "./sobre-sections.module.css";
 
-/** "bem-estar" sem quebra, com o hífen em Hanken: no Bodoni o hífen some em corpo grande. */
+/** "bem-estar" sem quebra, com o hífen em Hanken: no Cormorant o hífen some em corpo grande. */
 function BemEstar() {
   return (
     <span>
@@ -14,20 +13,18 @@ function BemEstar() {
 }
 
 /**
- * Trajetória de /sobre (DESIGN.md 5.2, momento 2): ensaio em coluna de leitura (7 colunas) e, ao
- * lado, a declaração em display itálico (5 colunas, acompanha a leitura no desktop). A declaração
- * não é fala da Dra.: é uma frase de apresentação em terceira pessoa, sem atribuição e sem promessa
- * de resultado. Texto do ensaio reescrito só para clareza: mesmas ideias, sem fatos novos.
- * Servidor puro.
+ * Trajetória de /sobre (redesenho 2026-12): coluna de leitura (7/12) e, ao lado, a frase de
+ * apresentação em cartão leve (5/12). A frase não é fala da Dra.: é texto em terceira pessoa, sem
+ * atribuição e sem promessa de resultado. Texto do ensaio é o que já estava na página. Servidor.
  */
 export function SobreEnsaio({ id = "trajetoria" }: { id?: string }) {
   return (
     <Section tone="papel" id={id} aria-labelledby={`${id}-titulo`}>
       <Container>
-        <div className="grid12">
+        <div className={styles.essayGrid}>
           <div className={styles.essay}>
             <Eyebrow>Trajetória</Eyebrow>
-            <h2 id={`${id}-titulo`} className="t-d2">
+            <h2 id={`${id}-titulo`} className={`t-d2 ${styles.essayTitle}`}>
               Uma vocação para cuidar das pessoas
             </h2>
             <p className={`t-lead ${styles.essayLead}`}>
@@ -47,13 +44,12 @@ export function SobreEnsaio({ id = "trajetoria" }: { id?: string }) {
             </p>
           </div>
 
-          <div className={styles.pull}>
-            <FioRule />
+          <aside className={styles.pull} aria-label="Em uma frase">
             <p className={`t-d4 ${styles.pullText}`}>
               O objetivo da doutora é acompanhar cada paciente no cuidado com a saúde e o{" "}
-              <BemEstar /> ao longo da vida.
+              <BemEstar /> ao longo da vida.
             </p>
-          </div>
+          </aside>
         </div>
       </Container>
     </Section>

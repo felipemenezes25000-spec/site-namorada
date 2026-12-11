@@ -1,10 +1,13 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-/** Linha-chamada em itálico acima do título (DESIGN.md 4.1). Nunca em caixa-alta. */
+/**
+ * Linha-chamada acima do título (redesenho 2026-12): sans pequena, espaçada, em caixa alta curta,
+ * com um fio dourado de 24px à esquerda (o "detalhe" do manual de identidade). Só rótulos curtos.
+ */
 export function Eyebrow({
   children,
-  rule = false,
+  rule = true,
   as: Tag = "p",
   className,
 }: {

@@ -1,0 +1,73 @@
+/* Abertura das páginas internas (redesenho 2026-12). Celular primeiro: uma coluna.
+   Com foto, a partir de 760px: grade 7/5 (texto e foto lado a lado). */
+.hero {
+  padding-top: var(--s-4);
+  padding-bottom: var(--s-8);
+  overflow-x: clip;
+}
+.crumbs {
+  margin-bottom: var(--s-3);
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-7) var(--gap);
+  align-items: center;
+}
+.text {
+  min-width: 0;
+}
+.kicker {
+  margin-bottom: var(--s-3);
+}
+.title {
+  margin: 0;
+  max-width: 20ch;
+  text-wrap: balance;
+}
+.lede {
+  max-width: 38rem;
+  margin: var(--s-5) 0 0;
+  color: var(--fg-2);
+}
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--s-3);
+  margin-top: var(--s-6);
+}
+.note {
+  max-width: 38rem;
+  margin-top: var(--s-5);
+  color: var(--fg-2);
+}
+.fig {
+  min-width: 0;
+  max-width: 26rem;
+}
+
+/* exceção ao 760/1100: celular largo, botões lado a lado sem esticar */
+@media (min-width: 520px) {
+  .actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+}
+
+@media (min-width: 760px) {
+  .hero {
+    padding-top: var(--s-5);
+    padding-bottom: var(--s-9);
+  }
+  .comFoto {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: clamp(2rem, 5vw, 6rem);
+  }
+  .comFoto .fig {
+    max-width: none;
+    justify-self: end;
+    width: 100%;
+  }
+}

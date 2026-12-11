@@ -1,4 +1,5 @@
-/* /agendamento: uma cena osso. Celular: título, formulário, WhatsApp, "o que esperar", identificação
+/* /agendamento (redesenho 2026-12): formulário em cartão leve, painel de WhatsApp em verde escuro e
+   "o que esperar" em cartões. Uma cena osso. Celular: título, formulário, WhatsApp, "o que esperar", identificação
    (a ordem visual vem de `order`; o HTML segue título, formulário, identificação, WhatsApp, lista).
    A partir de 1024px: coluna principal em 7 colunas, painel e lista em 5, fixos ao rolar. */
 
@@ -28,8 +29,9 @@
   min-width: 0;
 }
 .titulo {
-  margin: var(--s-2) 0 0;
+  margin: var(--s-3) 0 0;
   max-width: 16ch;
+  text-wrap: balance;
 }
 .lede {
   margin: var(--s-4) 0 0;
@@ -47,7 +49,9 @@
   order: 2;
   min-width: 0;
   padding: var(--s-5) var(--s-5) var(--s-6);
+  border-radius: var(--r-lg);
   background: var(--bg);
+  color: var(--fg);
 }
 .waTitulo {
   margin: 0;
@@ -68,6 +72,10 @@
 .form {
   order: 1;
   min-width: 0;
+  padding: var(--s-4);
+  border: 1px solid var(--borda);
+  border-radius: var(--r-lg);
+  background: var(--superficie);
 }
 
 .rest {
@@ -82,12 +90,19 @@
   padding: 0;
   list-style: none;
 }
+.passos {
+  display: grid;
+  gap: var(--s-3);
+}
 .passo {
   display: grid;
-  grid-template-columns: 3.25rem minmax(0, 1fr);
+  grid-template-columns: 2.5rem minmax(0, 1fr);
   align-items: baseline;
   column-gap: var(--s-2);
-  padding-block: var(--s-4);
+  padding: var(--s-4);
+  border: 1px solid var(--borda);
+  border-radius: var(--r-md);
+  background: var(--superficie);
 }
 
 .trust {
@@ -96,7 +111,7 @@
 }
 
 @media (min-width: 760px) {
-  /* mesma abertura das outras páginas internas: trilha em y=130 e fio duplo (a 1440) */
+  /* mesma abertura das outras páginas internas: trilha acima do título */
   .sec {
     padding-top: var(--s-6);
   }
@@ -106,6 +121,9 @@
   }
   .layout {
     row-gap: var(--s-7);
+  }
+  .form {
+    padding: var(--s-6);
   }
   .wa {
     padding: var(--s-6) var(--s-6) var(--s-7);
@@ -125,7 +143,7 @@
     min-width: 0;
   }
   .form {
-    margin-top: var(--s-7);
+    margin-top: var(--s-6);
   }
   .trust {
     margin-top: var(--s-8);

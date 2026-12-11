@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SiteShell } from "@/components/layout/site-shell";
 import { Section } from "@/components/ui/section";
 import { Container } from "@/components/ui/container";
-import { Numeral } from "@/components/ui/numeral";
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { DisplayHeading } from "@/components/ui/display-heading";
 import { ButtonLink } from "@/components/ui/button";
 import { WhatsAppCTA } from "@/components/ui/cta";
@@ -22,7 +22,11 @@ export const metadata: Metadata = {
   twitter: null,
 };
 
-/** 404 (DESIGN.md 5.13): tom osso, alinhado à esquerda, 7/5. Mesmo molde do error.tsx. */
+/**
+ * 404 (redesenho 2026-12): tom osso, texto à esquerda e o símbolo da marca num painel de canto suave
+ * à direita (7/5). Explicação direta, três caminhos (início, tratamentos e contato) e o WhatsApp como
+ * apoio. Mesmo molde do error.tsx. O status continua 404 (é do Next).
+ */
 export default function NotFound() {
   return (
     <SiteShell>
@@ -30,28 +34,33 @@ export default function NotFound() {
         <Container>
           <div className="grid12 items-center">
             <div className="min-w-0 tab:col-span-7">
-              <Numeral size="xl">404</Numeral>
-              <DisplayHeading level={1} size="d1i" className="mt-2">
+              <Eyebrow>Erro 404</Eyebrow>
+              <DisplayHeading level={1} size="d1i" className="mt-4">
                 Página não encontrada
               </DisplayHeading>
               <p className="t-lead mt-6 max-w-leitura">
-                A página que você procura saiu para uma limpeza. Que tal voltar ao início ou
-                conhecer os tratamentos da Dra. Ana?
+                Não encontramos o endereço que você abriu. Ele pode ter mudado de lugar ou ter sido
+                digitado de outro jeito. Escolha um caminho para continuar.
               </p>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
+              <div className="mt-8 flex flex-col gap-3 tab:flex-row tab:flex-wrap tab:items-center">
                 <ButtonLink href="/" variant="primario">
                   Voltar ao início
                 </ButtonLink>
                 <ButtonLink href="/tratamentos" variant="contorno">
                   Ver tratamentos
                 </ButtonLink>
+                <ButtonLink href="/contato" variant="contorno">
+                  Falar com a Dra. Ana
+                </ButtonLink>
               </div>
               <div className="mt-4">
                 <WhatsAppCTA location="not_found" variant="texto" intent="duvidas" />
               </div>
             </div>
-            <div className="hidden tab:col-span-5 tab:block">
-              <Symbol size={380} className="ml-auto h-auto w-full max-w-[380px]" />
+            <div className="hidden tab:col-span-5 tab:block" aria-hidden="true">
+              <div className="rounded-[var(--r-lg)] bg-[var(--salvia)] p-10">
+                <Symbol size={320} className="mx-auto h-auto w-full max-w-[320px]" />
+              </div>
             </div>
           </div>
         </Container>

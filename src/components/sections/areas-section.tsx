@@ -89,9 +89,8 @@ export function AreasSection({
 
         {variant === "line" ? (
           <ul className={styles.areaLine} aria-label="Áreas de atendimento">
-            {areas.map((a, i) => (
+            {areas.map((a) => (
               <li key={a.slug} className={styles.areaLineItem}>
-                {i > 0 && <span className={styles.areaLineDia} aria-hidden="true" />}
                 <Link href={`/tratamentos/${a.slug}`} className={cn("link", styles.areaLineLink)}>
                   <span className={cn("t-row", styles.areaLineName)}>{a.title}</span>
                   <ArrowIcon size={20} />

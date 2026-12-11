@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { locale, localeTexto } from "@/lib/site-config";
+import { locale, localeTexto, siteConfig } from "@/lib/site-config";
 import {
   breadcrumbSchema,
   buildMetadata,
@@ -12,14 +12,16 @@ import { waMessages } from "@/lib/whatsapp";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
+import { ArrowIcon } from "@/components/ui/icons";
+import { TrackedLink } from "@/components/ui/tracked-link";
+import { buttonClasses } from "@/components/ui/button";
 import { AgendarCTA, WhatsAppCTA } from "@/components/ui/cta";
+import { PageHero } from "@/components/sections/page-hero";
 import { FAQSection } from "@/components/sections/faq-section";
 import { CTASection } from "@/components/sections/cta-section";
 import { ApoioCabeca } from "@/components/sections/apoio-cabeca";
-import { ApoioHero } from "@/components/sections/apoio-hero";
-import { ApoioTempo } from "@/components/sections/apoio-tempo";
+import { ApoioCartoes } from "@/components/sections/apoio-cartoes";
 import { ApoioPassos } from "@/components/sections/apoio-passos";
-import { ApoioQA } from "@/components/sections/apoio-qa";
 import { ApoioDeclaracao } from "@/components/sections/apoio-declaracao";
 import { ApoioAutoria } from "@/components/sections/apoio-autoria";
 
@@ -54,13 +56,17 @@ const steps = [
   },
 ];
 
-const practicalQuestions = [
+/** Respostas já publicadas (content.ts e esta página): o que levar, tempo, avaliação, orçamento, idade, convênio. */
+const practical = [
   {
-    q: "Preciso levar algo?",
-    a: "Um documento e, se tiver, radiografias ou exames recentes. Se não tiver, o que for necessário é pedido na própria consulta.",
+    title: "Preciso levar algo?",
+    text: "Um documento e, se tiver, radiografias ou exames recentes. Se não tiver, o que for necessário é pedido na própria consulta.",
   },
-  { q: "Atende crianças?", a: respostas.idade },
-  { q: "Atende convênio?", a: respostas.convenio },
+  { title: "Quanto dura a primeira consulta?", text: respostas.duracao },
+  { title: "O que inclui a avaliação?", text: respostas.avaliacaoCompleta },
+  { title: "É possível receber um orçamento antes da consulta?", text: respostas.orcamento },
+  { title: "Atende crianças?", text: respostas.idade },
+  { title: "Atende convênio?", text: respostas.convenio },
 ];
 
 /** A mesma lista vai ao <FAQ> (via FAQSection) e ao JSON-LD; nenhuma pergunta repete a da home. */
@@ -95,9 +101,9 @@ const medicalSchema = medicalWebPageSchema({
 });
 
 /**
- * /primeira-consulta (DESIGN.md 5.7): osso (abertura com o tempo da consulta) · verde (4 passos em
- * linha do tempo) · osso (perguntas práticas em duas colunas) · papel (declaração) · osso (dúvidas) ·
- * papel (fecho com waMessages.firstVisit).
+ * /primeira-consulta (briefing 7.2): osso (abertura com retrato) · noite (4 passos) · osso (o que saber
+ * antes de agendar, em cartões) · papel (sem pressa, com links para tratamentos e contato) · osso
+ * (dúvidas) · papel (fecho com waMessages.firstVisit) · osso (autoria).
  */
 export default function PrimeiraConsultaPage() {
   return (
@@ -113,7 +119,8 @@ export default function PrimeiraConsultaPage() {
         ]}
       />
 
-      <ApoioHero
+      <PageHero
+        tone="osso"
         kicker="Primeira consulta"
         title="Sua primeira consulta, sem julgamento e no seu tempo"
         lede="Você não precisa chegar sabendo qual tratamento precisa. A avaliação existe justamente para isso: uma conversa cuidadosa para entender a sua saúde bucal e organizar as prioridades com clareza."
@@ -124,11 +131,16 @@ export default function PrimeiraConsultaPage() {
             <AgendarCTA location="first_visit_hero" />
           </>
         }
-        mobileMark={<ApoioTempo mini />}
-        aside={<ApoioTempo legenda={respostas.duracao} />}
+        figure={{
+          src: "/dra-ana-retrato.jpg",
+          alt: `${siteConfig.doctorName}, cirurgiã-dentista, sorrindo, de jaleco branco`,
+          width: 600,
+          height: 800,
+          caption: `${siteConfig.doctorName} · ${siteConfig.cro}`,
+        }}
       />
 
-      <Section tone="verde" id="passo-a-passo" aria-labelledby="passo-a-passo-titulo">
+      <Section tone="noite" id="passo-a-passo" aria-labelledby="passo-a-passo-titulo">
         <Container>
           <ApoioCabeca
             id="passo-a-passo-titulo"
@@ -138,9 +150,7 @@ export default function PrimeiraConsultaPage() {
             Cada etapa tem um propósito: acolher você, entender o seu caso e construir um caminho
             claro, sempre com o seu consentimento.
           </ApoioCabeca>
-          <div className="mt-12">
-            <ApoioPassos items={steps} />
-          </div>
+          <ApoioPassos items={steps} />
         </Container>
       </Section>
 
@@ -151,9 +161,7 @@ export default function PrimeiraConsultaPage() {
             kicker="Antes de agendar"
             title="Perguntas práticas, respondidas"
           />
-          <div className="mt-12">
-            <ApoioQA items={practicalQuestions} />
-          </div>
+          <ApoioCartoes items={practical} colunas={3} />
         </Container>
       </Section>
 
@@ -162,6 +170,28 @@ export default function PrimeiraConsultaPage() {
         tone="papel"
         kicker="Sem pressão"
         title="Você não precisa chegar com tudo decidido"
+        actions={
+          <>
+            <TrackedLink
+              href="/tratamentos"
+              event="cta_click"
+              eventParams={{ location: "first_visit_page", target: "tratamentos" }}
+              className={buttonClasses("texto", "md")}
+            >
+              Conhecer os tratamentos
+              <ArrowIcon />
+            </TrackedLink>
+            <TrackedLink
+              href="/contato"
+              event="cta_click"
+              eventParams={{ location: "first_visit_page", target: "contato" }}
+              className={buttonClasses("texto", "md")}
+            >
+              Contato e localização
+              <ArrowIcon />
+            </TrackedLink>
+          </>
+        }
       >
         <p>
           A ideia não é empurrar tratamento, é organizar prioridades. A primeira consulta serve para

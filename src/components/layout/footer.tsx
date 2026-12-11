@@ -23,10 +23,9 @@ function ColTitle({ id, children }: { id: string; children: React.ReactNode }) {
 }
 
 /**
- * Rodapé (DESIGN.md 5.0): seção noite com o símbolo em marca d'água. Servidor.
+ * Rodapé (redesenho 2026-12): verde escuro oficial com o símbolo em marca d'água. Servidor.
  * Marca, endereço e contato à esquerda (5 colunas); Navegação, Para você e Tratamentos
  * à direita (7). Cada link tem 44px de altura. O horário só aparece se siteConfig.hours existir.
- * O trilho do Fio some quando o rodapé entra na tela (FioRail).
  * Sem h2 "Rodapé" nem aria-label: o <footer> já é o landmark de informações do site.
  * A estrutura (.ft-*) vive em globals.css: a 404 e as páginas de erro montam o rodapé fora do
  * layout das rotas e um CSS Module não era carregado lá.
@@ -54,8 +53,7 @@ export function Footer() {
             </address>
             {siteConfig.hours && <p className="t-sm mt-2 text-fg-2">{siteConfig.hours}</p>}
             <ul className="ft-contacts">
-              {/* no celular a barra de ações já tem o WhatsApp: a linha some do rodapé */}
-              <li className="ft-so-desk">
+              <li>
                 <RouteWhatsAppCTA location="footer" variant="texto" className="t-sm" />
               </li>
               <li>

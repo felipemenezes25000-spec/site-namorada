@@ -1,91 +1,79 @@
-/* Fecho de página: título monumental em itálico à esquerda, pedido e botões à direita,
-   alinhados pela base (align-items: end no desktop). O arco de sorriso (FioSmile) fica sob o
-   botão de WhatsApp e não desloca nada: botão e parágrafo começam no mesmo x. */
+/* Fecho de página (redesenho 2026-12): cartão verde escuro com o símbolo da marca em marca d'água.
+   Celular: uma coluna, botões empilhados. A partir de 1100px: título à esquerda, pedido e botões à direita. */
+.sec {
+  padding-block: var(--s-8);
+}
+.card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  padding: var(--s-7) var(--s-5);
+}
+.mark {
+  position: absolute;
+  right: -12%;
+  bottom: -18%;
+  width: min(34rem, 90%);
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+.inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-6) var(--gap);
+}
 .head {
-  grid-column: 1 / -1;
   min-width: 0;
 }
 .title {
   margin: var(--s-3) 0 0;
-  max-width: 9ch;
-  font-style: italic;
-  font-size: clamp(3.5rem, 2rem + 8.4vw, 7.5rem);
-  line-height: 0.96;
-  letter-spacing: -0.02em;
+  max-width: 16ch;
 }
 .action {
-  grid-column: 1 / -1;
   min-width: 0;
-  margin-top: 28px;
 }
 .desc {
-  max-width: 30rem;
+  max-width: 32rem;
   margin: 0;
+  color: var(--fg-2);
 }
 .buttons {
   display: flex;
   flex-direction: column;
   align-items: stretch;
   gap: var(--s-3);
-  margin-top: 28px;
+  margin-top: var(--s-5);
 }
-.buttons :global(.smile) {
-  width: 100%;
-}
-/* Os botões não encolhem (no computador vão para a linha de baixo se faltar espaço) e só quebram o
-   rótulo quando ele é maior que a coluna inteira (texto ampliado). */
-.wa {
-  min-height: 60px;
-  width: 100%;
-  padding-inline: 34px;
-  font-size: 1.0625rem;
-  text-wrap: balance;
-}
+/* os botões só quebram o rótulo quando ele é maior que a coluna inteira (texto ampliado) */
+.wa,
 .alt {
-  min-height: 60px;
+  min-height: 3.5rem;
   text-wrap: balance;
 }
 
-@media (min-width: 760px) {
-  .head {
-    grid-column: 1 / 8;
-  }
-  .action {
-    grid-column: 8 / 13;
-    margin-top: 0;
-    align-self: end;
-  }
+/* exceção ao 760/1100: celular largo, botões lado a lado sem esticar */
+@media (min-width: 520px) {
   .buttons {
     flex-direction: row;
     flex-wrap: wrap;
-    align-items: flex-start;
-    gap: 6px 18px;
-  }
-  .buttons :global(.smile) {
-    width: fit-content;
-    max-width: 100%;
-  }
-  .buttons > * {
-    flex: 0 0 auto;
-    max-width: 100%;
-  }
-  .wa {
-    width: auto;
-    padding-inline: var(--s-5);
+    align-items: center;
   }
 }
-/* tablet: a coluna do botão é estreita; menos respiro para os rótulos longos caberem em uma linha */
-@media (min-width: 760px) and (max-width: 1099px) {
-  .wa {
-    padding-inline: var(--s-4);
-    gap: var(--s-2);
+@media (min-width: 760px) {
+  .sec {
+    padding-block: var(--s-9);
+  }
+  .card {
+    padding: var(--s-8) var(--s-7);
   }
 }
 @media (min-width: 1100px) {
-  .head {
-    grid-column: 1 / 7;
-  }
-  .action {
-    grid-column: 7 / 13;
+  .inner {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    align-items: end;
+    column-gap: clamp(2rem, 5vw, 6rem);
   }
 }

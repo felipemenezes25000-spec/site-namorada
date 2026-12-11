@@ -384,7 +384,7 @@
   min-width: 0;
 }
 .faqHead :global(.t-d2) {
-  max-width: 12ch;
+  max-width: 18ch;
 }
 .faqHead > p {
   max-width: 26rem;
@@ -507,23 +507,27 @@
   }
 }
 .areaLine {
-  display: flex;
-  flex-direction: column;
-  margin: clamp(28px, 4vw, 48px) 0 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-3);
+  margin: var(--s-6) 0 0;
   padding: 0;
   list-style: none;
-  border-block: 1px solid var(--ouro);
 }
 .areaLineItem {
   display: flex;
-  align-items: center;
   min-width: 0;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--r-md);
+  transition:
+    border-color var(--d-base) var(--ease-toque),
+    box-shadow var(--d-base) var(--ease-toque);
 }
-.areaLineItem + .areaLineItem {
-  border-top: 1px solid var(--fio);
-}
-.areaLineDia {
-  display: none;
+.areaLineItem:hover,
+.areaLineItem:focus-within {
+  border-color: var(--ouro);
+  box-shadow: var(--sombra-suave);
 }
 .areaLineLink {
   display: flex;
@@ -531,33 +535,20 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--s-4);
+  min-width: 0;
   min-height: 64px;
-  padding-block: var(--s-3);
+  padding: var(--s-3) var(--s-5);
   color: var(--head);
 }
 .areaLineName {
   margin: 0;
+  min-width: 0;
   text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 @media (min-width: 760px) {
   .areaLine {
-    flex-direction: row;
-    align-items: stretch;
-  }
-  .areaLineItem + .areaLineItem {
-    border-top: 0;
-  }
-  .areaLineItem {
-    flex: 1 1 0;
-  }
-  .areaLineDia {
-    display: block;
-    flex: none;
-    width: 9px;
-    height: 9px;
-    margin-inline: clamp(16px, 3vw, 40px);
-    border: 1px solid var(--ouro);
-    transform: rotate(45deg);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

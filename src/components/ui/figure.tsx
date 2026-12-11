@@ -14,9 +14,9 @@ export interface FigureProps {
   caption?: ReactNode;
   ratio?: "4/5" | "1/1" | "16/10" | "natural";
   /**
-   * Moldura: "filete" (retângulo com filete dourado deslocado 14px atrás), "arco" (topo em arco com o
-   * mesmo filete, igual ao retrato da capa) ou "none". Todas as fotos usam o mesmo fundo papel e o
-   * mesmo grading de cor (--foto-grade).
+   * Moldura: "filete" (padrão) = canto var(--r-lg) com filete dourado translúcido por dentro; "none" = sem filete.
+   * "arco" é legado e equivale a "filete" (o arco saiu do design). Todas as fotos usam o mesmo
+   * fundo areia e o mesmo grading de cor (--foto-grade).
    */
   frame?: "filete" | "arco" | "none";
   /**
@@ -42,13 +42,12 @@ const ratioClass = {
   natural: "",
 } as const;
 
-/** <figure> editorial (DESIGN.md 4.1): sem raio, sem sombra; legenda "Fig. N". */
+/** <figure> do redesenho 2026-12: canto var(--r-lg), filete dourado translúcido e legenda factual (sem "Fig. N"). */
 export function Figure({
   src,
   alt,
   width,
   height,
-  n,
   caption,
   ratio = "4/5",
   frame = "filete",
@@ -60,16 +59,10 @@ export function Figure({
   sizes = "(min-width:1100px) 480px, (min-width:760px) 44vw, 92vw",
   className,
 }: FigureProps) {
-  const showCap = alt !== "" && (n !== undefined || caption);
+  const showCap = alt !== "" && Boolean(caption);
   return (
     <figure className={cn("fig", className)}>
-      <div
-        className={cn(
-          "fig-frame",
-          frame === "filete" && "fig-frame--filete",
-          frame === "arco" && "fig-frame--arco",
-        )}
-      >
+      <div className={cn("fig-frame", frame !== "none" && "fig-frame--filete")}>
         <div
           className={cn(
             "fig-media",
@@ -100,12 +93,7 @@ export function Figure({
           />
         </div>
       </div>
-      {showCap && (
-        <figcaption className="fig-cap">
-          {n !== undefined && <span className="t-folio">Fig. {n}</span>}
-          {caption && <span className="t-cap">{caption}</span>}
-        </figcaption>
-      )}
+      {showCap && <figcaption className="fig-cap t-cap">{caption}</figcaption>}
     </figure>
   );
 }

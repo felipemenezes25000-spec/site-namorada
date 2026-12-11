@@ -1,0 +1,70 @@
+/* Cartões de lista das páginas de apoio (redesenho 2026-12). */
+.par {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-4);
+  margin-top: var(--s-7);
+}
+.card {
+  min-width: 0;
+  padding: var(--s-6) var(--s-5);
+  border: 1px solid var(--borda);
+  border-radius: var(--r-md);
+  background: var(--superficie);
+}
+.alerta {
+  border: 2px solid var(--verde);
+}
+.rotulo {
+  margin: 0 0 var(--s-2);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ouro-tinta);
+}
+.title {
+  margin: 0;
+  font-family: var(--font-display-hy), Georgia, serif;
+  font-weight: 600;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--head);
+}
+.intro {
+  margin: var(--s-3) 0 0;
+}
+.lista {
+  display: grid;
+  gap: var(--s-3);
+  margin: var(--s-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--s-3);
+  align-items: start;
+}
+.check {
+  width: 20px;
+  height: 20px;
+  margin-top: var(--s-1);
+  color: var(--ouro-tinta);
+}
+.traco {
+  width: 12px;
+  height: 2px;
+  margin-top: 0.8em;
+  background: var(--verde);
+}
+.tracoNeutro {
+  background: var(--ouro-tinta);
+}
+@media (min-width: 760px) {
+  .par {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}

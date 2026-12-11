@@ -1,6 +1,8 @@
 # DESIGN.md — Especificação de design do site da Dra. Ana Beatriz Lemos Souza
 
-Direção: **"Edição de Consultório"** (editorial). Fonte de verdade para todas as equipes. **Comece pela seção 0**: ela traz o estado vigente e as decisões do diretor, e vale mais que o resto. Onde o texto e o código discordarem, vale o código e o texto deve ser corrigido (as seções 10 a 12 são histórico).
+> **Redesenho de dezembro de 2026 (versão 2.0.0):** a direção visual vigente está em [`docs/redesign-seo-2026-12/02_DIRECAO_VISUAL_DESIGN_SYSTEM.md`](./docs/redesign-seo-2026-12/02_DIRECAO_VISUAL_DESIGN_SYSTEM.md) (Cormorant Garamond, paleta do manual de identidade, cartões leves, sem trilho, numeral gigante nem arco). Ela vale mais que as seções 1 a 9 abaixo; a seção 0 continua valendo para acessibilidade, CTA, consentimento, conteúdo e ética.
+
+Direção anterior: **"Edição de Consultório"** (editorial). Fonte de verdade para todas as equipes. **Comece pela seção 0**: ela traz o estado vigente e as decisões do diretor, e vale mais que o resto. Onde o texto e o código discordarem, vale o código e o texto deve ser corrigido (as seções 10 a 12 são histórico).
 
 Os números de tipografia e da capa abaixo saíram de rascunhos medidos com as fontes reais, a 390x844 e densidade 1 (os rascunhos não fazem parte do repositório).
 

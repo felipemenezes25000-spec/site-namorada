@@ -1,127 +1,39 @@
-/* Seções da página /contato: abertura, canais em linhas largas, "Como chegar" com o mapa em
-   janela de arco e fecho curto. Mobile primeiro; sem cartões, sem sombras, sem caixa-alta.
-   Nada estoura a largura: todo item de grade tem min-width: 0 e os valores longos quebram com
-   overflow-wrap. */
-
-/* ------------------------------ Abertura ------------------------------ */
-.hero {
-  padding-block: var(--s-5) var(--s-6);
-}
-.crumbs {
-  margin-bottom: var(--s-2);
-}
-.heroGrid {
-  margin-top: var(--s-5);
-  align-items: end;
-}
-.heroText {
-  grid-column: 1 / -1;
-  min-width: 0;
-}
-.heroUrgente {
-  margin: var(--s-3) 0 0;
-  max-width: 34rem;
-  color: var(--fg);
-}
-.heroTitle {
-  font-size: clamp(2.1rem, 8.6vw, 2.75rem);
-  max-width: 16ch;
-}
-.heroLede {
-  max-width: 30rem;
-  margin: var(--s-4) 0 0;
-}
-/* no celular a barra fixa e a primeira linha de canais já cumprem o papel */
-.heroActions,
-.heroFig {
-  display: none;
-}
-@media (min-width: 760px) {
-  .hero {
-    padding-block: var(--s-6) var(--s-8);
-  }
-  .heroGrid {
-    margin-top: var(--s-7);
-  }
-  .heroTitle {
-    font-size: clamp(2.75rem, 1.1rem + 5vw, 5.25rem);
-    max-width: none;
-  }
-  .heroLede {
-    margin-top: var(--s-6);
-  }
-  .heroText {
-    grid-column: 1 / 8;
-  }
-  .heroFig {
-    display: block;
-    grid-column: 9 / 13;
-    min-width: 0;
-  }
-  .heroActions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--s-4) var(--s-6);
-    margin-top: var(--s-6);
-  }
-  .heroActions > a {
-    white-space: nowrap;
-  }
-  .heroPhoneWrap {
-    display: flex;
-    align-items: baseline;
-    gap: var(--s-3);
-    margin: 0;
-    min-width: 0;
-  }
-  .heroPhoneK {
-    font-family: var(--font-display), Didot, "Bodoni 72", Georgia, serif;
-    font-style: italic;
-    font-size: 1.125rem;
-    color: var(--accent);
-  }
-  /* telefone no padrão das outras aberturas ("Prefere ligar? Ligar ..."), no máximo 22px */
-  .heroPhone {
-    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.375rem);
-    line-height: 1.3;
-    color: var(--head);
-    text-decoration-color: var(--ouro);
-    text-underline-offset: 0.22em;
-  }
-}
-@media (min-width: 1100px) {
-  .hero {
-    padding-block: var(--s-6) var(--s-9);
-  }
-  .heroText {
-    grid-column: 1 / 8;
-  }
-  .heroFig {
-    grid-column: 9 / 13;
-  }
-}
+/* /contato (redesenho 2026-12): canais em cartões leves, "Como chegar" em tom noite e fecho curto.
+   Celular primeiro. Todo item de grade tem min-width: 0 e os valores longos quebram com overflow-wrap
+   (sem rolagem horizontal a 320px). */
 
 /* ------------------------------ Canais ------------------------------ */
 .list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.row {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  row-gap: var(--s-2);
-  padding-block: var(--s-5) var(--s-5);
+  gap: var(--s-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.card {
+  position: relative;
   min-width: 0;
+  padding: var(--s-5);
+  border: 1px solid var(--borda);
+  border-radius: var(--r-md);
+  background: var(--superficie);
+  transition:
+    border-color var(--d-base) var(--ease-toque),
+    box-shadow var(--d-base) var(--ease-toque);
 }
 .label {
-  margin: 0;
-  font-size: 1.1875rem;
+  margin: 0 0 var(--s-2);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
 }
 .val {
   min-width: 0;
   margin: 0;
+  color: var(--head);
   overflow-wrap: anywhere;
 }
 .valLink {
@@ -133,11 +45,13 @@
   color: var(--head);
   text-decoration: none;
 }
-/* a linha inteira vira alvo de toque: o link estica um ::after sobre o <li> */
-.valLink::after {
+/* o link estica sobre o cartão: o cartão inteiro vira alvo de toque */
+.valLink::after,
+.stretch::after {
   content: "";
   position: absolute;
   inset: 0;
+  border-radius: inherit;
 }
 .valText {
   min-width: 0;
@@ -148,34 +62,41 @@
   text-underline-offset: 0.2em;
   transition: text-decoration-thickness var(--d-toque) var(--ease-toque);
 }
-.stretch::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
 @media (hover: hover) {
+  .card:has(.valLink):hover,
+  .card:has(.stretch):hover {
+    border-color: var(--ouro);
+    box-shadow: var(--sombra-suave);
+  }
   .valLink:hover .valText {
     text-decoration-thickness: 2px;
   }
 }
-/* números (telefone) em Hanken tabular, no tamanho de um título d3 */
+/* o foco do link aparece no cartão inteiro */
+.valLink:focus-visible,
+.stretch:focus-visible {
+  outline-offset: 0;
+}
+/* números (telefone) em Hanken tabular */
 .big {
   font-family: var(--font-sans), system-ui, sans-serif;
-  font-weight: 400;
-  font-size: clamp(1.75rem, 1.25rem + 2.2vw, 2.75rem);
-  line-height: 1.14;
-  letter-spacing: -0.012em;
+  font-weight: 500;
+  font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
   font-variant-numeric: lining-nums tabular-nums;
+  color: var(--head);
 }
 /* e-mail e Instagram: longos, ficam um pouco menores */
 .mid {
   font-family: var(--font-sans), system-ui, sans-serif;
-  font-weight: 400;
-  font-size: clamp(1.25rem, 0.95rem + 1.6vw, 2rem);
+  font-weight: 500;
+  font-size: clamp(1.125rem, 0.95rem + 1vw, 1.5rem);
   line-height: 1.25;
 }
 .addr {
   margin: 0;
+  color: var(--head);
   overflow-wrap: anywhere;
 }
 .addrSub {
@@ -186,57 +107,64 @@
 }
 .action {
   min-width: 0;
-  margin-top: var(--s-3);
+  margin-top: var(--s-4);
 }
 @media (min-width: 760px) {
-  .row {
-    grid-template-columns: minmax(8rem, 3fr) minmax(0, 9fr);
-    column-gap: var(--gap);
-    align-items: baseline;
-    padding-block: var(--s-6) var(--s-6);
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-5);
   }
-  .action {
-    grid-column: 2;
-    margin-top: var(--s-2);
+  .cardWide {
+    grid-column: 1 / -1;
+  }
+  .card {
+    padding: var(--s-6);
   }
 }
 @media (min-width: 1100px) {
-  /* 3ª coluna do tamanho do botão: o rótulo fica em uma linha */
-  .row {
-    grid-template-columns: minmax(8rem, 2fr) minmax(0, 7fr) minmax(max-content, 3fr);
+  .list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .action {
-    grid-column: auto;
-    margin-top: 0;
-    justify-self: end;
+  .cardWide:first-child {
+    grid-column: 1 / -1;
   }
 }
 
 /* ------------------------------ Como chegar (noite) ------------------------------ */
 .mapGrid {
-  align-items: end;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-7) var(--gap);
+  align-items: center;
 }
 .head {
-  grid-column: 1 / -1;
   min-width: 0;
 }
-.head :global(.t-d2) {
-  margin: var(--s-3) 0 0;
-  max-width: 12ch;
+.headTitle {
+  margin: var(--s-4) 0 0;
 }
 .lead {
   max-width: 34rem;
-  margin: var(--s-5) 0 0;
+  margin: var(--s-4) 0 0;
+  color: var(--fg);
 }
 .addrBlock {
-  position: relative;
   max-width: 34rem;
   margin-top: var(--s-6);
-  padding-top: var(--s-5);
+  padding-left: var(--s-4);
+  border-left: 1px solid var(--ouro);
 }
-.addrBlock > :global(.fio-h) {
-  position: absolute;
-  inset: 0 0 auto 0;
+.addrBig {
+  margin: 0;
+  font-family: var(--font-display-hy), Georgia, serif;
+  color: var(--head);
+  overflow-wrap: anywhere;
+}
+.addrSubDark {
+  margin: var(--s-2) 0 0;
+  color: var(--fg);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 .refs {
   margin: var(--s-3) 0 0;
@@ -282,61 +210,49 @@
   text-wrap: balance;
 }
 .mapCol {
-  grid-column: 1 / -1;
   min-width: 0;
-  margin-top: var(--s-8);
-  --mf-min-desk: 20rem; /* arco do mapa com no máximo 320px de altura */
 }
 .facade {
   height: 100%;
 }
-/* exceção ao 760/1100: celular largo e paisagem (duas colunas curtas cabem) */
-@media (min-width: 560px) {
+@media (min-width: 760px) {
+  .mapGrid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
   .btns {
     flex-direction: row;
     flex-wrap: wrap;
     align-items: center;
   }
 }
-@media (min-width: 1100px) {
-  .head {
-    grid-column: 1 / 6;
-  }
-  .mapCol {
-    grid-column: 7 / 13;
-    margin-top: 0;
-  }
-}
 
 /* ------------------------------ Fecho ------------------------------ */
 .fecho {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-5) var(--gap);
   align-items: end;
 }
 .fechoHead {
-  grid-column: 1 / -1;
   min-width: 0;
 }
-.fechoHead :global(.t-d2) {
-  margin: var(--s-3) 0 0;
+.fechoTitle {
+  margin: var(--s-4) 0 0;
   max-width: 14ch;
 }
 .fechoAction {
-  grid-column: 1 / -1;
   min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: stretch;
   gap: var(--s-5);
-  margin-top: var(--s-5);
   max-width: 28rem;
 }
 @media (min-width: 760px) {
-  .fechoHead {
-    grid-column: 1 / 8;
+  .fecho {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   }
   .fechoAction {
-    grid-column: 8 / 13;
-    margin-top: 0;
     align-items: flex-start;
   }
 }

@@ -32,7 +32,7 @@
   height: 11px;
   border: 1px solid var(--ouro-tinta);
   background: var(--bg);
-  transform: rotate(45deg);
+  border-radius: 50%;
 }
 .title {
   margin: 0;

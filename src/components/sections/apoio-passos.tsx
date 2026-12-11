@@ -1,51 +1,55 @@
-import type { CSSProperties } from "react";
+import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import styles from "./apoio-passos.module.css";
 
 export interface ApoioPasso {
   title: string;
-  /** Obrigatória no modo "titulos"; no modo "orientacoes" o texto é o próprio `title`. */
-  description?: string;
+  description?: ReactNode;
 }
 
 /**
- * Passos em linha do tempo horizontal (4 colunas a partir de 1100px, 2 a partir de 760px, 1 abaixo):
- * numeral itálico grande, fio que se desenha, título em display e texto. Sem cartões. Servidor.
- * Use dentro de uma `Section` (os tons vêm das variáveis da seção).
- *
- * `modo` escolhe o que o item é:
- *  - "titulos" (padrão): título curto (h3) e descrição. Para etapas com nome.
- *  - "orientacoes": frases de orientação. Lista numerada, sem h3: cada item é um parágrafo
- *    (`title`), com `description` opcional logo abaixo. Para "o que fazer" e afins.
+ * Passos numerados das páginas de apoio, na mesma linguagem de "Como funciona" da home.
+ * - `colunas` (padrão): numeral itálico, fio no topo, H3 e texto; 2 colunas a partir de 760px e
+ *   `maximo` a partir de 1100px. Lê as variáveis do tom da seção (serve em fundo claro e escuro).
+ * - `lista`: uma coluna de linhas em cartão leve, para orientações curtas (frases, sem H3: um
+ *   leitor de tela não deve listar frases como cabeçalhos). Só em fundo claro.
+ * Servidor.
  */
 export function ApoioPassos({
   items,
-  modo = "titulos",
+  modo = "colunas",
+  maximo = 4,
   className,
 }: {
   items: ApoioPasso[];
-  modo?: "titulos" | "orientacoes";
+  modo?: "colunas" | "lista";
+  maximo?: 3 | 4;
   className?: string;
 }) {
-  const orient = modo === "orientacoes";
+  const lista = modo === "lista";
   return (
-    <ol data-reveal="" className={cn(styles.list, orient && styles.orient, className)}>
-      {items.map((item, i) => (
-        <li
-          key={item.title}
-          className={styles.item}
-          style={{ "--i": Math.min(i, 8) } as CSSProperties}
-        >
-          <span className={cn("fio-h", styles.rule)} aria-hidden="true" />
-          <span className={cn("it-sm num num-lg", styles.num)} aria-hidden="true">
+    <ol
+      className={cn(
+        styles.root,
+        lista ? styles.lista : maximo === 3 ? styles.tres : styles.quatro,
+        className,
+      )}
+    >
+      {items.map((s, i) => (
+        <li key={s.title} className={lista ? styles.linha : styles.passo}>
+          <span className={styles.num} aria-hidden="true">
             {String(i + 1).padStart(2, "0")}
           </span>
-          {orient ? (
-            <p className={cn("t-lead", styles.frase)}>{item.title}</p>
-          ) : (
-            <h3 className={cn("display", styles.title)}>{item.title}</h3>
-          )}
-          {item.description && <p className={cn("t-body", styles.text)}>{item.description}</p>}
+          <div className={styles.corpo}>
+            {lista || !s.description ? (
+              <p className={cn("t-body", styles.frase)}>{s.title}</p>
+            ) : (
+              <>
+                <h3 className={styles.title}>{s.title}</h3>
+                <p className={cn("t-body", styles.text)}>{s.description}</p>
+              </>
+            )}
+          </div>
         </li>
       ))}
     </ol>

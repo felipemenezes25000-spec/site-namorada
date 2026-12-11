@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { siteConfig, locale, localeTexto } from "@/lib/site-config";
 import { buildMetadata, breadcrumbSchema, personSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
-import { FioRail } from "@/components/brand/fio-rail";
 import { SobreHero } from "@/components/sections/sobre-hero";
 import { SobreEnsaio } from "@/components/sections/sobre-ensaio";
 import { SobreFormacao } from "@/components/sections/sobre-formacao";
@@ -29,19 +28,10 @@ export const metadata: Metadata = {
 
 const lattesUrl = "https://lattes.cnpq.br/3767606004982701";
 
-/** Pontos do trilho (>= 1100px): um por seção da página, na ordem do documento. */
-const RAIL = [
-  { id: "abertura", label: "Abertura" },
-  { id: "trajetoria", label: "Trajetória" },
-  { id: "formacao", label: "Formação" },
-  { id: "consultorio", label: "Consultório" },
-  { id: "agendar", label: "Agendar" },
-];
-
 /**
- * /sobre (DESIGN.md 5.2): a página que convence pela pessoa. Ritmo de tons
- * osso (abertura) / papel (ensaio) / osso (formação, com um fecho curto) / papel (áreas, em linha) /
- * noite (consultório, endereço e mapa) / osso (fecho). O trilho vem DEPOIS do conteúdo no DOM.
+ * /sobre (redesenho 2026-12): a página que convence pela pessoa. Ritmo de tons osso (abertura com o
+ * retrato) / papel (trajetória) / osso (formação) / papel (áreas) / noite (consultório, endereço e
+ * mapa) / osso (fecho). Sem trilho lateral.
  */
 export default function SobrePage() {
   return (
@@ -58,15 +48,12 @@ export default function SobrePage() {
           }),
         ]}
       />
-      <div className="has-rail">
-        <SobreHero />
-        <SobreEnsaio />
-        <SobreFormacao />
-        <AreasSection variant="line" tone="papel" id="areas" />
-        <SobreConsultorio />
-        <CTASection />
-      </div>
-      <FioRail stops={RAIL} />
+      <SobreHero />
+      <SobreEnsaio />
+      <SobreFormacao />
+      <AreasSection variant="line" tone="papel" id="areas" />
+      <SobreConsultorio />
+      <CTASection />
     </>
   );
 }

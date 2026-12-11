@@ -1,0 +1,102 @@
+/* "A doutora" na home (redesenho 2026-12). */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-7) var(--gap);
+}
+.fig {
+  margin: 0;
+  min-width: 0;
+  max-width: 26rem;
+}
+.frame {
+  position: relative;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--areia);
+  aspect-ratio: 3 / 4;
+}
+/* filete dourado deslocado: o "detalhe" do manual, uma vez */
+.fig {
+  position: relative;
+}
+.frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(182, 144, 80, 0.35);
+  pointer-events: none;
+}
+.img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  filter: var(--foto-grade);
+}
+.cap {
+  margin-top: var(--s-3);
+}
+.text {
+  min-width: 0;
+}
+.title {
+  margin: var(--s-4) 0 var(--s-5);
+  max-width: 22ch;
+}
+.text > p + p {
+  margin-top: var(--s-4);
+}
+.list {
+  display: grid;
+  gap: var(--s-3);
+  margin: var(--s-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.item {
+  display: flex;
+  align-items: flex-start;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  gap: var(--s-3);
+  color: var(--fg);
+}
+.item > span {
+  min-width: 0;
+}
+.check {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 0.15em;
+  color: var(--ouro-tinta);
+}
+.quote {
+  margin: var(--s-7) 0 0;
+  padding: var(--s-5) 0 0 var(--s-5);
+  border-left: 1px solid var(--ouro);
+}
+.quoteText {
+  margin: 0;
+  color: var(--head);
+}
+.quoteBy {
+  margin-top: var(--s-3);
+}
+.more {
+  margin-top: var(--s-6);
+}
+
+@media (min-width: 760px) {
+  .grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    column-gap: clamp(2rem, 5vw, 6rem);
+  }
+  .fig {
+    max-width: none;
+  }
+}

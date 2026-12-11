@@ -46,7 +46,7 @@
 
 /* ---- em uso ---- */
 .live {
-  margin-top: 28px;
+  margin-top: var(--s-5);
 }
 .phase {
   position: absolute;
@@ -68,7 +68,7 @@
   margin: 0;
 }
 .stop {
-  margin-top: 28px;
+  margin-top: var(--s-5);
   width: 100%;
 }
 .hint {

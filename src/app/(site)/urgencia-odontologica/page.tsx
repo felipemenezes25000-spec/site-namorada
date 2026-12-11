@@ -11,18 +11,16 @@ import { respostas } from "@/lib/content";
 import { waMessages } from "@/lib/whatsapp";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Container } from "@/components/ui/container";
-import { IndexList } from "@/components/ui/index-list";
 import { Section } from "@/components/ui/section";
-import { TrustBlock } from "@/components/ui/trust-block";
 import { PhoneCTA, WhatsAppCTA } from "@/components/ui/cta";
+import { PageHero } from "@/components/sections/page-hero";
 import { FAQSection } from "@/components/sections/faq-section";
-import { ApoioAutoria } from "@/components/sections/apoio-autoria";
-import { ApoioCabeca } from "@/components/sections/apoio-cabeca";
 import { CTASection } from "@/components/sections/cta-section";
-import { ApoioDuas } from "@/components/sections/apoio-duas";
-import { ApoioHero } from "@/components/sections/apoio-hero";
+import { ApoioAutoria } from "@/components/sections/apoio-autoria";
+import { ApoioAviso } from "@/components/sections/apoio-aviso";
+import { ApoioCabeca } from "@/components/sections/apoio-cabeca";
+import { ApoioLista, ApoioListas } from "@/components/sections/apoio-lista";
 import { ApoioPassos } from "@/components/sections/apoio-passos";
-import colunas from "@/components/sections/apoio-colunas.module.css";
 
 const PATH = "/urgencia-odontologica";
 const TITLE = `Urgência odontológica na ${locale.regiao} | Dra. Ana Beatriz`;
@@ -111,10 +109,10 @@ const faqs = [
 ];
 
 /**
- * /urgencia-odontologica (DESIGN.md 5.9): página de destino de anúncio, sem alarmismo. osso (aviso de
- * emergência, WhatsApp e telefone na abertura, acima da barra no celular) · papel (quando procurar,
- * com o pronto-socorro) · osso (o que fazer) · verde (como funciona) · noite (faixa de ação) ·
- * papel (dúvidas) · osso (autoria).
+ * /urgencia-odontologica (briefing 7.2): página de destino de anúncio, sem alarmismo. osso (abertura com
+ * WhatsApp e telefone, aviso de emergência e disponibilidade conforme a agenda) · papel (quando
+ * procurar o consultório e quando ligar 192) · osso (o que fazer) · noite (como funciona) · osso (faixa
+ * de ação) · papel (dúvidas) · osso (autoria).
  */
 export default function UrgenciaOdontologicaPage() {
   return (
@@ -134,64 +132,52 @@ export default function UrgenciaOdontologicaPage() {
         ]}
       />
 
-      <ApoioHero
-        ampla
-        actionsRow
+      <PageHero
+        tone="osso"
         kicker="Urgência odontológica"
         title="Está com dor ou um problema que não pode esperar?"
-        lede="Fale com a Dra. Ana pelo WhatsApp. Você recebe orientação inicial, e ela combina o atendimento o quanto antes."
+        lede="Fale com a Dra. Ana pelo WhatsApp. Você recebe orientação inicial, e ela combina o atendimento o quanto antes, conforme a agenda."
         breadcrumbs={[{ name: "Início", href: "/" }, { name: "Urgência odontológica" }]}
-        aviso={
-          <p className="m-0">
-            <strong>Emergência:</strong> dificuldade para respirar ou engolir, inchaço que cresce
-            rápido no rosto ou no pescoço, febre alta com inchaço, desmaio ou trauma na cabeça.
-            Nesses casos, ligue{" "}
-            <a href="tel:192" className="link">
-              192 (SAMU)
-            </a>{" "}
-            ou vá a um pronto-socorro agora.
-          </p>
-        }
         actions={
           <>
             <WhatsAppCTA location="urgency_hero" message={waMessages.urgency} />
             <PhoneCTA location="urgency_hero" label="Ligar" />
           </>
         }
-        note={respostas.orientacaoWhatsapp}
-        aside={<TrustBlock variant="bloco" />}
-        asideIdentifica
+        note={
+          <div className="grid gap-3">
+            <ApoioAviso />
+            <p className="t-cap m-0">{respostas.orientacaoWhatsapp}</p>
+          </div>
+        }
       />
 
       <Section tone="papel" id="quando-procurar" aria-labelledby="quando-procurar-titulo">
         <Container>
-          <ApoioDuas
-            esquerda={
-              <ApoioCabeca
-                id="quando-procurar-titulo"
-                empilhar
-                kicker="Sinais que pedem atenção"
-                title="Quando procurar atendimento de urgência"
-              >
-                Alguns sinais pedem cuidado o quanto antes. Se você se identificar com qualquer um
-                deles, fale com a Dra. Ana.
-              </ApoioCabeca>
-            }
-            direita={<IndexList variant="fatos" items={whenToSeek.map((t) => ({ title: t }))} />}
-          />
-          <aside className={colunas.socorro} aria-labelledby="pronto-socorro-titulo">
-            <h3 id="pronto-socorro-titulo" className="display">
-              Quando ligar 192 ou ir a um pronto-socorro
-            </h3>
-            <p className="t-body">
-              Estes sinais não esperam resposta de WhatsApp. Ligue{" "}
-              <a href="tel:192" className="link">
-                192 (SAMU)
-              </a>{" "}
-              ou vá a um pronto-socorro agora:
-            </p>
-            <IndexList variant="fatos" items={emergencySigns.map((t) => ({ title: t }))} />
-          </aside>
+          <ApoioCabeca
+            id="quando-procurar-titulo"
+            kicker="Sinais que pedem atenção"
+            title="Quando procurar atendimento de urgência"
+          >
+            Alguns sinais pedem cuidado o quanto antes. Se você se identificar com qualquer um
+            deles, fale com a Dra. Ana.
+          </ApoioCabeca>
+          <ApoioListas>
+            <ApoioLista
+              id="consultorio-titulo"
+              variante="neutra"
+              title="Fale com a Dra. Ana se notar"
+              items={whenToSeek}
+            />
+            <ApoioLista
+              id="pronto-socorro-titulo"
+              variante="alerta"
+              rotulo="Emergência"
+              title="Quando ligar 192 ou ir a um pronto-socorro"
+              intro="Estes sinais não esperam resposta de WhatsApp. Ligue 192 (SAMU) ou vá a um pronto-socorro agora:"
+              items={emergencySigns}
+            />
+          </ApoioListas>
         </Container>
       </Section>
 
@@ -205,29 +191,25 @@ export default function UrgenciaOdontologicaPage() {
             Estas orientações simples ajudam a reduzir o desconforto até o atendimento. Vá com
             calma.
           </ApoioCabeca>
-          <div className="mt-12">
-            <ApoioPassos modo="orientacoes" items={whatToDo.map((t) => ({ title: t }))} />
-          </div>
+          <ApoioPassos modo="lista" items={whatToDo.map((t) => ({ title: t }))} />
         </Container>
       </Section>
 
-      <Section tone="verde" id="como-funciona" aria-labelledby="como-funciona-titulo">
+      <Section tone="noite" id="como-funciona" aria-labelledby="como-funciona-titulo">
         <Container>
           <ApoioCabeca
             id="como-funciona-titulo"
             kicker="Passo a passo"
             title="Como funciona o atendimento de urgência"
           />
-          <div className="mt-12">
-            <ApoioPassos items={steps} />
-          </div>
+          <ApoioPassos items={steps} />
         </Container>
       </Section>
 
-      {/* fecho no mesmo componente das outras páginas (título display em itálico), com o telefone no lugar do formulário */}
+      {/* fecho no mesmo componente das outras páginas, com o telefone no lugar do formulário */}
       <CTASection
         id="agora"
-        tone="noite"
+        tone="osso"
         eyebrow="Não espere"
         title="Está com dor agora?"
         description="Fale com a Dra. Ana pelo WhatsApp e receba orientação para aliviar o desconforto até o atendimento. Se preferir, ligue."

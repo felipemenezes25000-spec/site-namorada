@@ -40,7 +40,7 @@ export function ogImageUrl(): string {
   return `${absoluteUrl(ogImage.path)}?v=${ogImage.version}`;
 }
 
-/** Foto da Dra. exibida em /sobre (menos de 300 kB): imagem do Person e do Dentist no JSON-LD. */
+/** Foto da Dra. exibida em /sobre (menos de 300 kB): imagem do Person no JSON-LD (o Dentist usa o logo). */
 const FOTO_DRA = "/dra-ana-retrato.jpg";
 /** Logo leve (512 px, menos de 100 kB) para o JSON-LD. */
 const LOGO = "/brand/logo-512.png";
@@ -146,7 +146,19 @@ const KNOWS_ABOUT = [
   "Estética do sorriso",
 ];
 
-/** Schema principal: Dentist + LocalBusiness. Sem preço e sem aggregateRating (não há avaliações reais). */
+/**
+ * Foco de atuação para o `description` do Dentist: só o que `KNOWS_ABOUT` também afirma.
+ * "Cirurgia oral" fica de fora até a especialidade constar no registro do CRO (DESIGN.md 0.7);
+ * `siteConfig.focus` não é usado aqui por citá-la.
+ */
+const FOCO_JSONLD =
+  "Odontologia preventiva, saúde bucal, estética do sorriso e atendimento humanizado.";
+
+/**
+ * Schema principal: Dentist + LocalBusiness. Sem preço e sem aggregateRating (não há avaliações reais).
+ * `image` e `logo` são o logo do consultório (a foto da doutora é da Person). Sem `alternateName`,
+ * `openingHoursSpecification` nem `sameAs` além do Instagram até a Dra. confirmar os dados.
+ */
 export function dentistSchema() {
   const { address } = siteConfig;
   const lat = Number.parseFloat(address.geo.lat);
@@ -170,10 +182,10 @@ export function dentistSchema() {
     "@id": ID.dentist,
     name: siteConfig.doctorName,
     description: localize(
-      `${siteConfig.title} com consultório na ${locale.bairro}, ${localeTexto("regiaoZona")}, em atendimento particular. ${siteConfig.focus}`,
+      `${siteConfig.title} com consultório na ${locale.bairro}, ${localeTexto("regiaoZona")}, em atendimento particular. ${FOCO_JSONLD}`,
     ),
     url: siteConfig.url,
-    image: absoluteUrl(FOTO_DRA),
+    image: absoluteUrl(LOGO),
     logo: absoluteUrl(LOGO),
     ...(hasPhone ? { telephone: `+${siteConfig.phone}` } : {}),
     ...(isPlaceholder(siteConfig.email) ? {} : { email: siteConfig.email }),
@@ -205,7 +217,6 @@ export function dentistSchema() {
       target: {
         "@type": "EntryPoint",
         urlTemplate: absoluteUrl("/agendamento"),
-        inLanguage: "pt-BR",
         actionPlatform: [
           "https://schema.org/DesktopWebPlatform",
           "https://schema.org/MobileWebPlatform",
@@ -213,7 +224,6 @@ export function dentistSchema() {
       },
     },
     founder: { "@id": ID.person },
-    employee: { "@id": ID.person },
     knowsAbout: KNOWS_ABOUT,
     hasOfferCatalog: {
       "@type": "OfferCatalog",
@@ -236,6 +246,7 @@ export const FAQ_FORA_DO_SCHEMA: ReadonlySet<string> = new Set([
   "Quais são as formas de pagamento?",
 ]);
 
+/** FAQPage: mantido pelo valor semântico, não por resultado enriquecido (o Google o aposentou em 2026). */
 export function faqSchema(items: readonly { q: string; a: string }[]) {
   return {
     "@context": "https://schema.org",
@@ -251,8 +262,10 @@ export function faqSchema(items: readonly { q: string; a: string }[]) {
 }
 
 /**
- * Perguntas que NÃO se repetem em `homeFaqs`. O Google pede FAQPage só com conteúdo exclusivo da
- * página; a página decide: `const ex = exclusiveFaqs(faqs); ex.length > 0 && faqSchema(ex)`.
+ * Perguntas que NÃO se repetem em `homeFaqs`. Desde 2026 o Google não mostra mais o resultado
+ * enriquecido de FAQ (deixou de aparecer em 7/05/2026); o FAQPage fica pelo valor semântico
+ * (leitores de máquina e mecanismos de resposta), então só entra conteúdo exclusivo da página, sem
+ * repetir a mesma pergunta em várias URLs: `const ex = exclusiveFaqs(faqs); ex.length > 0 && faqSchema(ex)`.
  * A lista visível continua inteira; só o JSON-LD usa o recorte.
  */
 export function exclusiveFaqs<T extends { q: string }>(items: readonly T[]): T[] {
@@ -261,9 +274,12 @@ export function exclusiveFaqs<T extends { q: string }>(items: readonly T[]): T[]
 }
 
 export function breadcrumbSchema(items: { name: string; path: string }[]) {
+  const last = items[items.length - 1];
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
+    // @id estável (URL da página + #breadcrumb); nenhum outro nó o cita, então não cria referência solta.
+    ...(last ? { "@id": `${absoluteUrl(last.path)}#breadcrumb` } : {}),
     itemListElement: items.map((item, index) => ({
       "@type": "ListItem",
       position: index + 1,
@@ -312,7 +328,8 @@ export function medicalWebPageSchema({
             name: localize(about.name),
             ...(about.description ? { description: localize(about.description) } : {}),
             ...(about.extra ?? {}),
-            provider: { "@id": ID.dentist },
+            // sem `provider`: a propriedade não existe em MedicalProcedure no schema.org. O vínculo
+            // com o consultório fica em MedicalWebPage.publisher e em Dentist.hasOfferCatalog.
           },
         }
       : {}),
@@ -331,7 +348,11 @@ export function websiteSchema() {
   };
 }
 
-/** Schema da profissional (Person) — autoridade E-E-A-T para o Google. */
+/**
+ * Schema da profissional (Person) — autoridade E-E-A-T para o Google.
+ * Definido no grafo global (layout) com o mesmo `@id` que /sobre usa; /sobre pode emitir a versão
+ * enriquecida (alumniOf, sameAs) e o consumidor funde por `@id`.
+ */
 export function personSchema(opts?: { sameAs?: string[]; alumniOf?: string[] }) {
   const sameAs = [siteConfig.instagramUrl, siteConfig.lattesUrl, ...(opts?.sameAs ?? [])].filter(
     (u, i, all) => !isPlaceholder(u) && all.indexOf(u) === i,
@@ -375,7 +396,6 @@ export function servicesSchema(items: { name: string; slug: string; excerpt: str
         name: t.name,
         description: localize(t.excerpt),
         url: absoluteUrl(`/tratamentos/${t.slug}`),
-        provider: { "@id": ID.dentist },
       },
     })),
   };

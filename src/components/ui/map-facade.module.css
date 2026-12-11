@@ -18,7 +18,8 @@
   min-height: max(220px, var(--mf-min, 20rem));
   overflow: hidden;
   border: 1px solid var(--ouro);
-  border-radius: 999px 999px 0 0;
+  /* redesenho 2026-12: canto suave no lugar do arco */
+  border-radius: var(--r-lg);
   background: color-mix(in srgb, var(--fg) 5%, var(--bg));
   color: var(--fg);
   text-align: center;

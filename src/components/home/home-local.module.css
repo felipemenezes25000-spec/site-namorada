@@ -1,0 +1,54 @@
+/* Localização na home (redesenho 2026-12). */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-7) var(--gap);
+}
+.info {
+  min-width: 0;
+}
+.title {
+  margin: var(--s-4) 0 var(--s-5);
+  max-width: 20ch;
+}
+.addr {
+  display: grid;
+  gap: var(--s-1);
+  font-style: normal;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--fg);
+}
+.street {
+  font-family: var(--font-display-hy), Georgia, serif;
+  font-weight: 600;
+  font-size: 1.625rem;
+  line-height: 1.2;
+  color: var(--head);
+}
+.note {
+  max-width: 32rem;
+  margin: var(--s-4) 0 0;
+}
+.btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  margin-top: var(--s-6);
+}
+.phone {
+  margin: var(--s-3) 0 0;
+  color: var(--fg-2);
+}
+.map {
+  min-width: 0;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+@media (min-width: 760px) {
+  .grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    column-gap: clamp(2rem, 5vw, 6rem);
+  }
+}

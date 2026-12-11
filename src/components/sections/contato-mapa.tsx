@@ -5,29 +5,28 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 import { MapCTA, WhatsAppCTA } from "@/components/ui/cta";
 import { waMessages } from "@/lib/whatsapp";
 import { MapFacade } from "@/components/ui/map-facade";
-import { FioRule } from "@/components/brand/fio-rule";
 import { EnderecoLinha } from "./contato-endereco";
 import styles from "./contato-sections.module.css";
 
 /** "Freguesia do Ó" nunca deixa o "Ó" sozinho na linha. */
-const REGIAO = locale.regiao.replace(/ (\S+)$/, " $1");
+const REGIAO = locale.regiao.replace(/ (\S+)$/, " $1");
 
 /**
- * "Como chegar" de /contato (DESIGN.md 5.6), tom noite: endereço em display, a via, a referência
- * ("travessa da Av. Edgar Facó", que já consta nas perguntas frequentes), o CEP e o mapa em arco
- * com fio dourado (`MapFacade`: o iframe do Google só é montado depois do toque, então a página
- * não faz nenhuma requisição ao Google ao carregar). Nada sobre estacionamento nem acessibilidade:
- * são fatos que dependem da confirmação da Dra. Servidor, com a fachada como ilha. Esconde a
- * barra do celular: o botão de WhatsApp da própria seção já cumpre o papel.
+ * "Como chegar" de /contato (redesenho 2026-12), tom noite: endereço em serifa, a via, a referência
+ * ("travessa da Av. Edgar Facó", que já consta nas perguntas frequentes), o CEP e o mapa em fachada de
+ * canto suave (`MapFacade`: o iframe do Google só é montado depois do toque, então a página não faz
+ * nenhuma requisição ao Google ao carregar). Nada sobre estacionamento nem acessibilidade: são fatos
+ * que dependem da confirmação da Dra. Servidor, com a fachada como ilha. Esconde a barra do celular:
+ * o botão de WhatsApp da própria seção já cumpre o papel.
  */
 export function ContatoMapa({ id = "como-chegar" }: { id?: string }) {
   return (
     <Section tone="noite" id={id} hideFloating aria-labelledby={`${id}-titulo`}>
       <Container>
-        <div className={`grid12 ${styles.mapGrid}`}>
+        <div className={styles.mapGrid}>
           <div className={styles.head}>
             <Eyebrow>Localização</Eyebrow>
-            <h2 id={`${id}-titulo`} className="t-d2">
+            <h2 id={`${id}-titulo`} className={`t-d2 ${styles.headTitle}`}>
               Como chegar
             </h2>
             <p className={`t-lead ${styles.lead}`}>
@@ -36,9 +35,8 @@ export function ContatoMapa({ id = "como-chegar" }: { id?: string }) {
             </p>
 
             <div className={styles.addrBlock}>
-              <FioRule />
-              <p className={`t-d3 display ${styles.addr}`}>{locale.ruaNumero}</p>
-              <p className={`t-body ${styles.addrSub}`}>
+              <p className={`t-d3 ${styles.addrBig}`}>{locale.ruaNumero}</p>
+              <p className={`t-body ${styles.addrSubDark}`}>
                 <EnderecoLinha />
               </p>
               <dl className={styles.refs}>

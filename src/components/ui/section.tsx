@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-export type SectionTone = "osso" | "papel" | "noite" | "verde" | "noite-fundo";
+export type SectionTone = "osso" | "papel" | "salvia" | "noite" | "verde" | "noite-fundo";
 
 /**
  * Seção com tom (DESIGN.md 4.1). Grava `data-tone`, que define as variáveis

@@ -1,62 +1,29 @@
-/* /obrigado: abertura osso com o arco do fio grande à direita (no celular, um arco pequeno ao lado do
-   kicker) e uma faixa verde com o que acontece agora. Sem cartão, sem sombra. */
+/* /obrigado (redesenho 2026-12): abertura em tom salvia com o próximo passo e um cartão leve com o
+   que acontece agora; faixa osso com o mapa e a identificação. Sem sombra em repouso. */
 
 .abertura {
-  padding-top: var(--s-5);
-  padding-bottom: var(--s-7);
+  padding-top: var(--s-6);
+  padding-bottom: var(--s-8);
 }
-
 .main {
   min-width: 0;
 }
-
-.kickLinha {
-  display: flex;
-  align-items: center;
-  gap: var(--s-3);
-}
-.arcoMini {
-  flex: none;
-  width: calc(var(--s-7) + var(--s-1));
-}
-.arcoMini path {
-  stroke-width: 9;
-}
-.arcoGrande {
-  display: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .arcoMini path,
-  .arcoGrande path {
-    animation: obrDesenha var(--d-arco) var(--ease-fio) 0.25s backwards;
-  }
-}
-@keyframes obrDesenha {
-  from {
-    stroke-dashoffset: 1;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
 .title {
   margin: var(--s-4) 0 0;
   max-width: 14ch;
+  text-wrap: balance;
 }
 .title:focus {
   outline: none;
 }
-
 .lead {
   max-width: 34rem;
   margin: var(--s-4) 0 0;
 }
 .urgente {
   margin: var(--s-4) 0 0;
+  max-width: 34rem;
 }
-
 .actions {
   display: flex;
   flex-direction: column;
@@ -69,25 +36,54 @@
 }
 .back {
   align-self: flex-start;
-  min-height: calc(var(--s-6) + var(--s-3));
+  min-height: var(--s-8);
 }
 
-/* faixa verde */
+/* cartão "O que acontece agora" */
 .passos {
   min-width: 0;
+  margin-top: var(--s-7);
+  padding: var(--s-5);
+  border: 1px solid var(--borda);
+  border-top: 3px solid var(--ouro);
+  border-radius: var(--r-md);
+  background: var(--superficie);
+  color: var(--fg);
+}
+.passos h2 {
+  margin: 0;
+  color: var(--head);
 }
 .lista {
-  margin-top: var(--s-4);
+  display: grid;
+  gap: var(--s-4);
+  margin: var(--s-4) 0 0;
+  padding: 0;
+  list-style: none;
 }
+.passo {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: var(--s-2);
+}
+
+/* faixa osso */
 .chegar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-4);
   min-width: 0;
-  margin-top: var(--s-7);
+}
+.chegarTxt {
+  min-width: 0;
+}
+.chegarTxt h2 {
+  margin: 0;
 }
 .chegarTexto {
-  margin: var(--s-3) 0 0;
-}
-.mapa {
-  margin-top: var(--s-5);
+  margin: var(--s-2) 0 0;
 }
 .trust {
   margin-top: var(--s-7);
@@ -98,19 +94,9 @@
     padding-top: var(--s-7);
     padding-bottom: var(--s-9);
   }
-  .arcoMini {
-    display: none;
-  }
-  .arcoGrande {
-    display: block;
-    align-self: start;
-    justify-self: end;
-    width: 100%;
-    max-width: calc(var(--s-10) * 2 + var(--s-8) + var(--s-4) + var(--s-1));
-    margin-top: var(--s-2);
-  }
-  .arcoGrande path {
-    stroke-width: 4;
+  .passos {
+    margin-top: 0;
+    padding: var(--s-6);
   }
   .actions {
     flex-direction: row;
@@ -122,11 +108,11 @@
     width: auto;
   }
   .chegar {
-    margin-top: 0;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-5) var(--gap);
   }
-}
-
-@media (min-width: 760px) {
   .trust {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

@@ -22,20 +22,32 @@
    ========================================================================== */
 
 :root {
-  /* ----- cores (2.1) ----- */
-  --osso: #fbf8f1;
-  --papel: #f3ede0;
-  --areia: #efe5d0;
+  /* ----- cores (redesenho 2026-12: paleta do manual de identidade oficial) -----
+     Manual: verde #22513A (autoridade), dourado #B69050 (detalhe), off-white #FCFCFC (respiro);
+     apoio: verde escuro #1B4030, dourado suave #C6A56E, bege #EFE7DA, verde claro #DDE8E1.
+     Proporção 70% claro, 20% verde, 10% dourado. Contrastes medidos em docs/redesign-seo-2026-12/02. */
+  --osso: #fcfbf8; /* off-white do manual com um toque quente: fundo base */
+  --papel: #f6f1e9; /* bege do manual, mais claro: seção alternada */
+  --areia: #efe7da; /* bege oficial: painéis e figuras */
+  --salvia: #e7efe9; /* verde claro do manual, mais claro: seção de acolhimento */
+  --salvia-forte: #dde8e1; /* verde claro oficial: painel do retrato */
   --verde: #22513a;
-  --verde-escuro: #1a4230;
-  --noite: #0f2a1e;
-  --noite-fundo: #08170f;
-  --tinta: #16251d;
-  --tinta-2: #44564b;
+  --verde-escuro: #1b4030;
+  --noite: #1b4030; /* fundo escuro = verde escuro oficial */
+  --noite-fundo: #10281d;
+  --tinta: #1c2a23;
+  --tinta-2: #4a5a51;
   --ouro: #b69050; /* só fios e ornamentos: nunca texto */
-  --ouro-tinta: #76591e; /* texto dourado sobre claro */
-  --ouro-claro: #dcc285; /* texto e fios sobre escuro */
-  --ouro-hover: #e6cf9b;
+  --ouro-tinta: #7a5c20; /* texto dourado sobre claro */
+  --ouro-claro: #d4b67c; /* texto e fios sobre escuro */
+  --ouro-hover: #e0c795;
+  --superficie: #ffffff;
+  --borda: #e3ddd2; /* contorno decorativo de cartões */
+  /* raios (redesenho): cartões e figuras com canto suave; botões continuam em pílula */
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --sombra-suave: 0 1px 2px rgba(27, 64, 48, 0.06), 0 12px 32px -18px rgba(27, 64, 48, 0.28);
   /* numerais grandes (.num-lg, .num-xl) sobre tons claros: >= 3:1 sobre osso (4,74), papel (4,31) e areia (4,02).
      Sobre noite e verde vira --ouro-claro (ver [data-tone] abaixo). Não vale para fios e ornamentos: esses seguem --ouro. */
   --ouro-numeral: #8a6a28;
@@ -64,7 +76,7 @@
     env(safe-area-inset-left, 0px),
     env(safe-area-inset-right, 0px)
   );
-  --rail: 0px; /* trilho do Fio: >= 1100px reserva 56px à esquerda em TODAS as páginas (um único gutter) */
+  --rail: 0px; /* o trilho de losangos saiu no redesenho 2026-12: nenhuma reserva à esquerda */
   --wrap-max: 1480px; /* >= 1700px: 1640px */
   --gap: clamp(16px, 2.4vw, 32px);
   /* escala de espaço (contrato do base): use var(--s-n) em padding, margin e gap dos módulos novos.
@@ -125,7 +137,6 @@
 @media (min-width: 1100px) {
   :root {
     --h-header: 4.75rem;
-    --rail: 56px;
   }
 }
 @media (min-width: 1700px) {
@@ -154,6 +165,11 @@
 }
 [data-tone="papel"] {
   --bg: var(--papel);
+}
+/* verde-claro do manual (acolhimento): títulos no verde escuro oficial */
+[data-tone="salvia"] {
+  --bg: var(--salvia);
+  --head: var(--verde-escuro);
 }
 [data-tone="noite"],
 [data-tone="verde"] {
@@ -236,7 +252,7 @@
 
   h1,
   h2 {
-    font-family: var(--font-display-hy), Didot, "Bodoni 72", Georgia, serif;
+    font-family: var(--font-display-hy), Georgia, "Times New Roman", serif;
     font-weight: var(--d-wght);
     color: var(--head);
     text-wrap: balance;
@@ -388,6 +404,9 @@
   }
 
   /* --------------------------- Tipografia (2.2) --------------------------- */
+  /* Títulos (redesenho 2026-12): Cormorant Garamond, a serifa recomendada pelo manual de identidade.
+     Peso 500 nos grandes e 600 nos pequenos (a Cormorant fica fina abaixo de ~28px).
+     Escala do briefing: H1 da home 38 a 68px, H1 interno 34 a 58px, H2 30 a 46px. */
   .display,
   .t-d1,
   .t-d1i,
@@ -395,67 +414,49 @@
   .t-d3,
   .t-d4,
   .t-row {
-    font-family: var(--font-display-hy), Didot, "Bodoni 72", Georgia, serif;
-    font-weight: var(--d-wght);
-    font-optical-sizing: none;
-    font-variation-settings: "opsz" var(--d-opsz);
+    font-family: var(--font-display-hy), Georgia, "Times New Roman", serif;
+    font-weight: 500;
+    font-optical-sizing: auto;
+    font-variation-settings: normal;
     color: var(--head);
     text-wrap: balance;
     hyphens: manual;
     /* a palavra longa quebra em vez de vazar (texto a 200%, 320px) */
     overflow-wrap: anywhere;
   }
-  /* Tamanho = o clamp de sempre, com TETO em vw: a 200% de texto (rem dobra) o título não passa da
-     largura da tela. Nas telas normais o teto nunca é o menor valor. */
+  /* Tamanho = clamp com TETO em vw: a 200% de texto (rem dobra) o título não passa da largura da tela. */
   .t-d1 {
-    font-size: min(clamp(2.875rem, 0.9rem + 7vw, 6.75rem), 13vw);
-    line-height: 1;
-    letter-spacing: -0.022em;
-  }
-  /* Só os títulos grandes (>= 64px) usam a serifa fina: peso 450 e opsz 48 */
-  @media (min-width: 1200px) {
-    .t-d1,
-    .t-d1i,
-    .t-d4 {
-      font-weight: 450;
-      font-variation-settings: "opsz" var(--d-opsz-grande);
-    }
-  }
-  @media (min-width: 1100px) {
-    .t-d1 {
-      line-height: 0.95;
-    }
+    font-size: min(clamp(2.375rem, 1.55rem + 3.5vw, 4.25rem), 12vw);
+    line-height: 1.04;
+    letter-spacing: -0.012em;
   }
   .t-d1i {
-    font-size: min(clamp(2.5rem, 1.1rem + 5vw, 5.25rem), 12vw);
-    line-height: 1.02;
-    letter-spacing: -0.02em;
+    font-size: min(clamp(2.125rem, 1.45rem + 2.9vw, 3.625rem), 11vw);
+    line-height: 1.06;
+    letter-spacing: -0.01em;
   }
   .t-d2 {
-    font-size: min(clamp(2.5rem, 1.6rem + 3.2vw, 4rem), 11vw);
-    line-height: 1.04;
-    letter-spacing: -0.02em;
+    font-size: min(clamp(1.875rem, 1.3rem + 2.1vw, 2.875rem), 10vw);
+    line-height: 1.1;
+    letter-spacing: -0.008em;
   }
   .t-d3 {
-    font-size: min(clamp(1.75rem, 1.25rem + 2.2vw, 2.75rem), 9vw);
-    line-height: 1.14;
-    letter-spacing: -0.012em;
+    font-size: min(clamp(1.5rem, 1.18rem + 1.2vw, 2.125rem), 9vw);
+    line-height: 1.18;
+    letter-spacing: -0.004em;
+    font-weight: 600;
   }
   .t-d4 {
     font-style: italic;
-    font-size: min(clamp(1.75rem, 1rem + 4vw, 4.5rem), 9vw);
-    line-height: 1.12;
-    letter-spacing: -0.01em;
-  }
-  @media (min-width: 1100px) {
-    .t-d4 {
-      line-height: 1.08;
-    }
+    font-size: min(clamp(1.625rem, 1.1rem + 2.2vw, 2.875rem), 9vw);
+    line-height: 1.2;
+    letter-spacing: 0;
   }
   .t-row {
-    font-size: min(clamp(1.75rem, 1rem + 2.2vw, 2.75rem), 9vw);
-    line-height: 1.1;
-    letter-spacing: -0.01em;
+    font-size: min(clamp(1.5rem, 1.15rem + 1.3vw, 2.125rem), 9vw);
+    line-height: 1.15;
+    letter-spacing: 0;
+    font-weight: 600;
   }
 
   .t-lead {
@@ -486,26 +487,31 @@
     font-weight: 500;
   }
 
-  /* Itálico pequeno: kicker, folio, numeral, legenda "Fig.", rótulo de campo. */
-  .t-kicker,
-  .t-folio,
+  /* Itálico pequeno (numeral de sequência, rótulo de campo): Cormorant itálica 600. */
   .it-sm {
-    font-family: var(--font-display-hy), Didot, "Bodoni 72", Georgia, serif;
+    font-family: var(--font-display-hy), Georgia, serif;
     font-style: italic;
-    font-weight: 500;
-    font-optical-sizing: none;
-    font-variation-settings: "opsz" 11;
+    font-weight: 600;
     font-feature-settings: "lnum";
     color: var(--accent);
   }
-  .t-kicker {
-    font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.5rem);
-    line-height: 1.3;
-    letter-spacing: 0;
+  /* Linha-chamada acima do título (redesenho): sans 500, caixa alta curta e espaçada, como o CRO do
+     manual de identidade ("C R O - S P"). Só rótulos curtos (até ~6 palavras); nunca frase longa. */
+  .t-kicker,
+  .t-folio {
+    font-family: var(--font-sans), system-ui, sans-serif;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-variant-numeric: lining-nums;
+    color: var(--accent);
   }
   .t-folio {
-    font-size: 1.125rem;
-    line-height: 1;
+    letter-spacing: 0.12em;
+    color: var(--fg-2);
     min-width: 0;
     overflow-wrap: break-word;
   }
@@ -857,156 +863,6 @@
     }
   }
 
-  /* Trilho (desktop): ver FioRail. */
-  .rail {
-    position: fixed;
-    /* telas largas: o trilho acompanha a coluna de conteúdo, não a borda da janela */
-    left: max(var(--pad), calc((100vw - var(--wrap-max)) / 2 + var(--pad)));
-    top: calc(var(--h-header) + 24px);
-    bottom: calc(40px + var(--h-cookie));
-    width: 44px;
-    z-index: var(--z-rail);
-    display: none;
-    transition: opacity var(--d-base) var(--ease-toque);
-    --rail-ink: var(--ouro-tinta);
-    --rail-fio: var(--fio);
-    --rail-bg: var(--osso);
-    --rail-txt: var(--tinta-2);
-  }
-  @media (min-width: 1100px) and (min-height: 521px) {
-    .rail {
-      display: block;
-    }
-  }
-  /* o tom vem de cada peça (data-t, posto por FioRail): cada uma lê a seção sob o seu centro */
-  .rail [data-t="papel"] {
-    --rail-bg: var(--papel);
-  }
-  .rail [data-t="noite"] {
-    --rail-ink: var(--ouro-claro);
-    --rail-bg: var(--noite);
-    --rail-txt: var(--osso);
-  }
-  .rail [data-t="verde"] {
-    --rail-ink: var(--ouro-claro);
-    --rail-bg: var(--verde);
-    --rail-txt: var(--osso);
-  }
-  /* some quando o rodapé entra na tela (o rodapé é de outra composição) */
-  .rail[data-rail-hidden] {
-    opacity: 0;
-    visibility: hidden;
-    transition:
-      opacity var(--d-base) var(--ease-toque),
-      visibility 0s linear var(--d-base);
-  }
-  /* faixa dos losangos: abaixo do numeral e acima do texto vertical "CRO-SP" */
-  .rail-track {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 44px;
-    bottom: 140px;
-  }
-  /* Sem JavaScript o trilho não existe (a página não depende dele). */
-  html:not(.js) .rail {
-    display: none !important;
-  }
-  .rail-line {
-    position: absolute;
-    left: 21px;
-    top: 0;
-    bottom: 0;
-    width: 1px;
-    background: var(--rail-fio);
-  }
-  .rail-fill {
-    position: absolute;
-    left: 21px;
-    top: 0;
-    bottom: 0;
-    width: 1px;
-    background: var(--ouro);
-    transform-origin: 50% 0;
-    transform: scaleY(var(--rail-p, 0));
-  }
-  .rail-stop {
-    position: absolute;
-    left: 0;
-    width: 44px;
-    height: 44px;
-    margin-top: -22px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: color var(--d-toque);
-  }
-  .rail-dia {
-    display: block;
-    width: 9px;
-    height: 9px;
-    border: 1px solid var(--rail-ink);
-    background: var(--rail-bg);
-    transform: rotate(45deg);
-    transition:
-      transform var(--d-toque) var(--ease-toque),
-      background-color var(--d-toque) var(--ease-toque);
-  }
-  .rail-stop[aria-current="true"] .rail-dia {
-    background: var(--rail-ink);
-    transform: rotate(45deg) scale(1.25);
-  }
-  .rail-label {
-    position: absolute;
-    left: 40px;
-    top: 50%;
-    transform: translateY(-50%);
-    padding: 4px 10px;
-    white-space: nowrap;
-    background: var(--rail-bg);
-    color: var(--rail-txt);
-    font-size: 0.8125rem;
-    line-height: 1.3;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity var(--d-toque);
-  }
-  .rail-stop:hover .rail-label,
-  .rail-stop:focus-visible .rail-label {
-    opacity: 1;
-  }
-  .rail-num {
-    position: absolute;
-    left: 12px;
-    top: 0;
-    font-family: var(--font-display-hy), Didot, Georgia, serif;
-    font-style: italic;
-    font-weight: 500;
-    font-size: 1.125rem;
-    line-height: 1;
-    font-variation-settings: "opsz" 11;
-    font-feature-settings: "lnum";
-    color: var(--rail-ink);
-    background: var(--rail-bg);
-  }
-  .rail-cro {
-    position: absolute;
-    left: 14px;
-    bottom: 0;
-    writing-mode: vertical-rl;
-    transform: rotate(180deg);
-    max-height: 140px;
-    padding: 6px 2px;
-    font-size: 0.8125rem;
-    letter-spacing: 0.04em;
-    color: var(--rail-txt);
-    /* sem plaquinha retangular: um halo na cor da seção mantém o texto legível ao cruzar duas faixas */
-    text-shadow:
-      0 0 3px var(--rail-bg),
-      0 0 3px var(--rail-bg),
-      0 0 6px var(--rail-bg);
-  }
-
   /* Arco de sorriso sob o botão final (FioSmile): meia-elipse de borda, largura do botão + 20px de cada lado */
   .smile {
     position: relative;
@@ -1139,90 +995,32 @@
     height: auto;
   }
 
-  /* ------------------------- A luz que atravessa o título (3.2) ------------------------- */
-  @media (prefers-reduced-motion: no-preference) {
-    .luz {
-      --luz-a: var(--verde);
-      --luz-b: var(--luz);
-      background-image: linear-gradient(
-        100deg,
-        var(--luz-a) 0 40%,
-        var(--luz-b) 50%,
-        var(--luz-a) 60% 100%
-      );
-      background-size: 300% 100%;
-      background-position: 100% 0;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      -webkit-text-fill-color: transparent;
-      animation: luz var(--d-luz) var(--ease-fio) 0.6s backwards;
-    }
-    [data-tone="noite"] .luz,
-    [data-tone="verde"] .luz {
-      --luz-a: var(--osso);
-      --luz-b: var(--ouro-claro);
-    }
-    .luz .t-kicker {
-      -webkit-text-fill-color: currentColor;
-    }
-  }
-  @keyframes luz {
-    from {
-      background-position: 100% 0;
-    }
-    to {
-      background-position: 0 0;
-    }
-  }
-  /* polimento no ponteiro (só mouse): repete a passada */
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .luz {
-      transition: background-position 0.9s var(--ease-fio);
-    }
-    .luz:hover {
-      background-position: 0 0;
-    }
-  }
-  @media (forced-colors: active) {
-    .luz {
-      background: none;
-      -webkit-text-fill-color: currentColor;
-      color: CanvasText;
-    }
-  }
+  /* A "luz que atravessa o título" saiu no redesenho 2026-12: o título fica em cor sólida, sem
+     texto recortado em gradiente (a classe .luz continua no HTML e não faz nada). */
 
-  /* ------------------------------ Figura (3.3 / 3.4) ------------------------------ */
+  /* ------------------------------ Figura (redesenho 2026-12) ------------------------------ */
+  /* Foto real em canto var(--r-lg), com um filete dourado translúcido por dentro (o único detalhe dourado do bloco). */
   .fig {
     margin: 0;
   }
   .fig-frame {
     position: relative;
-    overflow: visible;
+    border-radius: var(--r-lg);
+    overflow: hidden;
   }
-  .fig-frame--filete::before {
+  .fig-frame--filete::after {
     content: "";
     position: absolute;
-    inset: 14px -14px -14px 14px;
-    border: 1px solid var(--ouro);
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgba(182, 144, 80, 0.35);
     pointer-events: none;
-  }
-  /* filete em arco: a mesma moldura do retrato da capa (topo arredondado, filete dourado deslocado) */
-  .fig-frame--arco::before {
-    content: "";
-    position: absolute;
-    inset: 14px -14px -14px 14px;
-    border: 1px solid var(--ouro);
-    border-radius: 999px 999px 0 0;
-    pointer-events: none;
-  }
-  .fig-frame--arco .fig-media {
-    border-radius: 999px 999px 0 0;
   }
   .fig-media {
     position: relative;
     overflow: hidden;
-    background: var(--papel);
+    background: var(--areia);
   }
   .fig-media img {
     display: block;
@@ -1256,17 +1054,9 @@
       opacity: 0;
     }
   }
-  .fig-frame--filete + .fig-cap {
-    margin-top: 32px;
-  }
   .fig-cap {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-    margin-top: 16px;
-  }
-  .fig-cap > .t-folio {
-    flex: none;
+    margin-top: var(--s-3);
+    color: var(--fg-2);
   }
 
   /* ------------------------ Lista editorial (IndexList) ------------------------ */
@@ -1313,11 +1103,10 @@
   .idx-link .idx-n {
     font-size: 1.125rem;
   }
+  /* o pontilhado de sumário saiu: o espaço entre título e número só empurra o número para a direita */
   .idx-dots {
     align-self: end;
     height: 0;
-    margin-bottom: 0.45em;
-    border-bottom: 1px dotted var(--ouro);
   }
   .idx-link .idx-pg {
     font-size: 1.125rem;
@@ -1348,16 +1137,15 @@
     padding-block: 28px;
   }
   .idx-passos .idx-num {
-    font-size: clamp(3rem, 2rem + 4vw, 5rem);
+    font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
     line-height: 1;
-    font-variation-settings: "opsz" var(--d-opsz);
   }
   .idx-passos .idx-sub {
     max-width: 34rem;
   }
   @media (min-width: 760px) {
     .idx-passos .idx-item {
-      grid-template-columns: clamp(5rem, 14vw, 9rem) minmax(0, 1fr);
+      grid-template-columns: clamp(3.5rem, 8vw, 5rem) minmax(0, 1fr);
       column-gap: var(--gap);
       padding-block: 36px;
     }
@@ -1381,7 +1169,7 @@
     width: 7px;
     height: 7px;
     border: 1px solid var(--accent);
-    transform: rotate(45deg) translateY(-1px);
+    border-radius: 50%;
   }
 
   /* contatos */
@@ -1430,6 +1218,12 @@
     font-weight: 500;
     color: var(--head);
     cursor: pointer;
+    transition: color var(--d-toque) var(--ease-toque);
+  }
+  @media (hover: hover) {
+    .faq-q:hover {
+      color: var(--accent);
+    }
   }
   .faq-q::-webkit-details-marker {
     display: none;
@@ -1439,8 +1233,8 @@
   }
   .faq-q svg {
     flex: none;
-    width: 22px;
-    height: 22px;
+    width: 20px;
+    height: 20px;
     color: var(--accent);
     transition: transform var(--d-base) var(--ease-toque);
   }
@@ -1454,7 +1248,7 @@
 
   /* -------------------------- Prose (páginas de texto) -------------------------- */
   .prose-ed {
-    max-width: 62ch;
+    max-width: 65ch;
     color: var(--fg-2);
     font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
     line-height: 1.65;
@@ -1464,23 +1258,23 @@
   }
   .prose-ed h2 {
     position: relative;
-    margin-top: 2.6em;
+    margin-top: 2.4em;
     padding-top: 1.1em;
-    font-family: var(--font-display-hy), Didot, "Bodoni 72", Georgia, serif;
-    font-weight: var(--d-wght);
-    font-optical-sizing: none;
-    font-variation-settings: "opsz" var(--d-opsz);
-    font-size: clamp(1.75rem, 1.25rem + 2.2vw, 2.75rem);
-    line-height: 1.14;
-    letter-spacing: -0.012em;
+    font-family: var(--font-display-hy), Georgia, "Times New Roman", serif;
+    font-weight: 600;
+    font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem);
+    line-height: 1.15;
+    letter-spacing: -0.006em;
     color: var(--head);
-    border-top: 1px solid var(--rule);
+    border-top: 1px solid var(--borda);
+    text-wrap: balance;
   }
   .prose-ed h3 {
     margin-top: 1.8em;
-    font-size: 1.25rem;
-    line-height: 1.3;
-    font-weight: 500;
+    font-family: var(--font-display-hy), Georgia, "Times New Roman", serif;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    font-weight: 600;
     color: var(--head);
   }
   .prose-ed p {
@@ -1511,7 +1305,7 @@
     width: 7px;
     height: 7px;
     border: 1px solid var(--accent);
-    transform: rotate(45deg);
+    border-radius: 50%;
   }
   .prose-ed ol > li {
     counter-increment: n;
@@ -1553,6 +1347,12 @@
     overflow-wrap: anywhere;
     min-width: 0;
   }
+  .trust-card {
+    padding: var(--s-5);
+    border: 1px solid var(--borda);
+    border-radius: var(--r-md);
+    background: var(--superficie);
+  }
   .trust-linha {
     position: relative;
     padding-block: 16px;
@@ -1590,7 +1390,7 @@
     right: 0;
     bottom: 0;
     height: 1px;
-    background: var(--fio);
+    background: var(--borda);
   }
   .hdr-in {
     display: flex;
@@ -1621,25 +1421,36 @@
   }
   .brand-nome {
     display: block;
-    font-family: var(--font-display-hy), Didot, "Bodoni 72", Georgia, serif;
-    font-weight: 500;
-    font-optical-sizing: none;
-    font-variation-settings: "opsz" 28;
-    font-size: 1.0625rem;
-    line-height: 1.1;
+    font-family: var(--font-display-hy), Georgia, serif;
+    font-weight: 600;
+    font-size: 1.25rem;
+    line-height: 1.05;
     color: var(--head);
     /* o nome quebra entre palavras, nunca no meio ("Beatr/iz") */
     overflow-wrap: normal;
   }
+  /* linha do CRO no lockup horizontal (manual 9.3): sans pequena e espaçada */
   .brand-sub {
     display: block;
-    font-size: 0.875rem;
+    margin-top: 3px;
+    font-size: 0.6875rem;
+    font-weight: 500;
     line-height: 1.2;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
     color: var(--fg-2);
+    font-variant-numeric: lining-nums;
   }
-  /* sobrenome: só quando a navegação horizontal aparece */
+  /* sobrenome: no celular fica só para leitor de tela (recorte, não display:none). Assim o nome
+     aparece UMA vez no HTML e na árvore de acessibilidade, em qualquer largura. */
   .brand-sobrenome {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
   .menu-btn {
     display: inline-flex;
@@ -1709,8 +1520,8 @@
     height: 5px;
     margin-right: 8px;
     border: 1px solid var(--ouro);
-    background: transparent;
-    transform: rotate(45deg);
+    background: var(--ouro);
+    border-radius: 50%;
   }
   .hdr .btn {
     white-space: nowrap;
@@ -1746,10 +1557,12 @@
       white-space: nowrap;
     }
     .brand-sobrenome {
-      display: inline;
-    }
-    .brand-sobrenome-sr {
-      display: none;
+      position: static;
+      width: auto;
+      height: auto;
+      margin: 0;
+      overflow: visible;
+      clip: auto;
     }
   }
   /* 1100 a 1279px: a barra não cabe inteira; sem a linha "Cirurgiã-dentista" e com os itens mais juntos. */
@@ -1840,7 +1653,7 @@
     right: 0;
     bottom: 0;
     height: 1px;
-    background: var(--fio);
+    background: var(--borda);
   }
   .sheet-link {
     display: flex;
@@ -1916,7 +1729,7 @@
     right: 0;
     top: 0;
     height: 1px;
-    background: var(--fio);
+    background: var(--borda);
   }
   .abar {
     transition:
@@ -1996,9 +1809,11 @@
     right: 0;
     bottom: var(--h-bar);
     z-index: var(--z-cookie);
-    padding: 8px var(--pad) calc(8px + env(safe-area-inset-bottom));
+    padding: 10px var(--pad) calc(10px + env(safe-area-inset-bottom));
     background: var(--osso);
     --bg: var(--osso);
+    border-radius: var(--r-md) var(--r-md) 0 0;
+    box-shadow: 0 -10px 28px -18px rgba(27, 64, 48, 0.35);
   }
   .ck:focus {
     outline: none;
@@ -2014,7 +1829,8 @@
     right: 0;
     top: 0;
     height: 1px;
-    background: var(--fio);
+    border-radius: var(--r-md) var(--r-md) 0 0;
+    background: var(--borda);
   }
   .ck-txt {
     font-size: 0.9375rem;
@@ -2066,6 +1882,7 @@
       justify-content: space-between;
       gap: 32px;
       padding-block: 14px;
+      border-radius: 0;
     }
     .ck-acoes {
       flex: none;
@@ -2100,6 +1917,8 @@
       flex-direction: column;
       align-items: stretch;
       gap: 6px;
+      border-radius: 0;
+      box-shadow: none;
     }
     .ck-txt {
       font-size: 0.875rem;
@@ -2113,15 +1932,10 @@
   /* ------------------------------ Formulário (Field) ------------------------------ */
   .fld-label {
     display: block;
-    margin-bottom: 4px;
-    font-family: var(--font-display-hy), Didot, "Bodoni 72", Georgia, serif;
-    font-style: italic;
+    margin-bottom: 0.375rem;
+    font-size: 1rem;
     font-weight: 500;
-    font-optical-sizing: none;
-    font-variation-settings: "opsz" 11;
-    font-feature-settings: "lnum";
-    font-size: 1.125rem;
-    line-height: 1.3;
+    line-height: 1.35;
     color: var(--head);
   }
   .fld-hint {
@@ -2134,17 +1948,18 @@
   .fld {
     display: block;
     width: 100%;
-    min-height: 52px;
-    padding: 12px 0;
-    border: 0;
-    border-bottom: 1px solid var(--linha);
-    border-radius: 0;
-    background: transparent;
+    min-height: 3.25rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--linha);
+    border-radius: var(--r-sm);
+    background: var(--superficie);
     color: var(--fg);
     font-family: inherit;
     font-size: 1.0625rem; /* 17px: evita o zoom do iOS */
     line-height: 1.4;
-    transition: border-color var(--d-toque);
+    transition:
+      border-color var(--d-toque),
+      box-shadow var(--d-toque);
   }
   .fld::placeholder {
     color: var(--fg-2);
@@ -2152,17 +1967,16 @@
   }
   .fld:focus {
     outline: none;
-    border-bottom: 2px solid var(--verde);
-    padding-bottom: 11px;
+    border-color: var(--verde);
+    box-shadow: 0 0 0 1px var(--verde);
   }
   .fld:focus-visible {
     outline: 2px solid var(--focus);
-    outline-offset: 4px;
-    box-shadow: none;
+    outline-offset: 2px;
   }
   .fld[aria-invalid="true"] {
-    border-bottom: 2px solid var(--erro);
-    padding-bottom: 11px;
+    border-color: var(--erro);
+    box-shadow: 0 0 0 1px var(--erro);
   }
   .fld:disabled {
     opacity: 0.6;
@@ -2174,11 +1988,11 @@
   select.fld {
     appearance: none;
     -webkit-appearance: none;
-    padding-right: 36px;
+    padding-right: 2.5rem;
     cursor: pointer;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322513A' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
-    background-position: right 4px center;
+    background-position: right 0.75rem center;
     background-size: 20px 20px;
   }
   .fld-erro {
@@ -2216,6 +2030,7 @@
     padding: 0 20px;
     border: 1px solid var(--verde);
     border-radius: 999px;
+    background: var(--superficie);
     color: var(--verde);
     font-size: 1rem;
     font-weight: 500;
@@ -2269,7 +2084,8 @@
     height: 24px;
     margin: 10px 14px 10px 0;
     border: 1px solid var(--linha);
-    background: transparent;
+    border-radius: 0.375rem;
+    background: var(--superficie);
     color: var(--osso);
   }
   .chk-box svg {
@@ -2483,17 +2299,17 @@
     margin-top: clamp(20px, 5vw, 72px);
   }
   .ft-legal {
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
     line-height: 1.5;
   }
   .ft-legal .foot-link {
     min-height: 44px;
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
   }
   .ft-legal-note {
     margin: 8px 0 0;
     max-width: 48rem;
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
     line-height: 1.5;
     color: var(--fg-2);
   }
@@ -2612,7 +2428,8 @@
       gap: 8px;
     }
   }
-  @media (max-width: 339px) {
+  /* até 429px (390px é o celular mais comum): o rótulo inteiro passa da largura do botão, então a barra mostra "WhatsApp" */
+  @media (max-width: 429px) {
     .abar .cta-full {
       display: none;
     }
@@ -2654,16 +2471,14 @@
   }
   /* O mínimo dos numerais é limitado pela largura da tela: com o texto ampliado a 200% eles não
      dobram de tamanho até passar da coluna (a 390px e texto normal o tamanho é o mesmo de antes). */
+  /* redesenho 2026-12: sem numeral gigante. O lg virou um numeral de sequência discreto (Cormorant itálica);
+     o xl (decorativo) não renderiza mais (ver ui/numeral.tsx) e a classe fica só por segurança. */
   .num-lg {
-    font-size: clamp(min(5rem, 20.5vw), 12vw, 9rem);
-    font-variation-settings: "opsz" var(--d-opsz-grande);
-    color: var(--ouro-numeral);
+    font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+    color: var(--accent);
     max-width: 100%;
   }
   .num-xl {
-    font-size: clamp(min(9rem, 36.9vw), 26vw, 18rem);
-    font-variation-settings: "opsz" var(--d-opsz-grande);
-    color: var(--ouro-numeral);
-    max-width: 100%;
+    display: none;
   }
 }

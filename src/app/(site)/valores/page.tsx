@@ -12,14 +12,12 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { AgendarCTA, WhatsAppCTA } from "@/components/ui/cta";
+import { PageHero } from "@/components/sections/page-hero";
 import { FAQSection } from "@/components/sections/faq-section";
 import { CTASection } from "@/components/sections/cta-section";
 import { ApoioCabeca } from "@/components/sections/apoio-cabeca";
-import { ApoioCinco } from "@/components/sections/apoio-cinco";
-import { ApoioDuas } from "@/components/sections/apoio-duas";
-import { ApoioHero } from "@/components/sections/apoio-hero";
-import { ApoioPrincipios } from "@/components/sections/apoio-principios";
-import { ApoioLinha } from "@/components/sections/apoio-linha";
+import { ApoioCartoes } from "@/components/sections/apoio-cartoes";
+import { ApoioPassos } from "@/components/sections/apoio-passos";
 import { ApoioDeclaracao } from "@/components/sections/apoio-declaracao";
 import { ApoioAutoria } from "@/components/sections/apoio-autoria";
 
@@ -35,26 +33,21 @@ export const metadata: Metadata = buildMetadata({
 const principles = [
   {
     title: "Atendimento exclusivamente particular",
-    description: `Atendimento particular no consultório da ${locale.bairro}, ${locale.zona}, sem convênios ou planos de saúde. Cada consulta tem o tempo que o seu caso pede.`,
+    text: `Atendimento particular no consultório da ${locale.bairro}, ${locale.zona}, sem convênios ou planos de saúde. Cada consulta tem o tempo que o seu caso pede.`,
   },
   {
     title: "Orçamento só após avaliação clínica",
-    description:
-      "Cada caso é único: é o diagnóstico que define o que precisa ser feito. Depois da avaliação, você recebe o plano completo, com etapas e orçamento. O valor da consulta de avaliação é informado pelo WhatsApp ao agendar.",
+    text: "Cada caso é único: é o diagnóstico que define o que precisa ser feito. Depois da avaliação, você recebe o plano completo, com etapas e orçamento. O valor da consulta de avaliação é informado pelo WhatsApp ao agendar.",
   },
   {
     title: "Sem pressão para fechar na hora",
-    description:
-      "Você recebe o plano, leva para casa se quiser, pensa com calma e decide no seu tempo. Não existe venda na consulta.",
+    text: "Você recebe o plano, leva para casa se quiser, pensa com calma e decide no seu tempo. Não existe venda na consulta.",
   },
   {
     title: "Transparência em cada etapa",
-    description:
-      "Antes de qualquer procedimento, você sabe o que será feito, por que está sendo indicado e quanto custa. Sem surpresas no final.",
+    text: "Antes de qualquer procedimento, você sabe o que será feito, por que está sendo indicado e quanto custa. Sem surpresas no final.",
   },
 ];
-
-const PRINCIPIOS_N = principles.length;
 
 const budgetSteps = [
   {
@@ -96,9 +89,9 @@ const pageSchema = medicalWebPageSchema({
 });
 
 /**
- * /valores (DESIGN.md 5.8): osso (abertura com o numeral 4) · papel (quatro princípios em numerais
- * monumentais) · osso (como o orçamento é apresentado, em fio com losangos) · noite (declaração) ·
- * papel (dúvidas) · osso (fecho). Sem preço, desconto ou comparação.
+ * /valores (briefing 7.2): papel (abertura, sem foto) · osso (quatro princípios em cartões) · papel
+ * (como o orçamento é apresentado, em 3 passos) · noite (declaração) · osso (dúvidas) · papel (fecho).
+ * Sem preço, desconto, comparação ou forma de pagamento.
  */
 export default function ValoresPage() {
   return (
@@ -114,7 +107,8 @@ export default function ValoresPage() {
         ]}
       />
 
-      <ApoioHero
+      <PageHero
+        tone="papel"
         kicker="Valores"
         title="Como funcionam os valores"
         lede="Transparência é a base de qualquer relação de confiança. Veja como funciona o atendimento e por que o orçamento só vem depois da avaliação."
@@ -125,16 +119,10 @@ export default function ValoresPage() {
             <AgendarCTA location="valores_hero" />
           </>
         }
-        mobileMark={<ApoioCinco n={PRINCIPIOS_N} mini />}
-        aside={
-          <ApoioCinco
-            n={PRINCIPIOS_N}
-            legenda="Não publicamos tabela de preços porque cada caso depende de avaliação clínica. Mas você merece clareza sobre como funciona."
-          />
-        }
+        note="Não publicamos tabela de preços porque cada caso depende de avaliação clínica. Mas você merece clareza sobre como funciona."
       />
 
-      <Section tone="papel" id="principios" aria-labelledby="principios-titulo">
+      <Section tone="osso" id="principios" aria-labelledby="principios-titulo">
         <Container>
           <ApoioCabeca
             id="principios-titulo"
@@ -143,33 +131,25 @@ export default function ValoresPage() {
           >
             Quatro princípios que valem para toda consulta.
           </ApoioCabeca>
-          <div className="mt-12">
-            <ApoioPrincipios items={principles} />
-          </div>
+          <ApoioCartoes items={principles} numerar />
         </Container>
       </Section>
 
-      <Section tone="osso" id="orcamento" aria-labelledby="orcamento-titulo">
+      <Section tone="papel" id="orcamento" aria-labelledby="orcamento-titulo">
         <Container>
-          <ApoioDuas
-            larga
-            esquerda={
-              <ApoioCabeca
-                id="orcamento-titulo"
-                kicker="Na prática"
-                title="Como o orçamento é apresentado"
-              />
-            }
-            direita={<ApoioLinha items={budgetSteps} />}
+          <ApoioCabeca
+            id="orcamento-titulo"
+            kicker="Na prática"
+            title="Como o orçamento é apresentado"
           />
+          <ApoioPassos items={budgetSteps} maximo={3} />
         </Container>
       </Section>
 
       <ApoioDeclaracao
         id="avaliacao-clinica"
         tone="noite"
-        size="grande"
-        marca
+        kicker="Avaliação primeiro"
         title="Não é possível passar orçamento sem avaliação clínica."
       >
         <p>
@@ -180,15 +160,15 @@ export default function ValoresPage() {
 
       <FAQSection
         items={faqs}
-        tone="papel"
+        tone="osso"
         eyebrow="Dúvidas sobre valores"
         title="Perguntas frequentes"
         whatsappMessage={waMessages.questions}
       />
 
-      <CTASection tone="osso" />
+      <CTASection tone="papel" />
 
-      <ApoioAutoria tone="papel" />
+      <ApoioAutoria tone="osso" />
     </>
   );
 }

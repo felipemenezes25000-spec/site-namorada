@@ -13,10 +13,10 @@ export function ContatoFecho({ id = "agendar" }: { id?: string }) {
   return (
     <Section tone="osso" id={id} hideFloating aria-labelledby={`${id}-titulo`}>
       <Container>
-        <div className={`grid12 ${styles.fecho}`}>
+        <div className={styles.fecho}>
           <div className={styles.fechoHead}>
             <Eyebrow>Outra forma de falar com a gente</Eyebrow>
-            <h2 id={`${id}-titulo`} className="t-d2">
+            <h2 id={`${id}-titulo`} className={`t-d2 ${styles.fechoTitle}`}>
               Prefere o formulário?
             </h2>
           </div>

@@ -1,0 +1,57 @@
+/* Como funciona (redesenho 2026-12): verde escuro oficial, quatro etapas em colunas. */
+.head {
+  max-width: 40rem;
+}
+.title {
+  margin: var(--s-4) 0 0;
+}
+.steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-6);
+  margin: var(--s-7) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: passo;
+}
+.step {
+  min-width: 0;
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--rule);
+}
+.num {
+  display: block;
+  font-family: var(--font-display-hy), Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 2.25rem;
+  line-height: 1;
+  color: var(--accent);
+  font-variant-numeric: lining-nums;
+}
+.stepTitle {
+  margin: var(--s-4) 0 0;
+  font-family: var(--font-display-hy), Georgia, serif;
+  font-weight: 600;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--head);
+}
+.stepText {
+  margin: var(--s-2) 0 0;
+}
+.more {
+  margin-top: var(--s-7);
+}
+@media (min-width: 760px) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--s-7);
+  }
+}
+@media (min-width: 1100px) {
+  .steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--s-6);
+  }
+}

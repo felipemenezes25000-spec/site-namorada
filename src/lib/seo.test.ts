@@ -1,7 +1,9 @@
 /** JSON-LD e metadados: autoria, perguntas exclusivas, pagamento fora do FAQPage, imagem versionada. */
 import { describe, expect, it } from "vitest";
 import { homeFaqs } from "./content";
+import { treatments } from "./treatments";
 import {
+  breadcrumbSchema,
   buildMetadata,
   dentistSchema,
   exclusiveFaqs,
@@ -9,6 +11,8 @@ import {
   medicalWebPageSchema,
   ogImageUrl,
   personSchema,
+  servicesSchema,
+  websiteSchema,
 } from "./seo";
 
 describe("medicalWebPageSchema", () => {
@@ -38,7 +42,7 @@ describe("medicalWebPageSchema", () => {
     }) as unknown as { about: Record<string, unknown> };
     expect(s.about["@type"]).toBe("MedicalProcedure");
     expect(s.about.bodyLocation).toBe("Cavidade oral");
-    expect(s.about.provider).toBeTruthy();
+    expect("provider" in s.about).toBe(false);
   });
 });
 
@@ -84,5 +88,113 @@ describe("imagem de compartilhamento", () => {
     expect(tw).toBe(ogImageUrl());
     expect(og.url).toMatch(/\?v=/);
     expect(og.type).toBe("image/jpeg");
+  });
+});
+
+/** @id definidos (nós com @type) e citados (objetos só com @id) em uma lista de nós JSON-LD. */
+function ids(nodes: unknown[]) {
+  const defined = new Set<string>();
+  const cited = new Set<string>();
+  const visit = (n: unknown, top: boolean) => {
+    if (Array.isArray(n)) return n.forEach((x) => visit(x, false));
+    if (!n || typeof n !== "object") return;
+    const o = n as Record<string, unknown>;
+    const id = o["@id"];
+    if (typeof id === "string") {
+      if (top || "@type" in o) defined.add(id);
+      else cited.add(id);
+    }
+    for (const v of Object.values(o)) visit(v, false);
+  };
+  nodes.forEach((n) => visit(n, true));
+  return { defined, cited };
+}
+
+function semProp(nodes: unknown[], tipo: string, prop: string): boolean {
+  let achou = false;
+  const visit = (n: unknown) => {
+    if (Array.isArray(n)) return n.forEach(visit);
+    if (!n || typeof n !== "object") return;
+    const o = n as Record<string, unknown>;
+    if (o["@type"] === tipo && prop in o) achou = true;
+    Object.values(o).forEach(visit);
+  };
+  nodes.forEach(visit);
+  return !achou;
+}
+
+const global = () => [dentistSchema(), personSchema(), websiteSchema()];
+const t0 = treatments[0];
+const paginas: Record<string, () => unknown[]> = {
+  home: () => [...global(), faqSchema(homeFaqs)],
+  sobre: () => [
+    ...global(),
+    breadcrumbSchema([{ name: "Sobre", path: "/sobre" }]),
+    personSchema({ alumniOf: ["Universidade"] }),
+  ],
+  tratamentos: () => [
+    ...global(),
+    breadcrumbSchema([{ name: "Tratamentos", path: "/tratamentos" }]),
+    servicesSchema(treatments),
+  ],
+  tratamento: () => [
+    ...global(),
+    medicalWebPageSchema({
+      path: `/tratamentos/${t0.slug}`,
+      name: t0.name,
+      description: t0.excerpt,
+      about: { name: t0.name, description: t0.excerpt },
+    }),
+    faqSchema(exclusiveFaqs(t0.faqs)),
+    breadcrumbSchema([
+      { name: "Tratamentos", path: "/tratamentos" },
+      { name: t0.name, path: `/tratamentos/${t0.slug}` },
+    ]),
+  ],
+  apoio: () => [
+    ...global(),
+    medicalWebPageSchema({ path: "/valores", name: "Valores", description: "d" }),
+    breadcrumbSchema([{ name: "Valores", path: "/valores" }]),
+  ],
+};
+
+describe("grafo JSON-LD", () => {
+  it("a Person está definida no grafo global, com o mesmo @id que /sobre usa", () => {
+    const { defined } = ids(global());
+    const person = personSchema()["@id"];
+    expect(defined.has(person)).toBe(true);
+    expect(personSchema({ alumniOf: ["X"] })["@id"]).toBe(person);
+    expect(dentistSchema().founder).toEqual({ "@id": person });
+    expect(personSchema().worksFor).toEqual({ "@id": dentistSchema()["@id"] });
+  });
+
+  for (const [nome, monta] of Object.entries(paginas)) {
+    it(`nenhum @id citado fica sem definição (${nome})`, () => {
+      const { defined, cited } = ids(monta());
+      const soltos = [...cited].filter((id) => !defined.has(id));
+      expect(soltos).toEqual([]);
+    });
+  }
+
+  it("não emite Dentist.employee, MedicalProcedure.provider nem EntryPoint.inLanguage", () => {
+    const todos = Object.values(paginas).flatMap((m) => m());
+    expect(semProp(todos, "Dentist", "employee")).toBe(true);
+    expect(semProp(todos, "MedicalProcedure", "provider")).toBe(true);
+    expect(semProp(todos, "EntryPoint", "inLanguage")).toBe(true);
+  });
+
+  it("o Dentist usa o logo como image e logo, e o description não afirma cirurgia oral", () => {
+    const d = dentistSchema();
+    expect(d.image).toMatch(/\/brand\/logo-512\.png$/);
+    expect(d.logo).toBe(d.image);
+    expect(d.description).not.toMatch(/cirurgia/i);
+    expect("alternateName" in d).toBe(false);
+    expect("openingHoursSpecification" in d).toBe(false);
+  });
+
+  it("o BreadcrumbList tem @id estável e o FAQPage não leva forma de pagamento", () => {
+    const b = breadcrumbSchema([{ name: "Valores", path: "/valores" }]);
+    expect(b["@id"]).toMatch(/\/valores#breadcrumb$/);
+    expect(JSON.stringify(faqSchema(homeFaqs))).not.toMatch(/formas de pagamento/i);
   });
 });

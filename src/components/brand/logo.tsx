@@ -82,11 +82,11 @@ export function Symbol({
   );
 }
 
-/** Lockup do cabeçalho: monograma + nome em Bodoni + "Cirurgiã-dentista". */
 /**
- * O nome acessível vem do texto visível (WCAG 2.5.3): "Dra. Ana Beatriz [Lemos Souza] Cirurgiã-dentista".
- * O sobrenome aparece só quando cabe (.brand-sobrenome); para quem usa leitor de tela ele está sempre lá,
- * e ", página inicial" fecha o nome sem aria-label.
+ * Lockup horizontal do cabeçalho (manual de identidade 9.3): monograma + nome em Cormorant + CRO.
+ * O nome acessível vem do texto (WCAG 2.5.3) e o sobrenome existe UMA vez no HTML: no celular ele
+ * fica recortado só para leitor de tela (.brand-sobrenome), sem cópia escondida. Nome acessível:
+ * "Dra. Ana Beatriz Lemos Souza CRO-SP 177801, página inicial".
  */
 export function Logo({
   tone = "escuro",
@@ -103,14 +103,13 @@ export function Logo({
   const sobrenome = siteConfig.doctorName.replace(siteConfig.doctorFirstName, "").trim();
   return (
     <Link href="/" className={cn("brand", className)} onClick={onNavigate}>
-      <Monogram size={32} tone={tone} lazy={lazy} />
+      <Monogram size={38} tone={tone} lazy={lazy} />
       <span className="min-w-0">
         <span className="brand-nome">
           {siteConfig.doctorFirstName}
           <span className="brand-sobrenome"> {sobrenome}</span>
-          <span className="sr-only brand-sobrenome-sr"> {sobrenome}</span>
         </span>
-        <span className="brand-sub">Cirurgiã-dentista</span>
+        <span className="brand-sub nums">{siteConfig.cro}</span>
         <span className="sr-only">, página inicial</span>
       </span>
     </Link>

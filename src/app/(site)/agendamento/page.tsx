@@ -12,11 +12,9 @@ import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { DisplayHeading } from "@/components/ui/display-heading";
 import { Numeral } from "@/components/ui/numeral";
-import { IndexRow, IndexEnd } from "@/components/ui/index-list";
 import { TrustBlock } from "@/components/ui/trust-block";
 import Link from "next/link";
 import { PhoneCTA, WhatsAppCTA } from "@/components/ui/cta";
-import { FioRule } from "@/components/brand/fio-rule";
 import styles from "./agendamento-page.module.css";
 
 export const metadata: Metadata = buildMetadata({
@@ -50,7 +48,8 @@ const expect = [
  * identificação): o primeiro campo aparece acima da barra fixa sem rolar. O painel de WhatsApp é uma
  * <section data-hide-floating>: enquanto ele está na tela, a barra fixa se esconde, sem dois botões
  * iguais. Sem JavaScript o formulário dá lugar ao WhatsApp e ao telefone (appointment-form.tsx).
- * Abertura na família das páginas internas: trilha e fio duplo a partir de 760px, sem ornamento solto.
+ * Redesenho 2026-12: formulário em cartão leve, painel de WhatsApp em verde escuro de canto suave e
+ * "O que esperar" em cartões. Abertura na família das páginas internas: trilha a partir de 760px.
  * Logo abaixo do lede, o atalho para quem está com dor: telefone e a página de urgência.
  */
 export default function AgendamentoPage() {
@@ -66,7 +65,6 @@ export default function AgendamentoPage() {
         <Container>
           <div className={styles.trilha}>
             <Breadcrumbs items={[{ name: "Início", href: "/" }, { name: "Agendamento" }]} />
-            <FioRule double reveal={false} />
           </div>
 
           <div className={styles.layout}>
@@ -122,16 +120,15 @@ export default function AgendamentoPage() {
 
               <div className={styles.rest}>
                 <h2 className={`t-d3 display ${styles.restTitulo}`}>O que esperar</h2>
-                <ol data-reveal="" className={`idx ${styles.passos}`}>
+                <ol className={styles.passos}>
                   {expect.map((texto, i) => (
-                    <IndexRow key={texto} i={i} className={styles.passo}>
-                      <Numeral size="md" decorative>
+                    <li key={texto} className={styles.passo}>
+                      <Numeral size="sm" decorative>
                         {String(i + 1).padStart(2, "0")}
                       </Numeral>
                       <span className="t-body">{texto}</span>
-                    </IndexRow>
+                    </li>
                   ))}
-                  <IndexEnd i={expect.length} />
                 </ol>
               </div>
             </div>

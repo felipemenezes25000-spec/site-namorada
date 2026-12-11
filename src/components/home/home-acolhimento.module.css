@@ -1,0 +1,62 @@
+/* Acolhimento para quem tem receio (redesenho 2026-12): seção em verde-claro, calma. */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-7) var(--gap);
+}
+.head {
+  min-width: 0;
+}
+.title {
+  margin: var(--s-4) 0 0;
+  max-width: 18ch;
+}
+.lead {
+  max-width: 34rem;
+  margin: var(--s-4) 0 0;
+}
+.link {
+  margin-top: var(--s-4);
+}
+.list {
+  display: grid;
+  gap: var(--s-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--s-4);
+  padding: var(--s-5);
+  border-radius: var(--r-md);
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(34, 81, 58, 0.1);
+}
+.num {
+  font-family: var(--font-display-hy), Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.75rem;
+  line-height: 1;
+  color: var(--ouro-tinta);
+  font-variant-numeric: lining-nums;
+}
+.itemTitle {
+  margin: 0;
+  font-family: var(--font-display-hy), Georgia, serif;
+  font-weight: 600;
+  font-size: 1.375rem;
+  line-height: 1.2;
+}
+.itemText {
+  margin: var(--s-2) 0 0;
+}
+@media (min-width: 760px) {
+  .grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    column-gap: clamp(2rem, 5vw, 6rem);
+  }
+}

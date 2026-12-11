@@ -39,7 +39,7 @@
   height: 7px;
   border: 1px solid var(--ouro);
   background: var(--ouro);
-  transform: rotate(45deg);
+  border-radius: 50%;
   flex: none;
 }
 /* fio de ouro à esquerda da linha indicada: cresce de cima para baixo */

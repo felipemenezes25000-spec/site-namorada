@@ -41,7 +41,7 @@ export function TrustBlock({
     );
   }
   return (
-    <div className={cn("trust", className)}>
+    <div className={cn("trust trust-card", className)}>
       <p className="t-d3 display trust-nome">{siteConfig.doctorName}</p>
       <dl data-reveal="" className="m-0 mt-6">
         {rows.map((r) => (

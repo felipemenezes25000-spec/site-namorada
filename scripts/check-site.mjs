@@ -21,6 +21,10 @@
  *   - link interno (href="/...") ou imagem (src, srcset, /_next/image?url=...) que não existe nas
  *     páginas geradas nem em public/;
  *   - sitemap com URL que não é uma página gerada, ou robots sem a linha Sitemap (quando os arquivos existem);
+ *   - @id citado no JSON-LD da página sem definição na própria página (grafo quebrado);
+ *   - propriedades que o schema.org não prevê: MedicalProcedure.provider, EntryPoint.inLanguage;
+ *   - página indexável sem og:image;
+ *   - /llms.txt (quando existe no build): status, texto, links internos que existem;
  *   - JavaScript de carregamento inicial acima do orçamento (gzip), lendo .next/static (a variável
  *     JS_BUDGET_KB muda o limite; só vale ao ler .next/server/app).
  */
@@ -118,6 +122,32 @@ function attr(tag, name) {
 
 const hasBracket = (s) => /[\[\]]/.test(s);
 
+/** Propriedades proibidas por @type (não existem no schema.org vigente). */
+const FORBIDDEN_PROPS = [
+  ["MedicalProcedure", "provider"],
+  ["EntryPoint", "inLanguage"],
+];
+
+/** @id definidos (nó com @type ou nó de topo) e citados (objeto que traz só o @id) de um JSON-LD. */
+function collectIds(node, defined, cited, errors, top = true) {
+  if (Array.isArray(node)) {
+    for (const n of node) collectIds(n, defined, cited, errors, top);
+    return;
+  }
+  if (!node || typeof node !== "object") return;
+  const id = node["@id"];
+  if (typeof id === "string") {
+    const soId = Object.keys(node).length === 1;
+    if (soId && !top) cited.add(id);
+    else defined.add(id);
+  }
+  const types = [].concat(node["@type"] ?? []);
+  for (const [tipo, prop] of FORBIDDEN_PROPS)
+    if (types.includes(tipo) && prop in node)
+      errors.push(`JSON-LD: ${tipo}.${prop} não existe no schema.org`);
+  for (const v of Object.values(node)) collectIds(v, defined, cited, errors, false);
+}
+
 /* ------------------------------ verificação ------------------------------ */
 
 function checkPage(html, name = "") {
@@ -172,6 +202,8 @@ function checkPage(html, name = "") {
   // JSON-LD
   const ldTexts = [];
   const faqNames = [];
+  const idsDefinidos = new Set();
+  const idsCitados = new Set();
   for (const m of html.matchAll(
     /<script\b[^>]*type\s*=\s*["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi,
   )) {
@@ -183,6 +215,7 @@ function checkPage(html, name = "") {
       continue;
     }
     for (const node of Array.isArray(data) ? data : [data]) {
+      collectIds(node, idsDefinidos, idsCitados, errors, true);
       if (node && node["@type"] === "FAQPage") {
         for (const q of node.mainEntity ?? [])
           if (typeof q?.name === "string") faqNames.push(q.name);
@@ -192,6 +225,15 @@ function checkPage(html, name = "") {
       ldTexts.push(s);
       if (hasBracket(s)) errors.push(`"[" ou "]" no JSON-LD: ${s.slice(0, 120)}`);
     }
+  }
+
+  for (const id of idsCitados)
+    if (!idsDefinidos.has(id)) errors.push(`JSON-LD: @id citado sem definição na página: ${id}`);
+
+  // og:image (a 404 fica de fora)
+  if (!semDescricao) {
+    const og = metas.find((m) => (attr(m, "property") ?? "").toLowerCase() === "og:image");
+    if (!og || !(attr(og, "content") ?? "").trim()) errors.push("sem og:image");
   }
 
   // texto verificado contra os termos proibidos: visível + alt + title + description + JSON-LD
@@ -252,6 +294,7 @@ const SYSTEM_PATHS = new Set([
   "/robots.txt",
   "/manifest.webmanifest",
   "/favicon.ico",
+  "/llms.txt",
 ]);
 
 /** O endereço interno existe? Páginas geradas, arquivos de public/ e rotas de sistema. */
@@ -359,6 +402,36 @@ function checkSeoFiles(routes) {
     console.warn(
       "aviso: robots não encontrado em .next/server/app (conferir o nome do arquivo gerado)",
     );
+  }
+  errors.push(...checkLlms(routes));
+  return errors;
+}
+
+/** /llms.txt: só confere se o build o gerou (arquivo estático em .next/server/app). */
+function checkLlms(routes) {
+  const errors = [];
+  const f = ["llms.txt.body", "llms.txt"].map((n) => join(root, n)).find((p) => existsSync(p));
+  if (!f) return errors;
+  const txt = readFileSync(f, "utf8");
+  if (txt.trim().length < 50) errors.push("llms.txt vazio ou curto demais");
+  if (!/^# \S/m.test(txt)) errors.push("llms.txt sem título (# ...)");
+  if (/<\/?(html|body|script)\b/i.test(txt)) errors.push("llms.txt parece HTML, não texto");
+  if (hasBracket(txt.replace(/\[[^\]]*\]\([^)]*\)/g, "")))
+    errors.push('llms.txt com "[" ou "]" fora de links');
+  for (const term of FORBIDDEN)
+    if (fold(txt).includes(fold(term))) errors.push(`llms.txt: termo proibido "${term}"`);
+  for (const m of txt.matchAll(/\]\(([^)\s]+)\)/g)) {
+    let u;
+    try {
+      u = new URL(m[1], "https://www.draanabeatrizodonto.com.br");
+    } catch {
+      errors.push(`llms.txt: link inválido ${m[1]}`);
+      continue;
+    }
+    if (u.hostname.endsWith("draanabeatrizodonto.com.br") && !internalExists(u.pathname, routes))
+      errors.push(`llms.txt: link interno que não existe: ${m[1]}`);
+    if (/\/(admin|api|obrigado)(\/|$)/.test(u.pathname))
+      errors.push(`llms.txt cita rota privada: ${m[1]}`);
   }
   return errors;
 }

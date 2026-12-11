@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { treatments, getTreatment, hasCareNotes, treatmentSlugs } from "@/lib/treatments";
+import { getTreatment, hasCareNotes, treatmentSlugs } from "@/lib/treatments";
 import {
   buildMetadata,
   breadcrumbSchema,
@@ -9,19 +9,24 @@ import {
   medicalWebPageSchema,
 } from "@/lib/seo";
 import { waMessages } from "@/lib/whatsapp";
+import { locale } from "@/lib/site-config";
 import { JsonLd } from "@/components/seo/json-ld";
-import { FioRail, type RailStop } from "@/components/brand/fio-rail";
 import type { SectionTone } from "@/components/ui/section";
+import { PageHero } from "@/components/sections/page-hero";
 import { FAQSection } from "@/components/sections/faq-section";
-import { TratamentoFecho } from "@/components/sections/tratamento-fecho";
-import { TratamentoAbertura } from "@/components/sections/tratamento-abertura";
-import { TratamentoDetalhes, TratamentoPassos } from "@/components/sections/tratamento-conteudo";
-import { TratamentoCuidados } from "@/components/sections/tratamento-cuidados";
+import { CTASection } from "@/components/sections/cta-section";
+import {
+  TratamentoAntes,
+  TratamentoAtencao,
+  TratamentoEtapas,
+  TratamentoPublico,
+  TratamentoRelacionados,
+  TratamentoResumo,
+} from "@/components/sections/tratamento-pagina";
+import { AgendarCTA, WhatsAppCTA } from "@/components/ui/cta";
+import { IdentityLine } from "@/components/ui/identity-line";
 import { AuthorshipLine } from "@/components/ui/authorship-line";
-import { TratamentoValores } from "@/components/sections/tratamento-valores";
-import { TratamentoRegiao } from "@/components/sections/tratamento-regiao";
-import { TratamentoOutros } from "@/components/sections/tratamento-outros";
-import fecho from "@/components/sections/tratamento-fecho.module.css";
+import styles from "@/components/sections/tratamento-pagina.module.css";
 
 type Params = Promise<{ slug: string }>;
 
@@ -47,53 +52,23 @@ function frases(itens: string[]): string {
 }
 
 /**
- * /tratamentos/[slug] (DESIGN.md 5.4): abertura de capítulo, o tratamento em três faixas com legenda
- * na margem (com "Limites" depois de "Para quem é indicado", nos tratamentos que o têm), passos,
- * "o que considerar com cuidado" (só os campos que existem), valores e região em faixas compactas,
- * dúvidas, "Leia também" com a autoria e o fecho. O ritmo de tons alterna papel/osso conforme as
- * seções que existem; a única seção escura é o fecho. O trilho vem depois do conteúdo.
+ * /tratamentos/[slug] (redesenho 2026-12): abertura com o nome do tratamento, "O que é" com os fatos
+ * rápidos, para quem, etapas, limites e cuidados (só os campos que existem), valores e onde fica,
+ * dúvidas, "Leia também" com a autoria e o fecho. Tudo servidor. Os tons rodam em ciclo
+ * (papel, osso, sálvia, osso) a partir da abertura em osso, então nunca há dois iguais seguidos.
  */
 export default async function TreatmentPage({ params }: { params: Params }) {
   const { slug } = await params;
   const t = getTreatment(slug);
   if (!t) notFound();
 
-  const index = treatments.findIndex((x) => x.slug === t.slug);
   // dúvida ("Tirar dúvidas no WhatsApp": passos, cuidados, perguntas) e agendamento (abertura e fecho)
   const message = waMessages.treatment(t.name.toLowerCase());
   const bookingMessage = waMessages.treatmentBooking(t.name.toLowerCase());
-  const comLimite = t.layout === "limite" && Boolean(t.notFor);
-  // com o limite em declaração, `notFor` não se repete em "O que considerar com cuidado"
-  const notForNoCuidado = comLimite ? undefined : t.notFor;
-  const cuidados =
-    hasCareNotes(t) &&
-    Boolean(
-      notForNoCuidado ||
-      t.contraindications?.length ||
-      t.preparation?.length ||
-      t.aftercare?.length ||
-      t.warningSigns?.length,
-    );
 
-  // alterna papel / osso a partir da seção logo depois da abertura (osso)
-  let flip = 0;
-  const tone = (): SectionTone => (flip++ % 2 === 0 ? "papel" : "osso");
-  const tDetalhes = tone();
-  const tPassos = tone();
-  const tCuidados = cuidados ? tone() : undefined;
-  const tValores = tone();
-  const tRegiao = tone();
-  const tDuvidas = tone();
-  const tOutros = tone();
-
-  const rail: RailStop[] = [
-    { id: "capitulo", label: "Capítulo" },
-    { id: "tratamento", label: "O tratamento" },
-    ...(comLimite ? [{ id: "limite", label: "Limites" }] : []),
-    { id: "passos", label: "Passos" },
-    ...(cuidados ? [{ id: "cuidados", label: "Cuidados" }] : []),
-    { id: "duvidas", label: "Dúvidas" },
-  ];
+  const ciclo: SectionTone[] = ["papel", "osso", "salvia", "osso"];
+  let i = 0;
+  const proximo = (): SectionTone => ciclo[i++ % ciclo.length];
 
   // pelo helper do base: @id, isPartOf e publisher (o consultório); a mesma data da linha visível
   const medicalSchema = medicalWebPageSchema({
@@ -129,70 +104,77 @@ export default async function TreatmentPage({ params }: { params: Params }) {
         ]}
       />
 
-      <div className="has-rail">
-        <TratamentoAbertura
-          slug={t.slug}
-          name={t.name}
-          n={index + 1}
-          intro={t.intro}
-          duration={t.duration}
-          sessions={t.sessions}
-          message={bookingMessage}
-        />
-        <TratamentoDetalhes
-          tone={tDetalhes}
-          what={t.what}
-          whatTitle={t.whatTitle}
-          forWhom={t.forWhom}
-          benefits={t.benefits}
-          colunas={t.layout === "colunas"}
-          limite={comLimite ? t.notFor : undefined}
-        />
-        <TratamentoPassos
-          tone={tPassos}
-          steps={t.steps}
+      <PageHero
+        kicker={`Tratamento na ${locale.bairro}`}
+        title={t.name}
+        lede={t.intro}
+        breadcrumbs={[
+          { name: "Início", href: "/" },
+          { name: "Tratamentos", href: "/tratamentos" },
+          { name: t.name },
+        ]}
+        actions={
+          <>
+            <WhatsAppCTA location="treatment_page" message={bookingMessage} />
+            <AgendarCTA location="treatment_page" treatment={t.slug} variant="contorno" />
+          </>
+        }
+        note={
+          <>
+            <p className="t-label m-0">Atendimento particular, sem convênios.</p>
+            <IdentityLine />
+          </>
+        }
+      />
+      <TratamentoResumo
+        tone={proximo()}
+        what={t.what}
+        whatTitle={t.whatTitle}
+        duration={t.duration}
+        sessions={t.sessions}
+      />
+      <TratamentoPublico tone={proximo()} forWhom={t.forWhom} benefits={t.benefits} />
+      <TratamentoEtapas tone={proximo()} steps={t.steps} message={message} />
+      {hasCareNotes(t) && (
+        <TratamentoAtencao
+          tone={proximo()}
+          notFor={t.notFor}
+          contraindications={t.contraindications}
+          preparation={t.preparation}
+          aftercare={t.aftercare}
+          warningSigns={t.warningSigns}
           message={message}
-          linha={t.layout === "linha"}
-          slug={t.slug}
         />
-        {cuidados && tCuidados && (
-          <TratamentoCuidados
-            tone={tCuidados}
-            notFor={notForNoCuidado}
-            contraindications={t.contraindications}
-            preparation={t.preparation}
-            aftercare={t.aftercare}
-            warningSigns={t.warningSigns}
-            message={message}
-          />
-        )}
-        <TratamentoValores tone={tValores} texto={t.valores} />
-        <TratamentoRegiao tone={tRegiao} texto={t.onde} />
-        <FAQSection
-          id="duvidas"
-          tone={tDuvidas}
-          items={t.faqs}
-          eyebrow="Dúvidas sobre o tratamento"
-          title={`Perguntas sobre ${t.name.toLowerCase()}`}
-          whatsappMessage={message}
-        />
-        <TratamentoOutros
-          tone={tOutros}
-          items={t.related.map(({ slug: s, label }) => ({
-            slug: s,
-            label,
-            shortName: getTreatment(s)?.shortName ?? label,
-          }))}
-        >
-          <p className={fecho.aviso}>
-            Este conteúdo é informativo e não substitui uma avaliação clínica: indicações e cuidados
-            variam de pessoa para pessoa e são definidos após exame presencial.
-          </p>
-          <AuthorshipLine className={fecho.autoria} />
-        </TratamentoOutros>
-        <TratamentoFecho slug={t.slug} message={bookingMessage} />
-      </div>
-      <FioRail stops={rail} />
+      )}
+      <TratamentoAntes tone={proximo()} valores={t.valores} onde={t.onde} />
+      <FAQSection
+        id="duvidas"
+        tone={proximo()}
+        items={t.faqs}
+        eyebrow="Dúvidas sobre o tratamento"
+        title={`Perguntas sobre ${t.name.toLowerCase()}`}
+        whatsappMessage={message}
+      />
+      <TratamentoRelacionados
+        tone={proximo()}
+        items={t.related.map(({ slug: s, label }) => ({
+          slug: s,
+          label,
+          excerpt: getTreatment(s)?.excerpt ?? "",
+        }))}
+      >
+        <p className={`t-body ${styles.aviso}`}>
+          Este conteúdo é informativo e não substitui uma avaliação clínica: indicações e cuidados
+          variam de pessoa para pessoa e são definidos após exame presencial.
+        </p>
+        <AuthorshipLine className={styles.autoria} />
+      </TratamentoRelacionados>
+      <CTASection
+        kind="tratamento"
+        tone={proximo()}
+        message={bookingMessage}
+        secondary={<AgendarCTA location="cta_final" treatment={t.slug} variant="contorno-claro" />}
+      />
     </>
   );
 }

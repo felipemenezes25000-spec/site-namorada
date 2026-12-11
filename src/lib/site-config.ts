@@ -113,19 +113,21 @@ export function localeTexto(forma: LocaleTexto): string {
 }
 
 /**
- * Navegação principal (DESIGN.md 5.0). "Agendamento" deixou de ser item: é botão.
- * `caption` = legenda à direita do item na folha do celular; `destaque` = item
- * em destaque (texto dourado-tinta + losango; não é vermelho).
+ * Navegação principal. "Agendamento" deixou de ser item: é botão.
+ * `caption` = legenda à direita do item na folha do celular; `destaque` = item discreto em
+ * dourado-tinta (não é vermelho); `soMenu` = fica no menu do celular e no rodapé, mas não entra
+ * na barra horizontal do computador (a barra é objetiva; o resto continua a um toque, no menu).
  */
 export const mainNav: readonly {
   label: string;
   href: string;
   caption: string;
   destaque?: boolean;
+  soMenu?: boolean;
 }[] = [
-  { label: "Tratamentos", href: "/tratamentos", caption: "Sumário" },
+  { label: "Tratamentos", href: "/tratamentos", caption: "Todos os tratamentos" },
   { label: "Primeira consulta", href: "/primeira-consulta", caption: "Como é a consulta" },
-  { label: "Valores", href: "/valores", caption: "Como funcionam" },
+  { label: "Valores", href: "/valores", caption: "Como funcionam", soMenu: true },
   { label: "Sobre", href: "/sobre", caption: "A doutora" },
   { label: "Contato", href: "/contato", caption: "Endereço" },
   {

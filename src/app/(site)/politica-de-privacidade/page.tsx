@@ -48,7 +48,6 @@ export default function PrivacidadePage() {
         lede={
           <span className="t-folio">Atualizado em {formatDatePtBR(PRIVACY_POLICY_VERSION)}</span>
         }
-        visual="none"
         className="pb-10 tab:pb-12 desk:pb-14"
         breadcrumbs={[{ name: "Início", href: "/" }, { name: "Política de Privacidade" }]}
       />

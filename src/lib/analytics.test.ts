@@ -29,7 +29,29 @@ describe("sanitizeParams", () => {
       target: "contato@exemplo.com.br",
       href: "tel:+5511939222289",
     });
-    expect(out).toEqual({ location: "hero", treatment: "implante" });
+    expect(out).toEqual({ location: "hero" });
+  });
+
+  it("descarta `treatment` (dado de saúde), em qualquer caixa", async () => {
+    const { sanitizeParams } = await carregar();
+    expect(sanitizeParams({ location: "hero", treatment: "Implante dentário" })).toEqual({
+      location: "hero",
+    });
+    expect(sanitizeParams({ Treatment: "x", location: "a" })).toEqual({ location: "a" });
+  });
+
+  it("descarta target/href de páginas de tratamento e mantém os demais", async () => {
+    const { sanitizeParams } = await carregar();
+    const out = sanitizeParams({
+      location: "x",
+      target: "/tratamentos/implante",
+      href: "https://www.draanabeatrizodonto.com.br/tratamentos/clareamento?a=1",
+    });
+    expect(out).toEqual({ location: "x" });
+    expect(sanitizeParams({ target: "/tratamentos", href: "/primeira-consulta" })).toEqual({
+      target: "/tratamentos",
+      href: "/primeira-consulta",
+    });
   });
 
   it("corta textos longos em 100 caracteres e mantém números e booleanos", async () => {
@@ -88,8 +110,17 @@ describe("track", () => {
 
   it("o Meta Pixel não recebe o tratamento de interesse (dado de saúde)", async () => {
     const { track } = await carregar();
-    track("lead_created", { location: "obrigado", treatment: "Implante dentário" } as never);
+    track("lead_created", { location: "obrigado", treatment: "Implante dentário" });
     expect(win.fbq).toHaveBeenCalledWith("track", "Lead", { location: "obrigado" });
+  });
+
+  it("nem o gtag nem o dataLayer recebem o tratamento", async () => {
+    const a = await carregar();
+    a.track("treatment_card_click", { treatment: "Implante", location: "home" });
+    expect(win.gtag).toHaveBeenCalledWith("event", "treatment_card_click", { location: "home" });
+    const b = await carregar("GTM-ABC1234");
+    b.track("treatment_card_click", { treatment: "Implante", target: "/tratamentos/implante" });
+    expect(win.dataLayer).toEqual([{ event: "treatment_card_click" }]);
   });
 
   it("o gtag recebe `need` (identificador neutro) e nunca dado pessoal", async () => {

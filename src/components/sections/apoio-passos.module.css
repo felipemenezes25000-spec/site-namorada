@@ -1,72 +1,87 @@
-.list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+/* Passos numerados das páginas de apoio (redesenho 2026-12). */
+.root {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  column-gap: var(--gap);
-}
-.item {
-  position: relative;
-  min-width: 0;
-  padding-block: 28px var(--s-6);
-}
-.rule {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  --fio-delay: calc(var(--i, 0) * 80ms);
+  margin: var(--s-7) 0 0;
+  padding: 0;
+  list-style: none;
 }
 .num {
   display: block;
-  font-size: clamp(3.5rem, 2.4rem + 4vw, 6rem);
+  font-family: var(--font-display-hy), Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 2.25rem;
   line-height: 1;
+  color: var(--accent);
+  font-variant-numeric: lining-nums;
 }
-.title {
-  margin: 18px 0 0;
-  font-size: 1.75rem;
-  line-height: 1.14;
-  letter-spacing: -0.012em;
-  font-weight: var(--d-wght);
-  color: var(--head);
-  text-wrap: balance;
-}
-.text {
-  max-width: 24rem;
-  margin: var(--s-3) 0 0;
-  color: var(--fg-2);
-}
-@media (min-width: 760px) {
-  .list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .item {
-    padding-block: var(--s-6) 44px;
-  }
-}
-@media (min-width: 1100px) {
-  .list {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
+.corpo {
+  min-width: 0;
 }
 
-/* Modo "orientacoes": frases em lista numerada, duas colunas a partir de 760px (nunca quatro). */
-.orient .num {
-  font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+/* ---- colunas ---- */
+.tres,
+.quatro {
+  gap: var(--s-6);
+}
+.passo {
+  min-width: 0;
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--rule);
+}
+.title {
+  margin: var(--s-4) 0 0;
+  font-family: var(--font-display-hy), Georgia, serif;
+  font-weight: 600;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--head);
+}
+.text {
+  margin: var(--s-2) 0 0;
 }
 .frase {
-  margin: var(--s-3) 0 0;
-  max-width: 28rem;
-  color: var(--head);
-  text-wrap: pretty;
+  margin: var(--s-4) 0 0;
 }
-@media (min-width: 1100px) {
-  .orient {
+
+/* ---- lista (orientações curtas, fundo claro) ---- */
+.lista {
+  gap: var(--s-3);
+  max-width: 46rem;
+}
+.linha {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: var(--s-4);
+  padding: var(--s-4) var(--s-5);
+  border: 1px solid var(--borda);
+  border-radius: var(--r-md);
+  background: var(--superficie);
+}
+.linha .num {
+  font-size: 1.5rem;
+  color: var(--ouro-tinta);
+}
+.linha .frase {
+  margin: 0;
+}
+
+@media (min-width: 760px) {
+  .tres,
+  .quatro {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--s-8);
+    column-gap: var(--s-7);
   }
 }
-.orient .item {
-  padding-block: var(--s-5) var(--s-4);
+@media (min-width: 1100px) {
+  .tres {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--s-6);
+  }
+  .quatro {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--s-6);
+  }
 }

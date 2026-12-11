@@ -1,0 +1,120 @@
+/* Capa da home (redesenho 2026-12). Celular primeiro; a partir de 960px texto e retrato lado a lado. */
+.hero {
+  padding-top: var(--s-6);
+  padding-bottom: var(--s-8);
+  overflow-x: clip;
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-7) var(--gap);
+}
+.text {
+  min-width: 0;
+}
+.title {
+  margin: 0;
+  max-width: 15ch;
+}
+.lead {
+  max-width: 36rem;
+  margin: var(--s-5) 0 0;
+  color: var(--fg-2);
+}
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  margin-top: var(--s-6);
+}
+.wa,
+.ver {
+  width: 100%;
+}
+.phone {
+  margin: var(--s-3) 0 0;
+  color: var(--fg-2);
+}
+.facts {
+  margin-top: var(--s-6);
+}
+
+/* ---- retrato ---- */
+.fig {
+  margin: 0;
+  min-width: 0;
+}
+.panel {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  /* espaço acima do painel para a cabeça passar por cima dele */
+  margin-top: var(--s-7);
+  border-radius: var(--r-lg);
+  background: linear-gradient(180deg, var(--salvia-forte) 0%, var(--salvia) 100%);
+  overflow: visible;
+}
+.mark {
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  width: 86%;
+  height: auto;
+  transform: translateX(-50%);
+  opacity: 0.14;
+  pointer-events: none;
+  user-select: none;
+}
+.img {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 96%;
+  height: auto;
+  transform: translateX(-50%);
+  /* a imagem é mais alta que o painel: a cabeça sobe acima da borda de cima */
+  border-bottom-left-radius: var(--r-lg);
+  border-bottom-right-radius: var(--r-lg);
+  filter: var(--foto-grade);
+}
+.cap {
+  margin-top: var(--s-3);
+}
+
+/* exceção ao 760/1100: celular largo, botões lado a lado */
+@media (min-width: 520px) {
+  .actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .wa,
+  .ver {
+    width: auto;
+  }
+}
+
+@media (min-width: 760px) {
+  .hero {
+    padding-top: var(--s-8);
+    padding-bottom: var(--s-9);
+  }
+  .fig {
+    max-width: 30rem;
+    justify-self: center;
+    width: 100%;
+  }
+}
+
+/* exceção ao 760/1100: a partir de 960px o texto e o retrato cabem lado a lado */
+@media (min-width: 960px) {
+  .grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+    column-gap: clamp(2rem, 5vw, 6rem);
+  }
+  .fig {
+    max-width: none;
+  }
+  .panel {
+    margin-top: var(--s-8);
+  }
+}

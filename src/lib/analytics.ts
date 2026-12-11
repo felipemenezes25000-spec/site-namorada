@@ -22,10 +22,16 @@ export const GTM_ID = (() => {
  * tratamento (nome do procedimento) e a necessidade escolhida. Sem assinatura
  * de índice: o TypeScript recusa chaves como `full_name` ou `email`.
  * NUNCA dado pessoal. `sanitizeParams` segue como última barreira em execução.
+ *
+ * Privacidade: `treatment` continua aceito no tipo (as chamadas existentes compilam), mas
+ * `sanitizeParams` o DESCARTA antes de qualquer envio (gtag, dataLayer, fbq): nome de tratamento
+ * é dado de saúde e não vai a ferramenta de marketing. O mesmo vale para `target`/`href` que
+ * apontem para /tratamentos/<slug>.
  */
 interface BaseParams {
   location?: string;
   target?: string;
+  /** @deprecated Descartado em `sanitizeParams`: nunca chega a GA4, GTM nem Meta. */
   treatment?: string;
   /** Identificador NEUTRO da necessidade (tempo, dor, sorriso, siso, prevenir, urgencia, receio); nunca o rótulo da situação. */
   need?: string;
@@ -71,11 +77,19 @@ const PII_KEY =
   /^(full_?name|first_?name|last_?name|nome|e_?mail|email|phone|telefone|tel|whats_?app|cpf|complaint|queixa|message|mensagem)$/i;
 const PII_VALUE = /[^\s@]+@[^\s@]+\.[^\s@]+|\d[\d\s().-]{8,}\d/;
 
-/** Remove dado pessoal por chave e por formato (e-mail, telefone). Última barreira. */
+/** Chaves de dado de saúde: o tratamento de interesse nunca vai a ferramenta de medição. */
+const HEALTH_KEY = /^treatment$/i;
+/** Alvo/endereço de uma página de tratamento (/tratamentos/implante): o slug revela o procedimento. */
+const TREATMENT_URL_KEY = /^(target|href)$/i;
+const TREATMENT_URL_VALUE = /\/tratamentos\/[^\s?#/]+/i;
+
+/** Remove dado pessoal por chave e por formato (e-mail, telefone) e o tratamento de interesse. Última barreira. */
 export function sanitizeParams(params: EventParams): EventParams {
   const out: EventParams = {};
   for (const [key, value] of Object.entries(params)) {
-    if (PII_KEY.test(key)) continue;
+    if (PII_KEY.test(key) || HEALTH_KEY.test(key)) continue;
+    if (TREATMENT_URL_KEY.test(key) && typeof value === "string" && TREATMENT_URL_VALUE.test(value))
+      continue;
     if (typeof value === "string" && PII_VALUE.test(value)) continue;
     out[key] = typeof value === "string" ? value.slice(0, 100) : value;
   }
@@ -84,6 +98,7 @@ export function sanitizeParams(params: EventParams): EventParams {
 
 /** Parâmetros que NÃO vão ao Meta Pixel: indicam necessidade de saúde do visitante (mesmo neutros). */
 // Nunca ao Pixel da Meta: a necessidade escolhida e o tratamento de interesse (dado de saúde).
+// `treatment` já sai em `sanitizeParams`; a lista fica como segunda barreira.
 const PIXEL_BLOCKED = new Set(["need", "treatment"]);
 
 function pixelParams(params: EventParams): EventParams {

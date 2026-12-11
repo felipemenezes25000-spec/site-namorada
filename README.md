@@ -2,7 +2,7 @@
 
 Site institucional da cirurgiã-dentista **Dra. Ana Beatriz Lemos Souza** (CRO-SP 177801), com consultório na R. Rio Verde, 1029, Vila Bruna (região da Freguesia do Ó), em São Paulo. Atendimento particular. O tráfego principal chega pelo celular, vindo do Google Ads; as conversões são o clique no WhatsApp e o formulário de agendamento.
 
-Direção visual, regras de conteúdo e decisões vigentes: [`DESIGN.md`](./DESIGN.md) (comece pela seção 0). O que preencher com dados reais: [`EDITAR-DEPOIS.md`](./EDITAR-DEPOIS.md). Anúncios e medição: [`GOOGLE-ADS-SETUP.md`](./GOOGLE-ADS-SETUP.md).
+Direção visual vigente (versão 2.0.0, dezembro de 2026): [`docs/redesign-seo-2026-12/02_DIRECAO_VISUAL_DESIGN_SYSTEM.md`](./docs/redesign-seo-2026-12/02_DIRECAO_VISUAL_DESIGN_SYSTEM.md); resumo do redesenho, SEO, AEO e GEO em [`docs/redesign-seo-2026-12/00_RESUMO_EXECUTIVO.md`](./docs/redesign-seo-2026-12/00_RESUMO_EXECUTIVO.md). Regras de conteúdo, acessibilidade e decisões anteriores: [`DESIGN.md`](./DESIGN.md) (comece pela seção 0). O que preencher com dados reais: [`EDITAR-DEPOIS.md`](./EDITAR-DEPOIS.md). Anúncios e medição: [`GOOGLE-ADS-SETUP.md`](./GOOGLE-ADS-SETUP.md).
 
 ## Como rodar
 
@@ -36,7 +36,7 @@ A CI do GitHub (`.github/workflows/ci.yml`) roda a mesma sequência a cada push 
 | ---------- | --------------------------------------------------------------------------------------------------------------------- |
 | Framework  | Next.js 15 (App Router) e React 19, em TypeScript                                                                     |
 | Estilo     | Tailwind CSS 3 e `src/app/globals.css` (tokens em `:root`, classes `.t-*`, `.btn-*`, `.idx-*` em `@layer components`) |
-| Tipografia | Bodoni Moda (títulos grandes) e Hanken Grotesk (texto), via `next/font`                                               |
+| Tipografia | Cormorant Garamond (títulos) e Hanken Grotesk (texto), via `next/font`                                                |
 | Formulário | React Hook Form e zod                                                                                                 |
 | Leads      | Supabase (opcional) e e-mail pelo Resend (opcional)                                                                   |
 | Movimento  | CSS puro, respeitando `prefers-reduced-motion`                                                                        |

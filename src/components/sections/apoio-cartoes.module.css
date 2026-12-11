@@ -1,0 +1,55 @@
+/* Cartões leves das páginas de apoio (redesenho 2026-12). */
+.root {
+  margin-top: var(--s-7);
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.card {
+  min-width: 0;
+  padding: var(--s-6) var(--s-5);
+  border: 1px solid var(--borda);
+  border-radius: var(--r-md);
+  background: var(--superficie);
+}
+.num {
+  display: block;
+  margin-bottom: var(--s-3);
+  font-family: var(--font-display-hy), Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.75rem;
+  line-height: 1;
+  color: var(--ouro-tinta);
+  font-variant-numeric: lining-nums;
+}
+.title {
+  margin: 0;
+  font-family: var(--font-display-hy), Georgia, serif;
+  font-weight: 600;
+  font-size: 1.375rem;
+  line-height: 1.2;
+  color: var(--head);
+}
+.text {
+  margin: var(--s-3) 0 0;
+}
+.fecho {
+  margin: var(--s-6) 0 0;
+  max-width: 36rem;
+}
+@media (min-width: 760px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  .tres {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

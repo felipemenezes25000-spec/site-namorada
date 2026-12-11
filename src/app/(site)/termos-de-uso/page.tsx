@@ -47,7 +47,6 @@ export default function TermosPage() {
         kicker="Regras deste site"
         title="Termos de Uso"
         lede={<span className="t-folio">Atualizado em {formatDatePtBR(TERMS_VERSION)}</span>}
-        visual="none"
         className="pb-10 tab:pb-12 desk:pb-14"
         breadcrumbs={[{ name: "Início", href: "/" }, { name: "Termos de Uso" }]}
       />

@@ -130,20 +130,20 @@
 .row[data-on] .text {
   color: var(--head);
 }
-/* losango: vazado em todas as linhas, cheio na escolhida (é o "marcador" do rádio) */
+/* ponto: vazado em todas as linhas, cheio na escolhida (é o "marcador" do rádio) */
 .dot {
   justify-self: end;
   width: 10px;
   height: 10px;
   border: 1px solid var(--accent);
-  transform: rotate(45deg);
+  border-radius: 50%;
   transition:
     background-color var(--d-toque) var(--ease-toque),
     transform var(--d-toque) var(--ease-toque);
 }
 .row[data-on] .dot {
   background: var(--accent);
-  transform: rotate(45deg) scale(1.15);
+  transform: scale(1.15);
 }
 @media (max-width: 1099px) {
   .dot {
@@ -397,7 +397,7 @@
     height: 8px;
     border: 1px solid var(--ouro);
     background: var(--bg);
-    transform: rotate(45deg);
+    border-radius: 50%;
     z-index: 1;
   }
   .pickLink {
