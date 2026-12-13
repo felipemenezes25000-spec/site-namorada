@@ -168,8 +168,9 @@ export function dentistSchema() {
       ? { geo: { "@type": "GeoCoordinates", latitude: lat, longitude: lng } }
       : {};
 
-  // Localidades que constam no site: o entorno do consultório, as cinco regiões e a cidade inteira (o
-  // consultório recebe pacientes de todas as regiões; `alcance` em site-config.ts). Não é endereço de unidade.
+  // Localidades que constam no site: o entorno do consultório, as cinco regiões e a cidade inteira
+  // (pacientes de todas as regiões, no consultório fixo ou em outros; `alcance` em site-config.ts).
+  // Não é endereço de unidade: o único endereço fixo continua em `address`.
   const areaServed = [
     ...[locale.bairro, locale.regiao, ...regioesSP].map((name) => ({
       "@type": "AdministrativeArea",
@@ -186,7 +187,7 @@ export function dentistSchema() {
     "@id": ID.dentist,
     name: siteConfig.doctorName,
     description: localize(
-      `${siteConfig.title} com atendimento particular, sem convênios, em ${locale.cidade}: consultório na ${locale.bairro}, ${localeTexto("regiaoZona")}, que recebe pacientes de todas as regiões da cidade. ${FOCO_JSONLD}`,
+      `${siteConfig.title} com atendimento particular, sem convênios, para pacientes de todas as regiões de ${locale.cidade}: consultório na ${locale.bairro}, ${localeTexto("regiaoZona")}, e consultórios de outras regiões da cidade. ${FOCO_JSONLD}`,
     ),
     url: siteConfig.url,
     image: absoluteUrl(LOGO),
@@ -369,7 +370,7 @@ export function personSchema(opts?: { sameAs?: string[]; alumniOf?: string[] }) 
     name: siteConfig.doctorName,
     jobTitle: siteConfig.title,
     description: localize(
-      `${siteConfig.title} (${siteConfig.cro}) com atendimento particular em ${locale.cidade}, no consultório da ${locale.bairro}, ${localeTexto("regiaoZona")}. Atende pacientes de todas as regiões da cidade.`,
+      `${siteConfig.title} (${siteConfig.cro}) com atendimento particular em ${locale.cidade}, no consultório da ${locale.bairro}, ${localeTexto("regiaoZona")}, e em consultórios de outras regiões. Atende pacientes de todas as regiões da cidade.`,
     ),
     image: absoluteUrl(FOTO_DRA),
     url: absoluteUrl("/sobre"),

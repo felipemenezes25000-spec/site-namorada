@@ -36,8 +36,9 @@ function entrada(over: Partial<DuvidaPublicada> = {}): DuvidaPublicada {
 }
 
 describe("duvidas-publicadas.json", () => {
-  it("o arquivo do repositório é válido (153 páginas aprovadas)", () => {
-    expect(duvidas).toHaveLength(153);
+  it("o arquivo do repositório é válido (152 páginas aprovadas; a FAQ-318 voltou à revisão)", () => {
+    expect(duvidas).toHaveLength(152);
+    expect(duvidas.some((d) => d.id === "FAQ-318")).toBe(false);
   });
 
   it("aceita entrada aprovada e íntegra", () => {

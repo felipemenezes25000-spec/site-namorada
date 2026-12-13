@@ -4327,35 +4327,6 @@
     }
   },
   {
-    "id": "FAQ-318",
-    "versao": 1,
-    "hash": "79a80c230f94fd943d64a50620240d0691540967e90c4bbfec3b0f418d62ae15",
-    "cluster": "descoberta_municipal",
-    "tratamento": null,
-    "requer_revisao_clinica": true,
-    "revisao_clinica": {
-      "nome": "Dra. Ana Beatriz Lemos Souza",
-      "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
-    },
-    "revisao_editorial": {
-      "nome": "Dra. Ana Beatriz Lemos Souza",
-      "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
-    },
-    "conteudo": {
-      "pergunta": "Moro em outra região de São Paulo: posso me consultar com a Dra. Ana?",
-      "resposta_direta": "Pode. A Dra. Ana atende pacientes de todas as regiões de São Paulo, no consultório fixo da Vila Bruna, na Zona Norte. Não há outra unidade: para ver o caminho a partir de onde você está, use o Como chegar da página de contato.",
-      "resposta_completa": "## Quem pode ser atendido: Pacientes de qualquer região da cidade. A Dra. Ana trabalha fixo no consultório da R. Rio Verde, 1029, na Vila Bruna, região da Freguesia do Ó, e não atende em outro endereço. O atendimento é particular e a avaliação é presencial.\n\n## Como planejar o caminho: Na página de contato, o botão Como chegar abre a rota no seu aplicativo de mapas a partir do ponto de onde você sai. Se tiver dúvida sobre o trajeto, pergunte pelo WhatsApp (11) 93922-2289 antes de ir.\n\n## Para organizar as idas: A avaliação costuma ser uma ida, de 40 a 60 minutos em média, com horário combinado pelo WhatsApp. Se houver tratamento, o número de retornos só é definido depois da avaliação, e você pode planejar as próximas idas com antecedência.\n\n## Se for urgência: A Dra. Ana atende urgência conforme a agenda, e o WhatsApp não é canal de emergência. Com dificuldade para respirar ou engolir, inchaço que cresce rápido ou trauma com sangramento que não para, procure o pronto-socorro mais próximo ou ligue 192.",
-      "title_seo": "Moro em outra região de SP: posso me consultar?",
-      "meta_description": "A Dra. Ana atende pacientes de todas as regiões de São Paulo no consultório fixo da Vila Bruna. Veja como planejar o trajeto e a primeira consulta.",
-      "slug": "moro-em-outra-regiao-de-sao-paulo",
-      "destino_url": "/contato#como-chegar",
-      "fontes": "src/lib/site-config.ts (alcance, confirmado pela equipe em 12/12/2026)",
-      "afirmacoes_a_confirmar": ""
-    }
-  },
-  {
     "id": "FAQ-319",
     "versao": 1,
     "hash": "62f664dc6951ee1a83b262b7e918dc96baf26d35d47058a54b4175dd315e7a96",

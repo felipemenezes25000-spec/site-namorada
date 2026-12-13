@@ -48,3 +48,12 @@ Retirado por depender de confirmação: a origem dos temas ("dúvidas que chegam
 Também foram colocadas nas páginas de tratamento, de primeira consulta, de valores, de urgência e de medo de dentista algumas das 166 respostas aprovadas sem página própria, no máximo 4 por página. Elas não repetem pergunta que a página já tem nem pergunta que já virou página de dúvida (`src/content/faqs-aprovadas.json`, com hash; seleção em `src/lib/faqs-aprovadas.ts`).
 
 Os 16 artigos (`conteudos_gerados/artigos/`) e as sugestões de posts (`sugestoes_gbp_redes.md`) foram escritos **depois** da aprovação. Por isso continuam em rascunho e precisam de revisão própria.
+
+## Correção de 13/12/2026: FAQ-318 fora do ar
+
+A Dra. Ana informou em 13/12/2026 que, além do consultório da Vila Bruna, atende em consultórios de outras regiões de São Paulo, perto do paciente, e que não atende em domicílio. A FAQ-318 (`/duvidas/moro-em-outra-regiao-de-sao-paulo`, versão 1, aprovada em 12/12/2026) dizia que não havia atendimento em outro endereço. Por isso:
+
+- a página saiu de `duvidas-publicadas.json` e a URL redireciona (308) para `/dentista-particular-sao-paulo` (`next.config.mjs`);
+- a linha da FAQ-318 no CSV voltou para revisão (`READY_FOR_REVIEW`, versão 2) com o texto corrigido e sem os campos de aprovação. A versão 2 **não** foi aprovada: precisa da revisão clínica e editorial da Dra. Ana na central. Ao publicá-la, retirar o redirecionamento.
+
+Pedido dela sobre a redação: o texto público não fala em aluguel nem em sala reservada; usa "consultórios de outras regiões".

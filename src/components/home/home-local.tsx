@@ -31,9 +31,9 @@ export function HomeLocal({ id = "localizacao" }: { id?: string }) {
               <span className="nums">CEP {locale.cep}</span>
             </address>
             <p className={`t-body ${styles.note}`}>
-              Na {localeTexto("regiaoZona")}. O atendimento é particular e o consultório{" "}
-              {alcance.frase}: {alcance.regioes}. Fale com a Dra. Ana para combinar o melhor
-              horário.
+              Na {localeTexto("regiaoZona")}. O atendimento é particular e {alcance.frase}:{" "}
+              {alcance.regioes}. Para quem mora longe, a Dra. Ana {alcance.outrosLocais}. Fale com
+              ela para combinar o melhor horário e local.
             </p>
             <p className={`t-body ${styles.note}`}>
               <Link href={PAGINA_ALCANCE} className="link">

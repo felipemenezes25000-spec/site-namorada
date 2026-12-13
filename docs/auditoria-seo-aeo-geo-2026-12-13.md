@@ -47,7 +47,7 @@ Para uma IA citar a Dra. Ana como "dentista particular que atende toda São Paul
 | WhatsApp da página nova já chega com "moro em outra região de São Paulo"                                                                                                                                                                   | `src/lib/whatsapp.ts`                                   |
 | Sitemap com a página nova                                                                                                                                                                                                                  | `src/app/sitemap.ts`                                    |
 
-Limites respeitados: nada de "temos unidade em…", nenhuma página por bairro ou zona (seria página de porta e o Google penaliza), nenhum termo vetado pelo Código de Ética Odontológica (preço, promoção, garantia, "especialista", "o melhor"). Atendimento em domicílio ou em outro endereço **não** foi afirmado: continua sem confirmação.
+Limites respeitados: nada de "temos unidade em…", nenhuma página por bairro ou zona (seria página de porta e o Google penaliza), nenhum termo vetado pelo Código de Ética Odontológica (preço, promoção, garantia, "especialista", "o melhor"). Atendimento em domicílio **não** é afirmado (a Dra. Ana confirmou em 13/12/2026 que não atende em domicílio).
 
 ## 3. Pontuação por frente (depois do deploy)
 
@@ -75,7 +75,7 @@ Em ordem de impacto:
 
 ## 5. Pendências que dependem da Dra. Ana
 
-- Confirmar se há atendimento fora do consultório (domicílio ou outro endereço). Se houver, entra uma seção própria.
+- Aprovar na central a versão corrigida da FAQ-318 (ver seção 7) e, ao publicá-la, retirar o redirecionamento.
 - Horário de atendimento (o site e o JSON-LD não mostram horário até haver confirmação).
 - Ler a página nova antes ou logo depois do deploy (texto institucional, sem afirmação clínica nova).
 
@@ -84,3 +84,13 @@ Em ordem de impacto:
 - Formatação, lint, CSS, tipos, **188 testes** (2 novos: JSON-LD com as 5 regiões e "particular"; WhatsApp da página nova), build de produção e `check-site`: **177 páginas, 0 problemas** (título ≤ 60, descrição ≤ 155, termos proibidos, links internos, JSON-LD, sitemap e llms.txt).
 - Navegador, build local de produção: página nova no celular (390 px, sem rolagem lateral) e no computador; rodapé e convite das dúvidas conferidos.
 - Ainda não publicado: as mudanças estão na pasta do projeto, sem commit e sem deploy. Depois do deploy, avisar o IndexNow só dos caminhos alterados e pedir indexação da página nova no Search Console.
+
+## 7. Correção de 13/12/2026: outros consultórios
+
+A Dra. Ana informou que, além do consultório da Vila Bruna, atende em consultórios de outras regiões de São Paulo, perto do paciente, e que não atende em domicílio. Pedido dela: o site não fala em aluguel nem em sala reservada.
+
+- Fonte única: `alcance.outrosLocais`, `alcance.domicilio` e `alcance.resumo` em `src/lib/site-config.ts`.
+- Atualizados: página `/dentista-particular-sao-paulo` (resumo, regiões, 2 perguntas novas: "atende perto de onde eu moro?" e "atende em domicílio?"), rodapé, home, contato, JSON-LD (Dentist e Person), `llms.txt` e a mensagem do WhatsApp ("consulta perto de mim").
+- Nenhum endereço de outro consultório é publicado (variam); o único endereço fixo continua o da Vila Bruna.
+- A dúvida FAQ-318 dizia o contrário e saiu do ar com redirecionamento 308 para a página nova; a versão corrigida aguarda aprovação (registro em `visibilidade-sp-2026-12/registro_aprovacao_2026-12-12.md`).
+- Teste novo garante que os textos públicos de alcance não citam aluguel, sala reservada nem domicílio como serviço.

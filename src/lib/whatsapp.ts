@@ -62,7 +62,7 @@ export const waMessages = {
 
   /** Quem mora em outra região de São Paulo (página de alcance). */
   cityWide:
-    "Olá, Dra. Ana! Vim pelo site, moro em outra região de São Paulo e gostaria de agendar uma consulta odontológica.",
+    "Olá, Dra. Ana! Vim pelo site, moro em outra região de São Paulo e gostaria de agendar uma consulta odontológica perto de mim.",
 } as const;
 
 /* ------------------------- intenção do botão ------------------------- */

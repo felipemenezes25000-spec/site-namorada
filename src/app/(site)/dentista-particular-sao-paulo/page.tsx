@@ -56,7 +56,7 @@ const resumo = [
   },
   {
     title: "Onde",
-    text: `Consultório fixo na ${localeTexto("endereco")}. Não há outra unidade.`,
+    text: `Consultório fixo na ${localeTexto("endereco")}. Para quem mora longe, a Dra. Ana ${alcance.outrosLocais}. Não há atendimento em domicílio.`,
   },
   {
     title: "Para quem",
@@ -68,7 +68,7 @@ const resumo = [
   },
   {
     title: "Como agendar",
-    text: `Pelo WhatsApp ou telefone ${siteConfig.whatsappDisplay}, ou pelo formulário do site. O horário é combinado com você.`,
+    text: `Pelo WhatsApp ou telefone ${siteConfig.whatsappDisplay}, ou pelo formulário do site. O dia, o horário e o local são combinados com você.`,
   },
 ];
 
@@ -79,7 +79,7 @@ const regioes = regioesSP.map((r) =>
 const etapas = [
   {
     title: "Conversa pelo WhatsApp",
-    text: `Você conta o que precisa e combina o melhor dia. Dá para tirar dúvidas antes, sem compromisso. ${respostas.orientacaoWhatsapp}`,
+    text: `Você conta o que precisa e de qual bairro vem, e combina o melhor dia e local. Dá para tirar dúvidas antes, sem compromisso. ${respostas.orientacaoWhatsapp}`,
   },
   { title: "Avaliação completa", text: respostas.avaliacaoCompleta },
   {
@@ -101,15 +101,19 @@ function faqHome(q: string) {
 const faqs = [
   {
     q: `A Dra. Ana atende pacientes de toda ${locale.cidade}?`,
-    a: `Sim. O consultório fica na ${locale.bairro}, ${localeTexto("regiaoZona")}, e ${alcance.frase}: ${alcance.regioes}. O atendimento é particular.`,
+    a: `Sim, de todas as regiões: ${alcance.regioes}. O consultório fixo fica na ${locale.bairro}, ${localeTexto("regiaoZona")}, e para quem mora longe ela ${alcance.outrosLocais}. O atendimento é particular.`,
   },
   {
-    q: "Existe outra unidade ou atendimento em outro endereço?",
-    a: `Não. Todo o atendimento é feito no consultório da ${locale.ruaNumero}, ${locale.bairro}.`,
+    q: "A Dra. Ana atende perto de onde eu moro?",
+    a: `Sim. Além do consultório da ${locale.ruaNumero}, na ${locale.bairro}, ela atende em consultórios de outras regiões de ${locale.cidade}. Conte pelo WhatsApp de qual bairro você vem, e o local da consulta é combinado com você.`,
+  },
+  {
+    q: "A Dra. Ana atende em domicílio?",
+    a: alcance.domicilio,
   },
   {
     q: "Moro longe da zona norte. Como organizar as idas?",
-    a: "Combine o horário pelo WhatsApp com antecedência e use “Como chegar” para ver o trajeto de onde você sai. Depois da avaliação, a Dra. Ana explica quais retornos estão previstos, e você planeja as próximas idas sabendo disso.",
+    a: "Conte pelo WhatsApp de qual bairro você vem: a consulta pode ser marcada em um consultório mais perto de você ou no da Vila Bruna. Depois da avaliação, a Dra. Ana explica quais retornos estão previstos, e você planeja as próximas idas sabendo disso.",
   },
   {
     q: "Como agendar a primeira consulta?",
@@ -122,7 +126,6 @@ const faqs = [
 
 /** Dúvidas publicadas (revisadas pela Dra. Ana) sobre atendimento particular e pacientes de outras regiões. */
 const SLUGS_RELACIONADOS = [
-  "moro-em-outra-regiao-de-sao-paulo",
   "como-escolher-um-dentista-particular-em-sao-paulo",
   "como-funciona-o-atendimento-particular",
   "por-que-alguns-dentistas-so-atendem-particular",
@@ -192,7 +195,7 @@ export default function DentistaParticularSaoPauloPage() {
       <Section tone="papel" id="em-resumo" aria-labelledby="em-resumo-titulo">
         <Container>
           <ApoioCabeca id="em-resumo-titulo" kicker="Em resumo" title="O essencial, em seis linhas">
-            Quem atende, como funciona e onde fica: as informações que você precisa antes de marcar.
+            Quem atende, como funciona e onde: as informações que você precisa antes de marcar.
           </ApoioCabeca>
           <ApoioCartoes items={resumo} colunas={3} />
         </Container>
@@ -205,21 +208,23 @@ export default function DentistaParticularSaoPauloPage() {
             kicker="De qualquer região"
             title={`Pacientes de todas as regiões de ${locale.cidade}`}
           >
-            O consultório fica na {localeTexto("bairroRegiao")}, {locale.zona}, e {alcance.frase}.
-            Não importa de onde você sai: o atendimento particular é o mesmo, com tempo para
-            conversar, examinar e explicar.
+            O consultório fixo fica na {localeTexto("bairroRegiao")}, {locale.zona}, e{" "}
+            {alcance.frase}. Para quem mora longe, a Dra. Ana {alcance.outrosLocais}. Não importa de
+            onde você sai: o atendimento particular é o mesmo, com tempo para conversar, examinar e
+            explicar.
           </ApoioCabeca>
           <ApoioLista
             id="regioes-lista"
             title="Quem pode se consultar"
-            intro="Pacientes de qualquer uma destas regiões, no consultório da Vila Bruna:"
+            intro="Pacientes de qualquer uma destas regiões:"
             items={regioes}
             variante="neutra"
             className="mt-8"
           />
           <p className="t-body mt-8 max-w-leitura">
-            Para planejar a ida, toque em “Como chegar” e veja o trajeto a partir de onde você está.
-            Se preferir, pergunte pelo WhatsApp antes de marcar.
+            Conte pelo WhatsApp de qual bairro você vem: a Dra. Ana combina com você o local da
+            consulta, no consultório da {locale.bairro} ou em um mais perto. Para o consultório da{" "}
+            {locale.bairro}, toque em “Como chegar” e veja o trajeto de onde você está.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <WhatsAppCTA location="alcance_regioes" message={waMessages.cityWide} />
@@ -256,8 +261,8 @@ export default function DentistaParticularSaoPauloPage() {
         title="O que a Dra. Ana faz no consultório"
       >
         <p>
-          Os mesmos tratamentos para quem mora perto ou longe. Cada página explica como funciona e o
-          que esperar.
+          Cada página explica como funciona e o que esperar. Na conversa pelo WhatsApp, a Dra. Ana
+          confirma onde cada etapa do seu tratamento pode ser feita.
         </p>
         <IndexList
           variant="sumario"
@@ -280,7 +285,7 @@ export default function DentistaParticularSaoPauloPage() {
       <CTASection
         tone="papel"
         title="Agende sua avaliação"
-        description={`Fale pelo WhatsApp ou preencha o formulário. Atendimento particular no consultório da ${locale.bairro}, para pacientes de todas as regiões de ${locale.cidade}.`}
+        description={`Fale pelo WhatsApp ou preencha o formulário. Atendimento particular para pacientes de todas as regiões de ${locale.cidade}, no consultório da ${locale.bairro} ou em um mais perto de você.`}
         message={waMessages.cityWide}
         location="alcance_fecho"
       />

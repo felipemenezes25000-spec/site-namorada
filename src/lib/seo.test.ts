@@ -1,6 +1,7 @@
 /** JSON-LD e metadados: autoria, perguntas exclusivas, pagamento fora do FAQPage, imagem versionada. */
 import { describe, expect, it } from "vitest";
 import { homeFaqs } from "./content";
+import { alcance } from "./site-config";
 import { treatments } from "./treatments";
 import {
   breadcrumbSchema,
@@ -207,6 +208,13 @@ describe("grafo JSON-LD", () => {
     const p = personSchema();
     expect(p.description).toMatch(/particular/);
     expect(p.description).toMatch(/todas as regiões/);
+  });
+
+  it("outros consultórios aparecem sem falar em aluguel ou sala reservada, e sem domicílio", () => {
+    expect(dentistSchema().description).toMatch(/consultórios de outras regiões/);
+    const publicos = [alcance.resumo, alcance.outrosLocais, alcance.domicilio];
+    for (const t of publicos) expect(t).not.toMatch(/alug|reservad|\bsalas?\b/i);
+    expect(alcance.domicilio).toMatch(/^Não\./);
   });
 
   it("o BreadcrumbList tem @id estável e o FAQPage não leva forma de pagamento", () => {

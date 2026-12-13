@@ -48,4 +48,12 @@ describe("next.config (produção)", () => {
     expect(r.destination).toBe("https://www.draanabeatrizodonto.com.br/:path*");
     expect(r.permanent).toBe(true);
   });
+
+  it("a dúvida retirada do ar (FAQ-318) leva à página de alcance", async () => {
+    const cfg = await configDeProducao();
+    const r = (await cfg.redirects()).find(
+      (x) => (x as { source?: string }).source === "/duvidas/moro-em-outra-regiao-de-sao-paulo",
+    );
+    expect(r).toMatchObject({ destination: "/dentista-particular-sao-paulo", permanent: true });
+  });
 });

@@ -52,8 +52,8 @@ export function ContatoMapa({ id = "como-chegar" }: { id?: string }) {
               </dl>
               <p className={`t-body ${styles.note}`}>
                 Vem de outra região? O atendimento particular recebe pacientes de todas elas:{" "}
-                {alcance.regioes}. Toque em “Como chegar” para ver o trajeto de onde você está,
-                pergunte pelo WhatsApp ou{" "}
+                {alcance.regioes}, e a Dra. Ana {alcance.outrosLocais}. Combine o local pelo
+                WhatsApp, toque em “Como chegar” para ver o trajeto até a {locale.bairro} ou{" "}
                 <Link href={PAGINA_ALCANCE} className="link">
                   veja como funciona o atendimento para toda a cidade
                 </Link>

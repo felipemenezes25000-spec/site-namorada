@@ -89,7 +89,17 @@ const nextConfig = {
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },
   async redirects() {
-    if (!isVercelProduction) return [];
+    // Dúvidas que saíram do ar por texto desatualizado: a URL antiga leva à página que cobre o assunto.
+    // FAQ-318 (13/12/2026): dizia que não havia atendimento em outro endereço. A versão corrigida
+    // aguarda aprovação na central; ao publicá-la, retire esta linha.
+    const duvidasRetiradas = [
+      {
+        source: "/duvidas/moro-em-outra-regiao-de-sao-paulo",
+        destination: "/dentista-particular-sao-paulo",
+        permanent: true,
+      },
+    ];
+    if (!isVercelProduction) return duvidasRetiradas;
     return [
       {
         // Aliases .vercel.app (projeto, git-main, deploys) servem o mesmo conteúdo
@@ -101,6 +111,7 @@ const nextConfig = {
         destination: "https://www.draanabeatrizodonto.com.br/:path*",
         permanent: true,
       },
+      ...duvidasRetiradas,
     ];
   },
   async headers() {

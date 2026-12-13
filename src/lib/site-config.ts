@@ -94,9 +94,12 @@ const regioesTexto = `${regioesSP.slice(0, -1).join(", ")} e ${regioesSP[regioes
 export const PAGINA_ALCANCE = "/dentista-particular-sao-paulo";
 
 /**
- * Alcance do atendimento (confirmado pela equipe em 12/12/2026): consultório fixo na zona norte,
- * com pacientes de qualquer região da cidade. Não existe outra unidade nem atendimento em outro
- * endereço; não escreva "temos unidade em…" nem cite bairros como se houvesse presença física.
+ * Alcance do atendimento. Confirmado pela equipe em 12/12/2026: consultório fixo na Vila Bruna (zona
+ * norte), com pacientes de qualquer região da cidade. Confirmado pela Dra. Ana em 13/12/2026: ela
+ * também atende em consultórios de outras regiões de São Paulo, perto do paciente, e NÃO atende em
+ * domicílio. Pedido dela: o texto público não fala em aluguel nem em sala reservada; diga
+ * "consultórios de outras regiões". Esses locais variam: não liste endereços nem bairros como se
+ * fossem unidades fixas ("temos unidade em…"); o local de cada consulta é combinado com o paciente.
  */
 export const alcance = {
   /** "recebe pacientes de todas as regiões da cidade" (meio de frase) */
@@ -105,11 +108,15 @@ export const alcance = {
   rotulo: `Pacientes de todas as regiões de ${siteConfig.address.city}`,
   /** "Zona Norte, Zona Sul, Zona Leste, Zona Oeste e Centro" */
   regioes: regioesTexto,
+  /** "também atende em consultórios de outras regiões da cidade, perto de você" (meio de frase) */
+  outrosLocais: "também atende em consultórios de outras regiões da cidade, perto de você",
+  /** Resposta curta sobre domicílio. */
+  domicilio: `Não. O atendimento é sempre em consultório: no da ${siteConfig.address.neighborhood} ou em um consultório mais perto de você.`,
   /**
-   * Frase-resumo para ser citada (abertura da página de alcance, rodapé, llms.txt e JSON-LD):
-   * quem é, modalidade, alcance e onde fica. Sem afirmar outra unidade nem atendimento fora do consultório.
+   * Frase-resumo para ser citada (abertura da página de alcance, llms.txt e JSON-LD): quem é,
+   * modalidade, alcance e onde atende. Sem endereço dos outros consultórios (variam) e sem domicílio.
    */
-  resumo: `${siteConfig.doctorName} (${siteConfig.cro}) é cirurgiã-dentista com atendimento particular, sem convênios, em ${siteConfig.address.city}. Recebe pacientes de todas as regiões da cidade (${regioesTexto}) no consultório da ${siteConfig.address.neighborhood}, região da ${siteConfig.neighborhood}, zona norte.`,
+  resumo: `${siteConfig.doctorName} (${siteConfig.cro}) é cirurgiã-dentista com atendimento particular, sem convênios, para pacientes de todas as regiões de ${siteConfig.address.city} (${regioesTexto}). Atende no consultório da ${siteConfig.address.neighborhood}, região da ${siteConfig.neighborhood}, zona norte, e em consultórios de outras regiões da cidade, perto de quem mora longe.`,
 } as const;
 
 export type LocaleTexto =
