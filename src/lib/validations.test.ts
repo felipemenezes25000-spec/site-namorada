@@ -20,6 +20,38 @@ describe("buildAppointmentSchema", () => {
     expect(schema.safeParse(base).success).toBe(true);
   });
 
+  it("mensagens em português para campo ausente, tipo errado e opção inválida (zod 4)", () => {
+    const e = erros({
+      treatmentInterest: 3,
+      preferredPeriod: "madrugada",
+      lgpdConsent: false,
+      source: "x",
+    });
+    expect(e.fullName).toEqual(["Por favor, informe seu nome completo."]);
+    expect(e.whatsapp).toEqual(["Informe um WhatsApp para contato."]);
+    expect(e.treatmentInterest).toEqual(["Selecione um tratamento de interesse."]);
+    expect(e.preferredPeriod).toEqual(["Selecione um período."]);
+    expect(e.lgpdConsent).toEqual(["É necessário autorizar o uso dos dados para contato."]);
+    expect(e.source?.[0]).toBe("Opção inválida.");
+    expect(erros({ ...base, email: "nao-e-email" }).email?.[0]).toBe("E-mail inválido.");
+    expect(erros({ ...base, email: "a@b.co" + "x".repeat(170) }).email?.[0]).toBe(
+      "E-mail muito longo.",
+    );
+    expect(
+      erros({ ...base, mainComplaint: "x".repeat(801), healthConsent: true }).mainComplaint?.[0],
+    ).toBe("Texto muito longo.");
+    expect(erros({ ...base, preferredDate: "2020-01-01" }).preferredDate?.[0]).toBe(
+      "Informe uma data válida.",
+    );
+    expect(
+      schema.safeParse({ ...base, email: "", source: "", preferredDate: "", mainComplaint: "" })
+        .success,
+    ).toBe(true);
+    expect(erros({ ...base, mainComplaint: "Dor" }).healthConsent?.[0]).toMatch(
+      /^Para enviar a queixa/,
+    );
+  });
+
   it("sem consentimento LGPD não passa", () => {
     expect(erros({ ...base, lgpdConsent: false }).lgpdConsent?.length).toBeGreaterThan(0);
   });

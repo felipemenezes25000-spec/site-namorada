@@ -14,6 +14,17 @@ const cleanLine = (v: string) =>
 
 const DATA_INVALIDA = "Informe uma data válida.";
 
+/**
+ * Campo opcional que aceita string vazia. No zod 4 a união devolve só "Invalid input": a mensagem
+ * passa a ser a do primeiro problema do ramo principal (as nossas, em português), com reserva.
+ */
+function ouVazio<T extends z.ZodType>(schema: T, reserva: string) {
+  return z.union([schema, z.literal("")], {
+    error: (iss) =>
+      (iss.code === "invalid_union" ? iss.errors?.[0]?.[0]?.message : undefined) ?? reserva,
+  });
+}
+
 /** AAAA-MM-DD real, de ontem até dois anos à frente (ontem: folga de fuso do aparelho). */
 function isReasonableDate(v: string): boolean {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
@@ -38,20 +49,14 @@ export function buildAppointmentSchema(treatmentOptions: readonly string[]) {
   return z
     .object({
       fullName: z
-        .string({
-          required_error: "Por favor, informe seu nome completo.",
-          invalid_type_error: "Por favor, informe seu nome completo.",
-        })
+        .string({ error: "Por favor, informe seu nome completo." })
         .trim()
         .min(3, "Por favor, informe seu nome completo.")
         .max(120, "Nome muito longo.")
         .transform(cleanLine)
         .pipe(z.string().min(3, "Por favor, informe seu nome completo.")),
       whatsapp: z
-        .string({
-          required_error: "Informe um WhatsApp para contato.",
-          invalid_type_error: "Informe um WhatsApp para contato.",
-        })
+        .string({ error: "Informe um WhatsApp para contato." })
         .trim()
         .min(1, "Informe um WhatsApp para contato.")
         .refine((v) => {
@@ -59,43 +64,33 @@ export function buildAppointmentSchema(treatmentOptions: readonly string[]) {
           return d.length === 10 || d.length === 11;
         }, "Informe um número de WhatsApp válido com DDD.")
         .transform(onlyDigits),
-      email: z
-        .string({ invalid_type_error: "E-mail inválido." })
-        .trim()
-        .email("E-mail inválido.")
-        .max(160, "E-mail muito longo.")
-        .optional()
-        .or(z.literal("")),
+      email: ouVazio(
+        z
+          .string({ error: "E-mail inválido." })
+          .trim()
+          .email("E-mail inválido.")
+          .max(160, "E-mail muito longo.")
+          .optional(),
+        "E-mail inválido.",
+      ),
       treatmentInterest: z
-        .string({ required_error: treatmentMsg, invalid_type_error: treatmentMsg })
+        .string({ error: treatmentMsg })
         .refine((v) => treatmentOptions.includes(v), treatmentMsg),
-      preferredDate: z
-        .string({ invalid_type_error: DATA_INVALIDA })
-        .refine(isReasonableDate, DATA_INVALIDA)
-        .optional()
-        .or(z.literal("")),
-      preferredPeriod: z.enum(periods, {
-        errorMap: () => ({ message: "Selecione um período." }),
-      }),
-      hasXray: z
-        .enum(["sim", "nao"], { errorMap: () => ({ message: "Resposta inválida." }) })
-        .optional(),
-      mainComplaint: z
-        .string({ invalid_type_error: "Texto inválido." })
-        .trim()
-        .max(800, "Texto muito longo.")
-        .optional()
-        .or(z.literal("")),
-      source: z
-        .enum(sources, { errorMap: () => ({ message: "Opção inválida." }) })
-        .optional()
-        .or(z.literal("")),
+      preferredDate: ouVazio(
+        z.string({ error: DATA_INVALIDA }).refine(isReasonableDate, DATA_INVALIDA).optional(),
+        DATA_INVALIDA,
+      ),
+      preferredPeriod: z.enum(periods, { error: "Selecione um período." }),
+      hasXray: z.enum(["sim", "nao"], { error: "Resposta inválida." }).optional(),
+      mainComplaint: ouVazio(
+        z.string({ error: "Texto inválido." }).trim().max(800, "Texto muito longo.").optional(),
+        "Texto inválido.",
+      ),
+      source: ouVazio(z.enum(sources, { error: "Opção inválida." }).optional(), "Opção inválida."),
       // Honeypot anti-spam: humanos deixam vazio; bots tendem a preencher.
       website: z.string().optional(),
       lgpdConsent: z.literal(true, {
-        errorMap: () => ({
-          message: "É necessário autorizar o uso dos dados para contato.",
-        }),
+        error: "É necessário autorizar o uso dos dados para contato.",
       }),
       // Consentimento próprio para dado de saúde (queixa e radiografia). Só é exigido quando a pessoa
       // preenche um desses campos (LGPD, art. 11, I).
@@ -120,7 +115,7 @@ export function buildAppointmentSchema(treatmentOptions: readonly string[]) {
     .superRefine((v, ctx) => {
       if ((v.mainComplaint || v.hasXray === "sim") && v.healthConsent !== true) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: "custom",
           path: ["healthConsent"],
           message:
             "Para enviar a queixa ou a informação sobre radiografia, autorize o tratamento desses dados de saúde, ou deixe esses campos em branco.",
