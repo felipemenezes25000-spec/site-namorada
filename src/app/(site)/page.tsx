@@ -3,6 +3,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 import { Icon } from "@/components/experience/icon";
+import { whatsappLink } from "@/lib/whatsapp";
 import { JsonLd } from "@/components/seo/json-ld";
 import type { Metadata } from "next";
 import { locale, siteConfig } from "@/lib/site-config";
@@ -68,6 +69,17 @@ export default function HomePage() {
               decide quando começar.
             </p>
             <div className="bio-links">
+              <a
+                className="btn primary"
+                target="_blank"
+                rel="noopener noreferrer"
+                href={whatsappLink(
+                  "Olá, Dra. Ana! Vim pelo site e gostaria de agendar uma consulta particular. Quais horários estão disponíveis?",
+                )}
+              >
+                <Icon name="wa" />
+                Agendar pelo WhatsApp
+              </a>
               <a className="btn outline" href="/sobre">
                 Conheça minha trajetória
               </a>

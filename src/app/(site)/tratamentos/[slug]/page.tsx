@@ -20,7 +20,7 @@ import {
   faqSchema,
   medicalWebPageSchema,
 } from "@/lib/seo";
-import { locale, siteConfig } from "@/lib/site-config";
+import { locale, siteConfig, alcance, PAGINA_ALCANCE } from "@/lib/site-config";
 import { getTreatment, hasCareNotes, treatmentSlugs, type Treatment } from "@/lib/treatments";
 import { waMessages, whatsappLink } from "@/lib/whatsapp";
 
@@ -312,6 +312,8 @@ export default async function TreatmentPage({ params }: { params: Params }) {
         <div className="wrap explains">
           <section id="tratamento">
             <h2 id="tratamento-titulo">{t.whatTitle ?? "O que é"}</h2>
+            {/* A abertura usa a frase curta da ilustração; a introdução do tratamento fica aqui. */}
+            {visual?.intro && <p>{t.intro}</p>}
             <p>{t.what}</p>
           </section>
           <section id="para-quem">
@@ -397,6 +399,11 @@ export default async function TreatmentPage({ params }: { params: Params }) {
           <section id="onde">
             <h2 id="onde-titulo">Atendimento na {locale.bairro}</h2>
             <p>{t.onde}</p>
+            <p>
+              O consultório fica na {siteConfig.address.neighborhood}, região da{" "}
+              {siteConfig.neighborhood}, e o atendimento particular{" "}
+              <a href={PAGINA_ALCANCE}>{alcance.frase}</a> ({alcance.regioes}).
+            </p>
             <p>
               {siteConfig.address.full} · CEP {siteConfig.address.zip}
             </p>

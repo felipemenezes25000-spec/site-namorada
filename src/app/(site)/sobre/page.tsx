@@ -10,6 +10,8 @@ import { locale, localeTexto, siteConfig } from "@/lib/site-config";
 import { breadcrumbSchema, buildMetadata, personSchema } from "@/lib/seo";
 import { Experience } from "@/components/experience/page";
 import { Location, Invite } from "@/components/experience/sections";
+import { Declaracao } from "@/components/experience/apoio";
+import { treatments } from "@/lib/treatments";
 
 const TITLE = "Sobre a Dra. Ana Beatriz | Dentista na Freguesia do Ó";
 
@@ -88,6 +90,30 @@ export default function SobrePage() {
           </div>
         </div>
       </section>
+      <Declaracao
+        id="vocacao"
+        tag="Como trabalha"
+        titulo="Uma vocação para"
+        destaque="cuidar das pessoas."
+        pastel
+      >
+        <p>
+          A Dra. Ana Beatriz escolheu a área da saúde por vontade de cuidar do próximo. Sempre
+          atenta ao bem-estar de quem está ao redor, encontrou na Odontologia a união entre o rigor
+          da prática clínica e o cuidado humano.
+        </p>
+        <p>
+          Para ela, a Odontologia vai além do dente. O cuidado considera a identidade de cada
+          pessoa, a função da mastigação e da fala e o modo como ela se sente com o próprio sorriso.
+          O sorriso está presente em todas as esferas da vida: de comer e falar com clareza até a
+          autoestima e a estética.
+        </p>
+        <p>
+          Cuidar do sorriso é, essencialmente, cuidar do que move o seu bem-estar todos os dias. O
+          atendimento é particular e recebe pacientes de{" "}
+          <a href="/dentista-particular-sao-paulo">todas as regiões de São Paulo</a>.
+        </p>
+      </Declaracao>
       <section className="pad wrap cols" id="formacao">
         <div>
           <span className="tag">Trajetória</span>
@@ -118,6 +144,17 @@ export default function SobrePage() {
           </li>
         </ol>
       </section>
+      <div className="wrap relatedwrap">
+        <nav className="related" aria-labelledby="areas-titulo">
+          <h2 id="areas-titulo">Tratamentos</h2>
+          {treatments.map((t) => (
+            <a key={t.slug} href={`/tratamentos/${t.slug}`}>
+              {t.name}
+              <Icon name="next" />
+            </a>
+          ))}
+        </nav>
+      </div>
       <Location />
       <Invite />
     </Experience>

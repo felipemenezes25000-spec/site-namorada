@@ -1988,6 +1988,39 @@ body:has(.experience dialog[open]) {
   margin-top: 0.8rem;
   color: #593d2b;
 }
+/* Texto de apoio logo abaixo do título de uma seção em colunas. */
+.experience
+  .pad
+  .cols
+  > div
+  > h2
+  + p:where(:not([data-native], [data-native] *, #lead-form, #lead-form *)) {
+  margin-top: 1.1rem;
+}
+/* Convite no fim de cada dúvida: mesma forma do aviso, nas cores calmas da página. */
+.experience .case-note:where(:not([data-native], [data-native] *, #lead-form, #lead-form *)) {
+  margin-block: 2rem;
+  padding: 2rem 2.35rem;
+  background: var(--pale);
+  border-left: 3px solid var(--green);
+  border-radius: 0 16px 16px 0;
+}
+.experience .case-note h2:where(:not([data-native], [data-native] *, #lead-form, #lead-form *)) {
+  font-size: clamp(1.9rem, 2.4vw, 2.6rem);
+}
+.experience .case-note p:where(:not([data-native], [data-native] *, #lead-form, #lead-form *)) {
+  margin-top: 0.8rem;
+}
+@media (max-width: 570px) {
+  .experience .case-note:where(:not([data-native], [data-native] *, #lead-form, #lead-form *)) {
+    padding: 1.5rem 1.4rem;
+  }
+}
+.experience
+  .case-note
+  .actions:where(:not([data-native], [data-native] *, #lead-form, #lead-form *)) {
+  margin-top: 1.2rem;
+}
 .experience .alert:where(:not([data-native], [data-native] *, #lead-form, #lead-form *)) {
   padding-bottom: var(--space);
 }
@@ -3010,6 +3043,12 @@ body:has(.experience dialog[open]) {
   font-family: inherit;
   text-wrap: pretty;
 }
+/* A frase grande da abertura é um div: sem isto herdaria a cor escura da classe global .display. */
+.experience
+  .chapter
+  .display:where(:not([data-native], [data-native] *, #lead-form, #lead-form *)) {
+  color: inherit;
+}
 .experience .eyeline .icon:where(:not([data-native], [data-native] *, #lead-form, #lead-form *)) {
   width: 18px;
   height: 19px;
@@ -3332,7 +3371,7 @@ body:has(.experience dialog[open]) {
 }
 @keyframes ab-lift {
   0% {
-    opacity: 0;
+    opacity: 0.5;
     transform: translateY(0.78em) rotate(3deg);
   }
   100% {
@@ -8511,11 +8550,12 @@ html:has(.experience) {
     opacity: 0;
   }
 }
+/* Sem esmaecer: quem ainda não rolou até o texto vê o quadro inicial, e ele precisa de contraste
+   legível. A revelação fica com o recorte e o deslize. */
 @keyframes ab-ink-in {
   from {
     clip-path: inset(0 -8% 82% -8%);
     translate: 0 0.46em;
-    opacity: 0.16;
   }
   to {
     clip-path: inset(-30% -8% -30% -8%);
@@ -8526,7 +8566,6 @@ html:has(.experience) {
 @keyframes ab-ink-up {
   from {
     translate: 0 23px;
-    opacity: 0.05;
   }
   to {
     translate: none;

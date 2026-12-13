@@ -121,4 +121,28 @@ Corrigido aqui: H1 da home (a linha de destaque virou o H1; a frase grande conti
 
 Implante: a Dra. Ana informou em 13/12/2026 que não faz o tratamento completo. Detalhes e redirecionamentos no registro de aprovação (seção "Correção de 13/12/2026: implante fora do site").
 
-Fica para depois: devolver texto e CTAs às páginas de apoio que encolheram, sem desmontar o visual novo, e reduzir o CSS (há regras do bloco 3D do implante que ficaram sem uso).
+## 9. Conteúdo e CTAs de volta no visual novo (13/12/2026)
+
+Medição na mesma máquina, todas as URLs do sitemap (163):
+
+| Medida                                   | Antes (a9a7f6f) | Migração (8b2ae29) | Agora                                            |
+| ---------------------------------------- | --------------- | ------------------ | ------------------------------------------------ |
+| CTAs no conteúdo (média por página)      | 5,1             | 2,3                | 6,0                                              |
+| Palavras no conteúdo (média)             | 483             | 411                | 490                                              |
+| Palavras nas dúvidas (média)             | 419             | 359                | 435                                              |
+| Palavras nos tratamentos (média)         | 1.051           | 912                | 958                                              |
+| Páginas com "todas as regiões" de SP     | 90%             | 89%                | 98%                                              |
+| Links internos no conteúdo (média)       | 12              | 12,8               | 14,9                                             |
+| Páginas com menos de 300 palavras        | 0               | 2                  | 0                                                |
+| Lighthouse celular (a11y/BP/SEO/agentes) | 100 em tudo     | 96/100/100/100     | 100 em tudo (home, SP, dúvida, tratamento, medo) |
+| LCP celular (4G, CPU 4x), CLS            | 1,03 s, 0       | 0,96 s, 0          | 0,86 s, 0                                        |
+
+O que voltou, com os textos que já estavam publicados antes da migração (nenhum fato novo):
+
+- Páginas de apoio: sentimentos, cuidado humanizado e "o primeiro passo é só uma conversa" (medo de dentista); perguntas práticas e "você não precisa chegar com tudo decidido" (primeira consulta); os quatro princípios e "orçamento só depois da avaliação" (valores); o passo a passo da urgência; "uma vocação para cuidar das pessoas" e a lista de tratamentos (sobre); como agendar, com o alcance em SP (contato). Cada uma ganhou "Leia também" com dúvidas do assunto e a linha de autoria.
+- Dúvidas: o convite "Quer entender o seu caso?" com atendimento particular, alcance e WhatsApp, e o bloco de agendamento no fim.
+- Tratamentos: a introdução original do tratamento e a frase de alcance no bloco "Onde".
+- Bloco de agendamento de todas as páginas: "atendimento particular, sem convênios, para pacientes de todas as regiões de São Paulo" e o telefone.
+- Acessibilidade: a frase grande da abertura voltou ao marfim (ao virar `div`, herdava a cor escura da classe global `.display`), e as revelações por rolagem não esmaecem mais o texto (o recorte e o deslize continuam), o que zera o aviso de contraste.
+
+Fica para depois: reduzir o CSS (298 kB sem compressão; há regras do bloco 3D do implante sem uso).

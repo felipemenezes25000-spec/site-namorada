@@ -163,6 +163,24 @@ export default function DentistaParticularSaoPauloPage() {
             <h2>
               Vem de outra <em>região?</em>
             </h2>
+            <div className="actions">
+              <a
+                className="btn primary"
+                target="_blank"
+                rel="noopener noreferrer"
+                href={whatsappLink(waMessages.cityWide)}
+              >
+                <Icon name="wa" />
+                Combinar local e horário
+              </a>
+              <a className="btn outline" href="/agendamento">
+                <Icon name="calendar" />
+                Solicitar horário
+              </a>
+              <a className="textlink" href={`tel:+${siteConfig.phone}`}>
+                Ligar {siteConfig.phoneDisplay}
+              </a>
+            </div>
           </div>
           <ol className="steps">
             <li>

@@ -5,10 +5,11 @@ import { Icon } from "@/components/experience/icon";
 import { whatsappLink } from "@/lib/whatsapp";
 import { JsonLd } from "@/components/seo/json-ld";
 import type { Metadata } from "next";
-import { locale, localeTexto, siteConfig } from "@/lib/site-config";
+import { alcance, locale, localeTexto, siteConfig } from "@/lib/site-config";
+import { Topicos } from "@/components/experience/apoio";
 import { breadcrumbSchema, buildMetadata } from "@/lib/seo";
 import { Experience } from "@/components/experience/page";
-import { Emergency, Location } from "@/components/experience/sections";
+import { Emergency, Invite, Location } from "@/components/experience/sections";
 
 const TITLE = "Contato da Dra. Ana Beatriz | Dentista na Freguesia do Ó";
 
@@ -161,8 +162,30 @@ export default function ContatoPage() {
           </a>
         </form>
       </section>
+      <Topicos
+        id="como-agendar"
+        tag="Como agendar"
+        titulo="Do primeiro contato à"
+        destaque="consulta."
+        items={[
+          {
+            title: "Escolha o canal",
+            text: `Pelo WhatsApp ou telefone ${siteConfig.whatsappDisplay}, pelo formulário do site ou por e-mail. Conte o que você precisa, sem pressa.`,
+          },
+          {
+            title: "Combine dia, horário e local",
+            text: `O atendimento é particular e a Dra. Ana ${alcance.frase}. Além do consultório da ${siteConfig.address.neighborhood}, ela ${alcance.outrosLocais}. Não há atendimento em domicílio.`,
+          },
+          {
+            title: "Confirme antes de sair",
+            text: "Antes de sair, confira por mensagem o endereço, o dia e o horário combinados.",
+          },
+        ]}
+        pastel
+      />
       <Location />
       <Emergency />
+      <Invite />
     </Experience>
   );
 }

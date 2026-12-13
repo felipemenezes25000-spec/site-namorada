@@ -2,8 +2,9 @@
    Os retratos e as ilustrações têm formatos, cortes e tamanhos próprios em picture. */
 
 import { Icon } from "@/components/experience/icon";
-import { whatsappLink } from "@/lib/whatsapp";
-import { waContextForPath } from "@/lib/whatsapp";
+import { waContextForPath, waMessages, whatsappLink } from "@/lib/whatsapp";
+import { linksDuvidas } from "@/lib/duvidas";
+import { Declaracao, LeiaTambem, Topicos } from "@/components/experience/apoio";
 import { JsonLd } from "@/components/seo/json-ld";
 import type { Metadata } from "next";
 import { localeTexto } from "@/lib/site-config";
@@ -17,6 +18,7 @@ import {
 import { respostas } from "@/lib/content";
 import { comFaqsAprovadas } from "@/lib/faqs-aprovadas";
 import { Experience } from "@/components/experience/page";
+import { AuthorshipLine } from "@/components/ui/authorship-line";
 import { VisitFAQ, Invite } from "@/components/experience/sections";
 
 const PATH = "/medo-de-dentista";
@@ -27,6 +29,46 @@ export const metadata: Metadata = buildMetadata({
   description: `Medo de ir ao dentista? Na ${localeTexto("bairroRegiao")}, a Dra. Ana começa pela conversa e segue no seu ritmo, com pausas combinadas com você.`,
   path: PATH,
 });
+const feelings = [
+  {
+    title: "Medo da dor durante o atendimento",
+    text: "É um receio comum. Aqui, o atendimento é feito com atenção ao conforto em cada etapa, e você pode avisar quando quiser uma pausa.",
+  },
+  {
+    title: "Vergonha do estado atual dos dentes",
+    text: "Não existe julgamento. O ponto de partida é sempre onde você está hoje, com acolhimento.",
+  },
+  {
+    title: "Experiências ruins no passado",
+    text: "Uma vivência difícil deixa marcas. Aqui, a proposta é construir uma nova relação, com calma.",
+  },
+  {
+    title: "Ansiedade com barulhos, agulhas ou o ambiente",
+    text: "Tudo é explicado antes, no seu tempo, para que nada chegue de surpresa.",
+  },
+  {
+    title: "Vergonha de ter demorado a voltar",
+    text: "Retomar os cuidados é sempre bem-vindo. O foco é ajudar, não cobrar pelo tempo que passou.",
+  },
+];
+const care = [
+  {
+    title: "Escuta sem pressa",
+    text: "Antes de qualquer procedimento, a conversa. A primeira consulta pode ser apenas uma conversa e avaliação.",
+  },
+  {
+    title: "Cada passo explicado",
+    text: "Tudo é dito em linguagem simples, antes de começar, para você ter clareza e controle.",
+  },
+  {
+    title: "Anestesia e pausas combinadas com você",
+    text: "Você pode pedir uma pausa ou combinar um sinal a qualquer momento. A anestesia é aplicada com cuidado para o seu conforto.",
+  },
+  {
+    title: "Ritmo respeitado",
+    text: "Nada é feito com pressa e você não precisa resolver tudo no mesmo dia. O ambiente é calmo e acolhedor, do primeiro contato ao retorno.",
+  },
+];
 const faqs = [
   {
     q: "E se eu sentir vergonha do estado dos meus dentes?",
@@ -105,6 +147,14 @@ export default function MedoDeDentistaPage() {
           <span aria-hidden="true" className="vignette shot3"></span>
         </div>
       </section>
+      <Topicos
+        id="sentimentos"
+        tag="Você não está só"
+        titulo="Você reconhece algum destes"
+        destaque="sentimentos?"
+        intro="Se algo aqui soa familiar, saiba que é absolutamente compreensível, e que existe um caminho mais leve para cuidar da sua saúde bucal."
+        items={feelings}
+      />
       <section className="pad pastel">
         <div className="wrap cols">
           <div>
@@ -156,7 +206,53 @@ export default function MedoDeDentistaPage() {
           </span>
         </div>
       </section>
+      <Topicos
+        id="mais-leve"
+        tag="Cuidado humanizado"
+        titulo="Como tornamos a experiência"
+        destaque="mais leve."
+        intro="Cada detalhe do atendimento é pensado para devolver a você a sensação de confiança e controle. O cuidado é construído junto, no seu tempo."
+        items={care}
+        pastel
+      />
+      <Declaracao
+        id="primeiro-passo"
+        tag="Sem pressão"
+        titulo="O primeiro passo é só"
+        destaque="uma conversa."
+        acoes={
+          <>
+            <a
+              className="btn primary"
+              target="_blank"
+              rel="noopener noreferrer"
+              href={whatsappLink(waMessages.fear)}
+            >
+              <Icon name="wa" />
+              Falar agora pelo WhatsApp
+            </a>
+            <a className="btn outline" href="/primeira-consulta">
+              Como é a primeira consulta
+            </a>
+          </>
+        }
+      >
+        <p>
+          A primeira consulta é, antes de tudo, uma conversa. Você não precisa chegar sabendo o que
+          precisa, nem decidir nada na hora, e não há pressão para fechar tratamento.
+        </p>
+        <p>
+          É um momento para a Dra. Ana entender a sua história, esclarecer dúvidas e, juntos, pensar
+          nos próximos passos com calma.
+        </p>
+      </Declaracao>
       <VisitFAQ items={todasFaqs} />
+      <LeiaTambem
+        links={linksDuvidas({ clusters: ["medo"] }, "Mais dúvidas sobre medo de dentista")}
+      />
+      <div className="wrap pt-8">
+        <AuthorshipLine />
+      </div>
       <Invite message={waContextForPath(PATH).message} />
     </Experience>
   );

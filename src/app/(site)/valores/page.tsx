@@ -3,10 +3,10 @@
 
 import { Icon } from "@/components/experience/icon";
 import { whatsappLink } from "@/lib/whatsapp";
-import { waContextForPath } from "@/lib/whatsapp";
+import { waContextForPath, waMessages } from "@/lib/whatsapp";
 import { JsonLd } from "@/components/seo/json-ld";
 import type { Metadata } from "next";
-import { localeTexto } from "@/lib/site-config";
+import { locale, localeTexto } from "@/lib/site-config";
 import {
   breadcrumbSchema,
   buildMetadata,
@@ -16,6 +16,9 @@ import {
 } from "@/lib/seo";
 import { comFaqsAprovadas } from "@/lib/faqs-aprovadas";
 import { Experience } from "@/components/experience/page";
+import { AuthorshipLine } from "@/components/ui/authorship-line";
+import { linksDuvidas } from "@/lib/duvidas";
+import { Declaracao, LeiaTambem, Topicos } from "@/components/experience/apoio";
 import { VisitFAQ, Invite } from "@/components/experience/sections";
 
 const PATH = "/valores";
@@ -26,6 +29,24 @@ export const metadata: Metadata = buildMetadata({
   description: `Atendimento particular, ${localeTexto("regiaoZona")}. O valor da avaliação é informado ao agendar; o orçamento, só depois do exame.`,
   path: PATH,
 });
+const principles = [
+  {
+    title: "Atendimento exclusivamente particular",
+    text: `Atendimento particular no consultório da ${locale.bairro}, ${locale.zona}, sem convênios ou planos de saúde, para pacientes de todas as regiões de São Paulo. Cada consulta tem o tempo que o seu caso pede.`,
+  },
+  {
+    title: "Orçamento só após avaliação clínica",
+    text: "Cada caso é único: é o diagnóstico que define o que precisa ser feito. Depois da avaliação, você recebe o plano completo, com etapas e orçamento. O valor da consulta de avaliação é informado pelo WhatsApp ao agendar.",
+  },
+  {
+    title: "Sem pressão para fechar na hora",
+    text: "Você recebe o plano, leva para casa se quiser, pensa com calma e decide no seu tempo. Não existe venda na consulta.",
+  },
+  {
+    title: "Transparência em cada etapa",
+    text: "Antes de qualquer procedimento, você sabe o que será feito, por que está sendo indicado e quanto custa. Sem surpresas no final.",
+  },
+];
 const faqs = [
   {
     q: "O atendimento é particular?",
@@ -92,6 +113,14 @@ export default function ValoresPage() {
           <span aria-hidden="true" className="vignette shot2"></span>
         </div>
       </section>
+      <Topicos
+        id="principios"
+        tag="Transparência"
+        titulo="O que você precisa saber"
+        destaque="antes de agendar."
+        intro="Quatro princípios que valem para toda consulta."
+        items={principles}
+      />
       <section className="pad pastel">
         <div className="wrap cols">
           <div>
@@ -125,7 +154,48 @@ export default function ValoresPage() {
           </ol>
         </div>
       </section>
+      <Declaracao
+        id="avaliacao-primeiro"
+        tag="Avaliação primeiro"
+        titulo="Orçamento só depois da"
+        destaque="avaliação clínica."
+        acoes={
+          <>
+            <a
+              className="btn primary"
+              target="_blank"
+              rel="noopener noreferrer"
+              href={whatsappLink(waMessages.default)}
+            >
+              <Icon name="wa" />
+              Agendar pelo WhatsApp
+            </a>
+            <a className="btn outline" href="/agendamento">
+              <Icon name="calendar" />
+              Solicitar horário
+            </a>
+          </>
+        }
+      >
+        <p>
+          Cada caso precisa ser examinado antes. Depois da avaliação, a Dra. Ana apresenta o plano
+          de tratamento e o orçamento, sem pressão para decidir na hora.
+        </p>
+        <p>
+          Não publicamos tabela de preços porque cada caso depende de avaliação clínica. Mas você
+          merece clareza sobre como funciona.
+        </p>
+      </Declaracao>
       <VisitFAQ items={todasFaqs} />
+      <LeiaTambem
+        links={linksDuvidas(
+          { clusters: ["particular_pagamento"] },
+          "Mais dúvidas sobre atendimento particular",
+        )}
+      />
+      <div className="wrap pt-8">
+        <AuthorshipLine />
+      </div>
       <Invite message={waContextForPath(PATH).message} />
     </Experience>
   );

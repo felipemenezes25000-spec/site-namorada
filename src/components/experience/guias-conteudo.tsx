@@ -261,9 +261,17 @@ export function CorpoGuia({ guia, data }: { guia: DuvidaPublicada; data: string 
             Orientação geral. A indicação depende de uma avaliação individual.{" "}
             <a href="/politica-editorial">Conheça a política editorial</a>.
           </p>
-          <p>
-            A {siteConfig.doctorFirstName} <a href={PAGINA_ALCANCE}>{alcance.frase}</a>.
-          </p>
+          <div className="case-note">
+            <h2>Quer entender o seu caso?</h2>
+            <p>
+              Informação geral, para ajudar a entender o assunto: só a avaliação mostra o que vale
+              para você. A {siteConfig.doctorFirstName} faz atendimento particular no consultório da{" "}
+              {siteConfig.address.neighborhood} e <a href={PAGINA_ALCANCE}>{alcance.frase}</a>.
+            </p>
+            <div className="actions">
+              <ContatoGuia rotulo="Tirar dúvidas no WhatsApp" />
+            </div>
+          </div>
           <div className="actions">
             <ProximoPasso guia={guia} />
             <a href={DUVIDAS_PATH} className="btn outline">
@@ -288,6 +296,7 @@ export function CorpoGuia({ guia, data }: { guia: DuvidaPublicada; data: string 
           </nav>
         </div>
       )}
+      <Invite message={waMessages.questions} treatment={slug} />
     </>
   );
 }

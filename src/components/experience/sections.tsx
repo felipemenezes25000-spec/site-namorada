@@ -293,7 +293,10 @@ export function Invite({
         <h2>
           Quer conversar com a <em>Dra. Ana?</em>
         </h2>
-        <p>Solicite um horário ou tire uma dúvida antes de marcar.</p>
+        <p>
+          Solicite um horário ou tire uma dúvida antes de marcar. Atendimento particular, sem
+          convênios, para pacientes de <a href={PAGINA_ALCANCE}>todas as regiões de São Paulo</a>.
+        </p>
         <div className="actions">
           <a
             className="btn primary"
@@ -309,6 +312,9 @@ export function Invite({
             Solicitar horário
           </a>
         </div>
+        <p>
+          Prefere ligar? <a href={`tel:+${siteConfig.phone}`}>{siteConfig.phoneDisplay}</a>
+        </p>
       </div>
     </section>
   );

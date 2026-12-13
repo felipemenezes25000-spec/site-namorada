@@ -2,8 +2,8 @@
    Os retratos e as ilustrações têm formatos, cortes e tamanhos próprios em picture. */
 /* eslint-disable @next/next/no-html-link-for-pages */
 import { Icon } from "@/components/experience/icon";
-import { whatsappLink } from "@/lib/whatsapp";
-import { waContextForPath } from "@/lib/whatsapp";
+import { waContextForPath, waMessages, whatsappLink } from "@/lib/whatsapp";
+import { Topicos } from "@/components/experience/apoio";
 import { JsonLd } from "@/components/seo/json-ld";
 import type { Metadata } from "next";
 import { locale, localeTexto, siteConfig } from "@/lib/site-config";
@@ -16,6 +16,7 @@ import {
 } from "@/lib/seo";
 import { comFaqsAprovadas } from "@/lib/faqs-aprovadas";
 import { Experience } from "@/components/experience/page";
+import { AuthorshipLine } from "@/components/ui/authorship-line";
 import { VisitFAQ, Invite } from "@/components/experience/sections";
 
 const PATH = "/urgencia-odontologica";
@@ -139,6 +140,45 @@ export default function UrgenciaOdontologicaPage() {
           </ol>
         </div>
       </section>
+      <Topicos
+        id="como-funciona"
+        tag="Passo a passo"
+        titulo="Como funciona o"
+        destaque="atendimento de urgência."
+        intro="O atendimento de urgência acontece conforme a agenda. Quanto antes você escrever, mais cedo a Dra. Ana consegue orientar e verificar um encaixe."
+        items={[
+          {
+            title: "Fale pelo WhatsApp",
+            text: "Descreva o que você está sentindo e o que aconteceu, com calma, no seu tempo.",
+          },
+          {
+            title: "Receba orientação",
+            text: "A Dra. Ana orienta os primeiros cuidados para aliviar o desconforto até o atendimento.",
+          },
+          {
+            title: "Horário combinado",
+            text: `A Dra. Ana define um horário de atendimento no consultório da ${locale.bairro}, ${locale.zona}, com prioridade para urgências.`,
+          },
+          {
+            title: "O atendimento",
+            text: "No atendimento, o foco é aliviar a dor, com cuidado com o seu conforto.",
+          },
+        ]}
+      >
+        <a
+          className="btn primary"
+          target="_blank"
+          rel="noopener noreferrer"
+          href={whatsappLink(waMessages.urgency)}
+        >
+          <Icon name="wa" />
+          Falar agora pelo WhatsApp
+        </a>
+        <a className="btn outline" href={`tel:+${siteConfig.phone}`}>
+          <Icon name="phone" />
+          Ligar {siteConfig.phoneDisplay}
+        </a>
+      </Topicos>
       <div className="wrap relatedwrap">
         <section className="related">
           <h2>Perguntas sobre urgência</h2>
@@ -177,6 +217,9 @@ export default function UrgenciaOdontologicaPage() {
         </section>
       </div>
       <VisitFAQ items={todasFaqs} />
+      <div className="wrap pt-8">
+        <AuthorshipLine />
+      </div>
       <Invite message={waContextForPath(PATH).message} />
     </Experience>
   );

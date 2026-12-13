@@ -1,5 +1,6 @@
 /* As âncoras abrem documentos completos para preservar transições nativas entre páginas.
    Os retratos e as ilustrações têm formatos, cortes e tamanhos próprios em picture. */
+/* eslint-disable @next/next/no-html-link-for-pages */
 
 import { Icon } from "@/components/experience/icon";
 import { whatsappLink } from "@/lib/whatsapp";
@@ -17,6 +18,9 @@ import {
 import { respostas } from "@/lib/content";
 import { comFaqsAprovadas } from "@/lib/faqs-aprovadas";
 import { Experience } from "@/components/experience/page";
+import { AuthorshipLine } from "@/components/ui/authorship-line";
+import { linksDuvidas } from "@/lib/duvidas";
+import { Declaracao, LeiaTambem, Topicos } from "@/components/experience/apoio";
 import { VisitFAQ, Calm, Visit, Invite } from "@/components/experience/sections";
 
 const PATH = "/primeira-consulta";
@@ -27,6 +31,18 @@ export const metadata: Metadata = buildMetadata({
   description: `Como é a primeira consulta com a Dra. Ana Beatriz, na ${localeTexto("regiaoZona")}: conversa, exame, diagnóstico e plano de cuidado.`,
   path: PATH,
 });
+/** Respostas já publicadas (content.ts e esta página): o que levar, tempo, avaliação, orçamento, idade, convênio. */
+const practical = [
+  {
+    title: "Preciso levar algo?",
+    text: "Um documento e, se tiver, radiografias ou exames recentes. Se não tiver, o que for necessário é pedido na própria consulta.",
+  },
+  { title: "Quanto dura a primeira consulta?", text: respostas.duracao },
+  { title: "O que inclui a avaliação?", text: respostas.avaliacaoCompleta },
+  { title: "É possível receber um orçamento antes da consulta?", text: respostas.orcamento },
+  { title: "Atende crianças?", text: respostas.idade },
+  { title: "Atende convênio?", text: respostas.convenio },
+];
 const faqs = [
   {
     q: "Já saio com o tratamento feito?",
@@ -103,6 +119,15 @@ export default function PrimeiraConsultaPage() {
         </div>
       </section>
       <Visit dedicated />
+      <Topicos
+        id="perguntas-praticas-respostas"
+        tag="Antes de agendar"
+        titulo="Perguntas práticas,"
+        destaque="respondidas."
+        intro="Você não precisa chegar sabendo qual tratamento precisa. A avaliação existe justamente para isso: uma conversa cuidadosa para entender a sua saúde bucal e organizar as prioridades com clareza."
+        items={practical}
+        pastel
+      />
       <section className="pad wrap cols visit-kit" id="perguntas-praticas">
         <div>
           <span className="tag">Antes de sair</span>
@@ -143,8 +168,43 @@ export default function PrimeiraConsultaPage() {
           </div>
         </div>
       </section>
+      <Declaracao
+        id="sem-pressa"
+        tag="Sem pressão"
+        titulo="Você não precisa chegar com"
+        destaque="tudo decidido."
+        acoes={
+          <>
+            <a className="btn outline" href="/tratamentos">
+              Conhecer os tratamentos
+            </a>
+            <a className="btn outline" href="/contato">
+              Contato e localização
+            </a>
+          </>
+        }
+      >
+        <p>
+          A ideia não é empurrar tratamento, é organizar prioridades. A primeira consulta serve para
+          escutar você, entender o que está acontecendo e mostrar, com honestidade, o que merece
+          atenção primeiro.
+        </p>
+        <p>
+          Antes de qualquer procedimento, você entende o que foi encontrado, quais caminhos existem
+          e o que faz sentido para o seu caso. As decisões são tomadas em conjunto, no seu tempo.
+        </p>
+      </Declaracao>
       <Calm />
       <VisitFAQ items={todasFaqs} />
+      <LeiaTambem
+        links={linksDuvidas(
+          { clusters: ["primeira_consulta"] },
+          "Mais dúvidas sobre a primeira consulta",
+        )}
+      />
+      <div className="wrap pt-8">
+        <AuthorshipLine />
+      </div>
       <Invite message={waContextForPath(PATH).message} />
     </Experience>
   );
