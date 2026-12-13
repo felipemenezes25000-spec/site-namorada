@@ -13,10 +13,10 @@ import { Location, Invite } from "@/components/experience/sections";
 import { Declaracao } from "@/components/experience/apoio";
 import { treatments } from "@/lib/treatments";
 
-const TITLE = "Sobre a Dra. Ana Beatriz | Dentista na Freguesia do Ó";
+const TITLE = "Dra. Ana Beatriz Lemos Souza | Cirurgiã-dentista em SP";
 
 // `buildMetadata` acrescenta o sufixo da marca quando o nome completo não está no título;
-// aqui o título já é o padrão do DESIGN.md 6.4 (53 caracteres), então ele é fixado por cima.
+// aqui o título traz o nome completo (entidade para buscadores e IAs), então é fixado por cima.
 const base = buildMetadata({
   title: TITLE,
   description: `Conheça a ${siteConfig.doctorName}, cirurgiã-dentista (${siteConfig.cro}). Atendimento na ${localeTexto("bairroRegiao")}, ${locale.zona}.`,

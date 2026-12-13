@@ -22,7 +22,7 @@ import { AuthorshipLine } from "@/components/ui/authorship-line";
 import { VisitFAQ, Invite } from "@/components/experience/sections";
 
 const PATH = "/medo-de-dentista";
-const TITLE = "Medo de dentista? Atendimento acolhedor | Dra. Ana Beatriz";
+const TITLE = "Dentista para quem tem medo, em São Paulo | Dra. Ana Beatriz";
 
 export const metadata: Metadata = buildMetadata({
   absoluteTitle: TITLE,

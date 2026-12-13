@@ -2351,25 +2351,25 @@
   },
   {
     "id": "FAQ-196",
-    "versao": 1,
-    "hash": "3610a15e1882d00ff57477f3ca7a7d042c137329603b00d7989280af5361f31c",
+    "versao": 2,
+    "hash": "b1df592acfa9a19764187fc47d82504cd5f17d991d533b6b625772bd521bf51e",
     "cluster": "primeira_consulta",
     "tratamento": null,
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "Preciso contar ao dentista que fumo ou bebo?",
       "resposta_direta": "Sim. Esses hábitos influenciam a gengiva, a cicatrização e o risco de algumas doenças da boca. Contar não é para julgar, é para planejar melhor.",
-      "resposta_completa": "Sim. Esses hábitos influenciam a gengiva, a cicatrização e o risco de algumas doenças da boca. Contar não é para julgar, é para planejar melhor.\n\n## Por que informar: O fumo mancha os dentes e prejudica a cicatrização; o álcool em excesso também afeta a saúde da boca. O dentista precisa saber para orientar.\n\n## Sem julgamento: O consultório da Dra. Ana se descreve como acolhedor, sem julgamento. A conversa serve para entender o seu caso.\n\n## Procedimentos: Em cirurgias e implantes, o tabagismo exige cuidados específicos, avaliados caso a caso. O Ministério da Saúde recomenda não utilizar produtos derivados do tabaco e moderar o consumo de bebidas alcoólicas para a saúde bucal. Se quiser parar, o seu médico pode ajudar. Responda no que se sentir confortável, mas lembre que a informação completa ajuda a segurança. O dentista também observa sinais na própria boca, como manchas, desgaste e gengivas alteradas, que se relacionam a esses hábitos, e a conversa sincera evita interpretações erradas. O álcool em excesso, por exemplo, está associado a maior risco de lesões na boca, e o fumo, a doenças da gengiva. A informação não serve para condenar, mas para que os cuidados se ajustem à sua realidade.",
+      "resposta_completa": "Sim. Esses hábitos influenciam a gengiva, a cicatrização e o risco de algumas doenças da boca. Contar não é para julgar, é para planejar melhor.\n\n## Por que informar: O fumo mancha os dentes e prejudica a cicatrização; o álcool em excesso também afeta a saúde da boca. O dentista precisa saber para orientar.\n\n## Sem julgamento: O consultório da Dra. Ana se descreve como acolhedor, sem julgamento. A conversa serve para entender o seu caso.\n\n## Procedimentos: Em cirurgias, o tabagismo exige cuidados específicos, avaliados caso a caso. O Ministério da Saúde recomenda não utilizar produtos derivados do tabaco e moderar o consumo de bebidas alcoólicas para a saúde bucal. Se quiser parar, o seu médico pode ajudar. Responda no que se sentir confortável, mas lembre que a informação completa ajuda a segurança. O dentista também observa sinais na própria boca, como manchas, desgaste e gengivas alteradas, que se relacionam a esses hábitos, e a conversa sincera evita interpretações erradas. O álcool em excesso, por exemplo, está associado a maior risco de lesões na boca, e o fumo, a doenças da gengiva. A informação não serve para condenar, mas para que os cuidados se ajustem à sua realidade.",
       "title_seo": "Preciso contar ao dentista que fumo ou bebo?",
       "meta_description": "Fumo e álcool influenciam gengiva, cicatrização e o risco de doenças. Veja por que contar ao dentista ajuda e como o tema é tratado sem julgamento.",
       "slug": "preciso-contar-ao-dentista-que-fumo-ou-bebo",
@@ -3466,8 +3466,8 @@
   },
   {
     "id": "FAQ-274",
-    "versao": 2,
-    "hash": "ad0c078eec1f2923ea7fa30909ce0650367a566f977a862ee29d048826787e6a",
+    "versao": 3,
+    "hash": "358de9f7e36be9ff954a851d87b21603e808f98a156f247eea075702f1292554",
     "cluster": "particular_pagamento",
     "tratamento": null,
     "requer_revisao_clinica": true,
@@ -3484,7 +3484,7 @@
     "conteudo": {
       "pergunta": "Dá para fazer um tratamento odontológico por etapas?",
       "resposta_direta": "Muitas vezes sim. O dentista pode organizar o plano por prioridades, tratando primeiro o que é mais urgente. A ordem e o que pode esperar dependem do exame.",
-      "resposta_completa": "Muitas vezes sim. O dentista pode organizar o plano por prioridades, tratando primeiro o que é mais urgente. A ordem e o que pode esperar dependem do exame.\n\n## Como funciona: O plano separa o que é urgente do que pode esperar e indica a ordem das etapas. Há tratamentos, como implante, que já são feitos em fases.\n\n## Vantagens: Você entende o caminho e decide por partes.\n\n## Limites: Nem tudo pode ser adiado, e adiar pode ter consequências. O dentista explica o que acontece se você esperar. O site da Dra. Ana diz que, ao final da avaliação, você sai com as prioridades organizadas e decide no seu tempo. Condições de pagamento por etapa são informadas no atendimento. O tratamento por etapas também permite observar como a boca responde antes de avançar, e ajustar o plano se algo mudar. Em casos que envolvem controle de infecção, por exemplo, a fase inicial busca estabilizar a saúde da boca, e só depois vêm as fases de reabilitação e de estética. Quando as etapas dependem umas das outras, pular uma pode comprometer as seguintes, e o dentista deve explicar essa interdependência com clareza.",
+      "resposta_completa": "Muitas vezes sim. O dentista pode organizar o plano por prioridades, tratando primeiro o que é mais urgente. A ordem e o que pode esperar dependem do exame.\n\n## Como funciona: O plano separa o que é urgente do que pode esperar e indica a ordem das etapas.\n\n## Vantagens: Você entende o caminho e decide por partes.\n\n## Limites: Nem tudo pode ser adiado, e adiar pode ter consequências. O dentista explica o que acontece se você esperar. O site da Dra. Ana diz que, ao final da avaliação, você sai com as prioridades organizadas e decide no seu tempo. Condições de pagamento por etapa são informadas no atendimento. O tratamento por etapas também permite observar como a boca responde antes de avançar, e ajustar o plano se algo mudar. Em casos que envolvem controle de infecção, por exemplo, a fase inicial busca estabilizar a saúde da boca, e só depois vêm as fases de reabilitação e de estética. Quando as etapas dependem umas das outras, pular uma pode comprometer as seguintes, e o dentista deve explicar essa interdependência com clareza.",
       "title_seo": "Dá para fazer um tratamento odontológico por etapas?",
       "meta_description": "Tratar por etapas organiza prioridades e permite acompanhar a evolução. Veja como funciona, quando a ordem importa e o que pode esperar.",
       "slug": "da-para-fazer-um-tratamento-odontologico-por-etapas",

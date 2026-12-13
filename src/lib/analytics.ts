@@ -85,7 +85,7 @@ const PII_VALUE = /[^\s@]+@[^\s@]+\.[^\s@]+|\d[\d\s().-]{8,}\d/;
 
 /** Chaves de dado de saúde: o tratamento de interesse nunca vai a ferramenta de medição. */
 const HEALTH_KEY = /^treatment$/i;
-/** Alvo/endereço de uma página de tratamento (/tratamentos/implante): o slug revela o procedimento. */
+/** Alvo/endereço de uma página de tratamento (/tratamentos/clareamento-dental): o slug revela o procedimento. */
 const TREATMENT_URL_KEY = /^(target|href)$/i;
 const TREATMENT_URL_VALUE = /\/tratamentos\/[^\s?#/]+/i;
 

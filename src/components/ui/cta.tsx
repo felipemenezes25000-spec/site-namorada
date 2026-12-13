@@ -215,7 +215,7 @@ export function MapCTA({
  * Link para o formulário de agendamento. Com `treatment` (slug de /tratamentos/[slug]) o
  * destino é `/agendamento?tratamento=<slug>` e o formulário abre com o tratamento escolhido
  * (slug inválido é ignorado por quem lê). O slug também vai no evento `scheduling_intent`.
- * Exemplo: `<AgendarCTA location="treatment_hero" treatment="implante" />`.
+ * Exemplo: `<AgendarCTA location="treatment_hero" treatment="clareamento-dental" />`.
  */
 export function AgendarCTA({
   location,
@@ -227,7 +227,7 @@ export function AgendarCTA({
   block,
   iconOnly,
 }: BaseProps & {
-  /** Slug do tratamento (ex.: "implante"). Omita fora de páginas de tratamento. */
+  /** Slug do tratamento (ex.: "clareamento-dental"). Omita fora de páginas de tratamento. */
   treatment?: string;
   label?: string;
   iconOnly?: boolean;

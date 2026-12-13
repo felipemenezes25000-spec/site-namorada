@@ -46,6 +46,8 @@ describe("duvidas-publicadas.json", () => {
     ];
     expect(duvidas.some((d) => fora.includes(d.id))).toBe(false);
     expect(duvidas.some((d) => d.tratamento === "implante")).toBe(false);
+    // a Dra. Ana não faz implantes: nenhuma resposta publicada fala de implante
+    expect(duvidas.some((d) => /implant/i.test(JSON.stringify(d.conteudo)))).toBe(false);
     expect(duvidas.some((d) => d.conteudo.destino_url.startsWith("/tratamentos/implante"))).toBe(
       false,
     );
@@ -119,8 +121,9 @@ describe("fontes das dúvidas (aprovadas em 13/12/2026)", () => {
     const { duvidas: lista } = await import("./duvidas");
     const comFonte = lista.filter((d) => /https:\/\//.test(d.conteudo.fontes));
     expect(comFonte.length).toBe(34 + 63);
-    const aplicadas = lista.filter((d) => d.versao === 2);
-    expect(aplicadas).toHaveLength(63);
+    // 63 com fontes aprovadas + FAQ-196 sem a menção a implante (FAQ-274 está nas 63 e foi a v3)
+    const aplicadas = lista.filter((d) => d.versao >= 2);
+    expect(aplicadas).toHaveLength(64);
     for (const d of aplicadas) {
       expect(d.conteudo.fontes).not.toContain("Externa: fonte a definir na revisão");
       expect(d.revisao_editorial.data).toBe("2026-12-13");

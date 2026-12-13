@@ -11,7 +11,7 @@ import { Visit, Emergency, Location, Invite, Guide } from "@/components/experien
 import { Collection } from "@/components/experience/collection";
 
 const TITLE = `Tratamentos odontológicos na ${locale.bairro} | ${siteConfig.doctorFirstName}`;
-const DESCRIPTION = `Avaliação, limpeza, clareamento, restaurações, prevenção, cirurgia oral e dentes inclusos na ${locale.bairro} (${locale.regiao}).`;
+const DESCRIPTION = `Avaliação, limpeza, clareamento, restaurações, prevenção, cirurgia oral e dentes inclusos, em atendimento particular na ${locale.bairro} (${locale.regiao}), SP.`;
 
 export function generateMetadata(): Metadata {
   // o título já traz o bairro e a marca curta (até 60 caracteres): vale exatamente como escrito

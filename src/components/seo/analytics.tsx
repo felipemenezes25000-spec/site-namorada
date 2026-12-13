@@ -20,6 +20,16 @@ const GA_ID = pick(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID, /^G-[A-Z0-9]{4,20}
 const ADS_ID = pick(process.env.NEXT_PUBLIC_GOOGLE_ADS_ID, /^AW-\d{6,14}$/);
 const PIXEL_ID = pick(process.env.NEXT_PUBLIC_META_PIXEL_ID, /^\d{5,20}$/);
 
+/**
+ * Páginas cujo endereço revela interesse de saúde (tratamento, dúvida clínica, medo, urgência).
+ * O Pixel da Meta registra o endereço da página em todo PageView, então ele não carrega nelas.
+ */
+export function pixelPermitido(pathname: string | null | undefined): boolean {
+  return !/^\/(tratamentos\/|duvidas\/|medo-de-dentista|urgencia-odontologica)/.test(
+    pathname ?? "",
+  );
+}
+
 /** Chave gravada por cookie-consent.tsx; o script inline abaixo lê o mesmo valor. */
 const CONSENT_KEY = "abl_cookie_consent";
 
@@ -39,7 +49,9 @@ const CONSENT_KEY = "abl_cookie_consent";
  *    configurados DENTRO do contêiner (carregar gtag.js direto também contaria
  *    cada visita duas vezes), e `track()` envia os eventos só ao dataLayer; sem GTM, só ao gtag.
  *  - O Meta Pixel não tem Consent Mode equivalente ao do Google: só entra depois
- *    do aceite; se o aceite for revogado, enviamos `fbq('consent','revoke')`.
+ *    do aceite; se o aceite for revogado, enviamos `fbq('consent','revoke')`. Ele
+ *    também não carrega em páginas de saúde (`pixelPermitido`), porque o PageView
+ *    leva o endereço da página.
  *  - Nenhum evento leva dado pessoal (ver `sanitizeParams` em lib/analytics.ts).
  */
 export function Analytics() {
@@ -134,7 +146,7 @@ gtag('js', new Date());${GA_ID ? `\ngtag('config', '${GA_ID}');` : ""}${ADS_ID ?
         </>
       )}
 
-      {PIXEL_ID && consented && (
+      {PIXEL_ID && consented && pixelPermitido(pathname) && (
         <>
           {/* fila do Pixel já na hidratação (track() não perde clique); a biblioteca vem depois do load */}
           <Script id="meta-pixel" strategy="afterInteractive">

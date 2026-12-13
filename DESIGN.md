@@ -37,6 +37,7 @@ Vale mais que o resto da seção 0 onde houver conflito. Medido no build de prod
 
 ### 0.1 Decisões do diretor
 
+0. **Implante (13/12/2026): fora do site.** A Dra. Ana não faz implantes. Nada no site oferece, descreve ou ilustra implante; as URLs antigas redirecionam (`next.config.mjs`). O item 1 abaixo é histórico.
 1. **Nomes neutros.** Rótulos visíveis: "Implante dentário" e "Remoção de dentes inclusos e cirurgias na boca". O slug `cirurgia-buco-maxilo-facial` não muda. Linhas de currículo de ABO, APCD e IOA dizem "Curso". Nenhum nome de especialidade em texto visível.
 2. **Forma de pagamento** (Pix, débito, crédito) não aparece em título, meta, destaque nem bloco de confiança (Código de Ética Odontológica, art. 44, I). Há uma só resposta canônica, `respostas.pagamento` em `content.ts`.
 3. **Foto de procedimento em andamento não entra no site** (Resolução CFO-196/2019). `consultorio-4.jpg` e `dra-ana-cirurgia.webp` saíram e estão em `_arquivo/`.

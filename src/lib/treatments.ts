@@ -143,7 +143,7 @@ export const treatments: Treatment[] = [
       { slug: "clareamento-dental", label: "Clareamento dental com planejamento" },
     ],
     metaTitle: `Avaliação odontológica na ${locale.regiao} | ${marca}`,
-    metaDescription: `Avaliação odontológica na ${loc}: exame clínico, diagnóstico explicado e plano de cuidado. Consulta de 40 a 60 minutos, em média.`,
+    metaDescription: `Avaliação odontológica particular na ${loc}, SP: exame clínico, diagnóstico explicado e plano de cuidado, em cerca de 40 a 60 minutos.`,
     duration: "40 a 60 minutos",
     sessions: "1 consulta",
   },
@@ -212,7 +212,7 @@ export const treatments: Treatment[] = [
       { slug: "avaliacao-odontologica", label: "Avaliação odontológica completa" },
     ],
     metaTitle: `Limpeza dental na ${locale.regiao} | ${marca}`,
-    metaDescription: `Limpeza dental (profilaxia) na ${loc}: remoção de tártaro, polimento e orientação de higiene, com retornos periódicos.`,
+    metaDescription: `Limpeza dental (profilaxia) particular na ${loc}, SP: remoção de tártaro, polimento e orientação de higiene, com retornos periódicos.`,
     duration: "40 minutos a 1 hora",
     sessions: "1 sessão, com manutenção periódica",
     aftercare: [
@@ -300,7 +300,7 @@ export const treatments: Treatment[] = [
       { slug: "avaliacao-odontologica", label: "Avaliação odontológica prévia" },
     ],
     metaTitle: `Clareamento dental na ${locale.regiao} | ${marca}`,
-    metaDescription: `Clareamento dental na ${loc} com gel de uso profissional: consultório, caseiro ou combinado, conforme a avaliação.`,
+    metaDescription: `Clareamento dental particular na ${loc}, SP, com gel de uso profissional: no consultório, caseiro ou combinado, conforme a avaliação.`,
     duration: "Varia conforme o protocolo",
     sessions: "1 a 3 sessões",
     notFor:
@@ -389,7 +389,7 @@ export const treatments: Treatment[] = [
       { slug: "avaliacao-odontologica", label: "Avaliação para diagnosticar a cárie" },
     ],
     metaTitle: `Restaurações dentárias na ${locale.regiao} | ${marca}`,
-    metaDescription: `Restaurações dentárias na ${loc}: reconstrução do dente com resina, atenção à cor, ao contorno e à mordida.`,
+    metaDescription: `Restaurações dentárias particulares na ${loc}, SP: reconstrução do dente com resina, com atenção à cor, ao contorno e à mordida.`,
     duration: "30 a 60 minutos por dente",
     sessions: "Em geral 1 sessão por restauração",
     notFor:
@@ -474,7 +474,7 @@ export const treatments: Treatment[] = [
       { slug: "restauracoes", label: "Restaurações, quando há cárie" },
     ],
     metaTitle: `Prevenção odontológica na ${locale.regiao} | ${marca}`,
-    metaDescription: `Prevenção odontológica na ${loc}: consultas de rotina, limpeza profissional e orientação de higiene para o seu caso.`,
+    metaDescription: `Prevenção odontológica particular na ${loc}, SP: consultas de rotina, limpeza profissional e orientação de higiene para o seu caso.`,
     duration: "40 a 60 minutos por consulta",
     sessions: "Retornos periódicos (em geral a cada 6 meses)",
   },
@@ -552,7 +552,7 @@ export const treatments: Treatment[] = [
     // "siso" no título, na descrição e no H2 (whatTitle): esta é a página da busca por extração de siso
     metaTitle: `Extração de siso e cirurgia oral na ${locale.regiao}`,
     whatTitle: "O que é a extração de siso e a cirurgia oral",
-    metaDescription: `Extração de siso e de dentes sem conserto na ${loc}, com anestesia local e retorno para acompanhar a cicatrização.`,
+    metaDescription: `Extração de siso e de dentes sem conserto, em atendimento particular na ${loc}, SP, com anestesia local e retorno de controle.`,
     duration: "40 a 60 minutos em média",
     sessions: "Geralmente 1 sessão, com retorno para acompanhar a cicatrização",
     preparation: [
@@ -662,7 +662,7 @@ export const treatments: Treatment[] = [
       { slug: "avaliacao-odontologica", label: "Avaliação odontológica com imagem" },
     ],
     metaTitle: `Dentes inclusos na ${locale.regiao} | ${marca}`,
-    metaDescription: `Dente incluso ou retido na ${loc}: diagnóstico por imagem, quando remover e quando acompanhar, com anestesia local.`,
+    metaDescription: `Dente incluso ou retido: diagnóstico por imagem, quando remover e quando acompanhar. Atendimento particular na ${loc}, SP.`,
     duration: "Varia conforme o procedimento",
     sessions: "Geralmente 1 sessão, com retornos de acompanhamento",
     notFor:
