@@ -1,6 +1,7 @@
-import { siteConfig, locale, localeTexto } from "@/lib/site-config";
+import { siteConfig, locale, localeTexto, alcance } from "@/lib/site-config";
 import { treatments } from "@/lib/treatments";
 import { absoluteUrl, isPlaceholder, localize } from "@/lib/seo";
+import { DUVIDAS_PATH, duvidas } from "@/lib/duvidas";
 
 /**
  * /llms.txt (formato llms.txt: título, resumo, seções com listas de links), gerado da fonte única
@@ -37,6 +38,7 @@ function build(): string {
     `- Profissão: ${title}, registro ${cro}`,
     "- Modalidade: atendimento particular",
     `- Consultório: ${address.street}, ${locale.bairro}, ${locale.regiao} (região), ${locale.cidade} - ${locale.uf}, CEP ${address.zip}`,
+    `- Alcance: ${alcance.rotulo}, atendidos neste consultório (não há outra unidade)`,
     "",
     "## Canais oficiais",
     "",
@@ -82,6 +84,22 @@ function build(): string {
     link("Todos os tratamentos", "/tratamentos", "índice dos tratamentos oferecidos."),
     ...treatments.map((t) => link(t.name, `/tratamentos/${t.slug}`, t.excerpt)),
     "",
+    // Só dúvidas aprovadas na central editorial (src/content/duvidas-publicadas.json).
+    ...(duvidas.length
+      ? [
+          "## Dúvidas revisadas",
+          "",
+          link("Todas as dúvidas", DUVIDAS_PATH, "índice das respostas revisadas, por assunto."),
+          ...duvidas.map((d) =>
+            link(
+              d.conteudo.pergunta,
+              `${DUVIDAS_PATH}/${d.conteudo.slug}`,
+              d.conteudo.resposta_direta,
+            ),
+          ),
+          "",
+        ]
+      : []),
     "## Observação",
     "",
     "O conteúdo do site é informativo e não substitui consulta, exame nem diagnóstico profissional. Cada caso é avaliado individualmente na consulta.",

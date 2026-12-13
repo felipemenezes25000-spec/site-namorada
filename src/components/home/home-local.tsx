@@ -1,4 +1,4 @@
-import { siteConfig, locale, localeTexto } from "@/lib/site-config";
+import { siteConfig, locale, localeTexto, alcance } from "@/lib/site-config";
 import { Section } from "@/components/ui/section";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
@@ -30,7 +30,8 @@ export function HomeLocal({ id = "localizacao" }: { id?: string }) {
               <span className="nums">CEP {locale.cep}</span>
             </address>
             <p className={`t-body ${styles.note}`}>
-              Na {localeTexto("regiaoZona")}. Fale com a Dra. Ana para combinar o melhor horário.
+              Na {localeTexto("regiaoZona")}. O consultório {alcance.frase}: fale com a Dra. Ana
+              para combinar o melhor horário.
             </p>
             {siteConfig.hours ? (
               <p className={`t-body ${styles.note}`}>Horário: {siteConfig.hours}</p>

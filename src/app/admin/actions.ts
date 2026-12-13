@@ -10,7 +10,7 @@ import {
   createToken,
   sessionCookieOptions,
   isAuthed,
-  verifyPassword,
+  passwordRole,
   loginLockRemaining,
   registerLoginFailure,
   clearLoginFailures,
@@ -35,15 +35,17 @@ export async function login(_prev: LoginState, formData: FormData): Promise<Logi
   }
 
   const password = String(formData.get("password") || "");
-  if (!verifyPassword(password)) {
+  const role = passwordRole(password);
+  if (!role) {
     registerLoginFailure(lockKey);
     return { error: "Senha incorreta. Tente novamente." };
   }
   clearLoginFailures(lockKey);
 
   const store = await cookies();
-  store.set(ADMIN_COOKIE, createToken(), sessionCookieOptions());
-  redirect("/admin");
+  store.set(ADMIN_COOKIE, createToken(role), sessionCookieOptions());
+  // A revisora vai direto para a fila de conteúdo; a equipe, para os leads.
+  redirect(role === "revisora" ? "/admin/conteudo" : "/admin");
 }
 
 export async function logout() {

@@ -1,0 +1,59 @@
+/* Página de dúvida: coluna de leitura (~68 caracteres), subtítulos na serifa, aviso e revisão em
+   texto pequeno. Sem cartões. */
+.artigo {
+  max-width: 68ch;
+  margin-inline: auto;
+}
+.artigo > :global(.t-kicker) {
+  margin: 0 0 1.5rem;
+}
+.bloco + .bloco {
+  margin-top: 1.25rem;
+}
+.bloco p {
+  margin: 0;
+}
+.subtitulo {
+  margin: 2rem 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 1.9rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--head);
+}
+.aviso {
+  margin: 2.25rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--fg);
+}
+.saibaMais {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.25rem 0 0;
+  font-weight: 600;
+  color: var(--head);
+}
+.fontes ul,
+.relacionadas ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.5rem;
+}
+.revisao {
+  margin: 2rem 0 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--fg);
+}
+.relacionadas {
+  max-width: 68ch;
+  margin: 3rem auto 0;
+}
+.relacionadas li {
+  line-height: 1.5;
+}

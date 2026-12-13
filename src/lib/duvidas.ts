@@ -1,0 +1,158 @@
+/**
+ * Páginas /duvidas: só existem para rascunhos APROVADOS na central editorial. A fonte é
+ * src/content/duvidas-publicadas.json, gerado pelo painel (/admin/conteudo/publicaveis) e conferido
+ * no Git antes do deploy. O build falha se uma entrada não tiver a aprovação editorial, a clínica
+ * (quando exigida) ou se o texto não bater com o hash aprovado.
+ */
+import publicadas from "@/content/duvidas-publicadas.json";
+import { treatmentSlugs, treatments } from "./treatments";
+import { contentHash, isValidSlug, type DraftContent } from "./editorial";
+
+export interface Revisao {
+  nome: string;
+  registro: string | null;
+  data: string;
+}
+
+export interface DuvidaPublicada {
+  id: string;
+  versao: number;
+  hash: string;
+  cluster: string | null;
+  tratamento: string | null;
+  requer_revisao_clinica: boolean;
+  revisao_clinica: Revisao | null;
+  revisao_editorial: Revisao;
+  conteudo: DraftContent;
+}
+
+export const DUVIDAS_PATH = "/duvidas";
+
+const ROTAS_FIXAS: Record<string, string> = {
+  "/": "Início",
+  "/tratamentos": "Tratamentos",
+  "/primeira-consulta": "Primeira consulta",
+  "/valores": "Valores e orçamento",
+  "/urgencia-odontologica": "Urgência odontológica",
+  "/medo-de-dentista": "Medo de dentista",
+  "/sobre": "Sobre a Dra. Ana",
+  "/contato": "Contato e localização",
+  "/agendamento": "Agendamento",
+};
+
+/** Nome da página de destino ("saiba mais"), ou null se a rota não existe no site. */
+export function destinoLabel(destino: string): string | null {
+  const rota = destino.split("#")[0];
+  if (rota in ROTAS_FIXAS) return ROTAS_FIXAS[rota];
+  const m = /^\/tratamentos\/([a-z0-9-]+)$/.exec(rota);
+  if (m && treatmentSlugs.includes(m[1])) return treatments.find((t) => t.slug === m[1])!.name;
+  return null;
+}
+
+export const CLUSTER_LABELS: Record<string, string> = {
+  tratamento: "Tratamentos",
+  primeira_consulta: "Primeira consulta e orçamento",
+  medo: "Medo de dentista",
+  habitos: "Cuidados do dia a dia",
+  descoberta_municipal: "Como escolher um dentista",
+  urgencia: "Urgência",
+  particular_pagamento: "Atendimento particular",
+  confianca: "Confiança e registro profissional",
+};
+
+export function clusterLabel(cluster: string | null): string {
+  return (cluster && CLUSTER_LABELS[cluster]) || "Dúvidas";
+}
+
+const DATA_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+function revisaoValida(r: unknown, exigeRegistro: boolean): r is Revisao {
+  if (!r || typeof r !== "object") return false;
+  const x = r as Revisao;
+  return (
+    typeof x.nome === "string" &&
+    x.nome.trim().length > 2 &&
+    typeof x.data === "string" &&
+    DATA_RE.test(x.data) &&
+    (!exigeRegistro || (typeof x.registro === "string" && x.registro.trim().length > 2))
+  );
+}
+
+/** Confere cada entrada; devolve a lista ou lança erro com todos os problemas. */
+export function validateDuvidas(raw: unknown): DuvidaPublicada[] {
+  if (!Array.isArray(raw)) throw new Error("duvidas-publicadas.json: esperado um array");
+  const erros: string[] = [];
+  const slugs = new Set<string>();
+  for (const [i, d] of (raw as DuvidaPublicada[]).entries()) {
+    const id = d?.id ?? `#${i}`;
+    const c = d?.conteudo;
+    if (!c || typeof c !== "object") {
+      erros.push(`${id}: sem conteúdo`);
+      continue;
+    }
+    if (!isValidSlug(c.slug)) erros.push(`${id}: slug inválido "${c.slug}"`);
+    if (slugs.has(c.slug)) erros.push(`${id}: slug repetido "${c.slug}"`);
+    slugs.add(c.slug);
+    if (contentHash(c) !== d.hash) erros.push(`${id}: o texto não corresponde ao hash aprovado`);
+    if (!revisaoValida(d.revisao_editorial, false))
+      erros.push(`${id}: falta a aprovação editorial`);
+    if (d.requer_revisao_clinica && !revisaoValida(d.revisao_clinica, true))
+      erros.push(`${id}: falta a aprovação clínica com registro profissional`);
+    if (!c.pergunta || !c.resposta_direta || !c.resposta_completa)
+      erros.push(`${id}: pergunta ou resposta vazia`);
+    if (!c.title_seo || c.title_seo.length > 60)
+      erros.push(`${id}: title_seo vazio ou acima de 60`);
+    if (!c.meta_description || c.meta_description.length > 155)
+      erros.push(`${id}: meta_description vazia ou acima de 155`);
+    if (!destinoLabel(c.destino_url))
+      erros.push(`${id}: destino_url inexistente "${c.destino_url}"`);
+  }
+  if (erros.length) throw new Error(`duvidas-publicadas.json inválido:\n- ${erros.join("\n- ")}`);
+  return raw as DuvidaPublicada[];
+}
+
+export const duvidas: readonly DuvidaPublicada[] = validateDuvidas(publicadas);
+
+export function getDuvida(slug: string): DuvidaPublicada | undefined {
+  return duvidas.find((d) => d.conteudo.slug === slug);
+}
+
+/** Data mostrada e usada no sitemap/JSON-LD: a da última aprovação. */
+export function duvidaRevisadaEm(d: DuvidaPublicada): string {
+  const datas = [d.revisao_editorial.data, d.revisao_clinica?.data].filter(Boolean) as string[];
+  return datas.sort().at(-1)!;
+}
+
+/** Outras dúvidas publicadas do mesmo grupo (tratamento, senão cluster), até `n`. */
+export function relacionadas(d: DuvidaPublicada, n = 4): DuvidaPublicada[] {
+  const mesmoTratamento = duvidas.filter(
+    (x) => x !== d && d.tratamento && x.tratamento === d.tratamento,
+  );
+  const mesmoCluster = duvidas.filter(
+    (x) => x !== d && x.cluster === d.cluster && !mesmoTratamento.includes(x),
+  );
+  return [...mesmoTratamento, ...mesmoCluster].slice(0, n);
+}
+
+/** Nome legível do publicador; o mais específico primeiro. */
+const FONTE_NOME: [RegExp, string][] = [
+  [/(^|\.)bvsms\.saude\.gov\.br$/, "Biblioteca Virtual em Saúde do Ministério da Saúde"],
+  [/^gov\.br$/, "Governo Federal (gov.br)"],
+  [/(^|\.)gov\.br$/, "Governo (gov.br)"],
+  [/(^|\.)cfo\.org\.br$/, "Conselho Federal de Odontologia"],
+  [/(^|\.)crosp\.org\.br$/, "CRO-SP"],
+];
+
+/**
+ * Só fontes externas com URL (as que foram abertas e conferidas). Notas internas do rascunho
+ * ("Site: src/lib/…", "fonte a definir na revisão") nunca vão para a página pública.
+ */
+export function fontesPublicas(texto: string): { label: string; href: string }[] {
+  const urls = [...new Set(texto.match(/https:\/\/[^\s|;,)]+/g) ?? [])];
+  return urls.map((href) => {
+    const host = new URL(href).hostname.replace(/^www\./, "");
+    const nome = FONTE_NOME.find(([re]) => re.test(host))?.[1] ?? host;
+    const caminho = new URL(href).pathname.split("/").filter(Boolean).at(-1)?.replace(/[-_]/g, " ");
+    return { href, label: caminho ? `${nome}: ${caminho}` : nome };
+  });
+}

@@ -26,3 +26,8 @@ export function semQuebraNome(texto: string): string {
     .replace(/\bDra\. /g, `Dra.${NBSP}`)
     .replace(/ do Ó(?![\p{L}])/gu, `${NBSP}do${NBSP}Ó`);
 }
+
+/** Data (AAAA-MM-DD) no fuso de São Paulo: datas de aprovação e de atualização no painel. */
+export function dataSP(d: Date | string): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date(d));
+}

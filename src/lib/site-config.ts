@@ -84,6 +84,18 @@ export const locale = {
   enderecoCompleto: siteConfig.address.full,
 } as const;
 
+/**
+ * Alcance do atendimento (confirmado pela equipe em 12/12/2026): consultório fixo na zona norte,
+ * com pacientes de qualquer região da cidade. Não existe outra unidade nem atendimento em outro
+ * endereço; não escreva "temos unidade em…" nem cite bairros como se houvesse presença física.
+ */
+export const alcance = {
+  /** "recebe pacientes de todas as regiões da cidade" (meio de frase) */
+  frase: "recebe pacientes de todas as regiões da cidade",
+  /** "Pacientes de todas as regiões de São Paulo" (rótulo, llms.txt) */
+  rotulo: `Pacientes de todas as regiões de ${siteConfig.address.city}`,
+} as const;
+
 export type LocaleTexto =
   /** "Vila Bruna, região da Freguesia do Ó" */
   | "bairroRegiao"

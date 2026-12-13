@@ -17,6 +17,45 @@ export type AdminStatus =
   "ok" | "missing_password" | "missing_secret" | "weak_secret" | "weak_password";
 
 /**
+ * Papéis do painel. `equipe` (ADMIN_PASSWORD) cuida dos leads e prepara os rascunhos; `revisora`
+ * (REVISORA_PASSWORD) é a cirurgiã-dentista que aprova a revisão editorial e a clínica da central
+ * de conteúdo. Cada papel tem a própria senha, e a sessão guarda o papel.
+ */
+export type AdminRole = "equipe" | "revisora";
+export const adminRoles: readonly AdminRole[] = ["equipe", "revisora"];
+
+/**
+ * A revisora só existe com senha própria (12+ caracteres, diferente da senha da equipe) e com nome
+ * e registro profissional configurados: o nome e o CRO vão para a trilha de auditoria das
+ * aprovações e, depois de publicado, para a linha "Revisado por" da página.
+ */
+export function reviewerConfigured(): boolean {
+  const pw = process.env.REVISORA_PASSWORD ?? "";
+  return (
+    adminConfigured() &&
+    pw.length >= MIN_PASSWORD_LENGTH &&
+    pw !== process.env.ADMIN_PASSWORD &&
+    Boolean(process.env.REVISORA_NOME?.trim()) &&
+    Boolean(process.env.REVISORA_REGISTRO?.trim())
+  );
+}
+
+/** Nome e registro de quem atua em cada papel, para a trilha de auditoria. */
+export function roleActor(role: AdminRole): { name: string; registro: string | null } {
+  if (role === "revisora") {
+    return {
+      name: process.env.REVISORA_NOME?.trim() || "Revisora",
+      registro: process.env.REVISORA_REGISTRO?.trim() || null,
+    };
+  }
+  return { name: process.env.ADMIN_EQUIPE_NOME?.trim() || "Equipe", registro: null };
+}
+
+function rolePassword(role: AdminRole): string {
+  return (role === "revisora" ? process.env.REVISORA_PASSWORD : process.env.ADMIN_PASSWORD) ?? "";
+}
+
+/**
  * O painel só liga com as DUAS variáveis: senha e segredo de sessão (>= 32
  * caracteres). O segredo nunca cai de volta para a senha.
  */
@@ -48,41 +87,50 @@ function safeEqual(a: string, b: string): boolean {
   return crypto.timingSafeEqual(ha, hb);
 }
 
-/** Impressão digital da senha atual: trocar ADMIN_PASSWORD invalida as sessões abertas. */
-function passwordFingerprint(): string {
-  return crypto
-    .createHash("sha256")
-    .update(process.env.ADMIN_PASSWORD ?? "")
-    .digest("hex")
-    .slice(0, 16);
+/** Impressão digital da senha do papel: trocar a senha invalida as sessões abertas daquele papel. */
+function passwordFingerprint(role: AdminRole): string {
+  return crypto.createHash("sha256").update(rolePassword(role)).digest("hex").slice(0, 16);
 }
 
-function signSession(exp: string): string {
-  return sign(`${exp}.${passwordFingerprint()}`);
+function signSession(exp: string, role: AdminRole): string {
+  return sign(`${exp}.${role}.${passwordFingerprint(role)}`);
 }
 
-/** Token de sessão assinado com expiração: `<expMs>.<hmac(exp + senha)>`. */
-export function createToken(): string {
+/** Token de sessão assinado com expiração e papel: `<expMs>.<papel>.<hmac(exp + papel + senha)>`. */
+export function createToken(role: AdminRole = "equipe"): string {
   const exp = String(Date.now() + SESSION_TTL_S * 1000);
-  return `${exp}.${signSession(exp)}`;
+  return `${exp}.${role}.${signSession(exp, role)}`;
+}
+
+/** Papel da sessão, ou null se o token é inválido, expirou ou o papel foi desligado. */
+export function tokenRole(token: string | undefined): AdminRole | null {
+  if (!token || !adminConfigured()) return null;
+  const [exp, role, sig, ...resto] = token.split(".");
+  if (resto.length || !exp || !role || !sig) return null;
+  if (!/^\d{1,16}$/.test(exp)) return null;
+  if (Date.now() > Number(exp)) return null;
+  if (!adminRoles.includes(role as AdminRole)) return null;
+  if (role === "revisora" && !reviewerConfigured()) return null;
+  return safeEqual(sig, signSession(exp, role as AdminRole)) ? (role as AdminRole) : null;
 }
 
 export function verifyToken(token: string | undefined): boolean {
-  if (!token || !adminConfigured()) return false;
-  const dot = token.indexOf(".");
-  if (dot < 0) return false;
-  const exp = token.slice(0, dot);
-  const sig = token.slice(dot + 1);
-  if (!/^\d{1,16}$/.test(exp)) return false;
-  if (Date.now() > Number(exp)) return false;
-  return safeEqual(sig, signSession(exp));
+  return tokenRole(token) !== null;
 }
 
-/** Comparação de senha em tempo constante. */
+/** Papel cuja senha confere (comparação em tempo constante), ou null. */
+export function passwordRole(input: string): AdminRole | null {
+  if (!input || !adminConfigured()) return null;
+  // As duas comparações sempre rodam: o tempo não revela qual senha existe.
+  const equipe = safeEqual(input, rolePassword("equipe"));
+  const revisora = reviewerConfigured() && safeEqual(input, rolePassword("revisora"));
+  if (revisora) return "revisora";
+  return equipe ? "equipe" : null;
+}
+
+/** Comparação de senha em tempo constante (qualquer papel). */
 export function verifyPassword(input: string): boolean {
-  const pw = process.env.ADMIN_PASSWORD || "";
-  if (!pw || !adminConfigured()) return false;
-  return safeEqual(input, pw);
+  return passwordRole(input) !== null;
 }
 
 /** Atributos do cookie de sessão: HttpOnly, Secure em produção, SameSite estrito. */
@@ -139,8 +187,12 @@ export function resetLoginFailuresForTests(): void {
   failures.clear();
 }
 
-export async function isAuthed(): Promise<boolean> {
-  if (!adminConfigured()) return false;
+export async function currentRole(): Promise<AdminRole | null> {
+  if (!adminConfigured()) return null;
   const store = await cookies();
-  return verifyToken(store.get(ADMIN_COOKIE)?.value);
+  return tokenRole(store.get(ADMIN_COOKIE)?.value);
+}
+
+export async function isAuthed(): Promise<boolean> {
+  return (await currentRole()) !== null;
 }

@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/lib/seo";
 import { treatmentSlugs } from "@/lib/treatments";
 import { CONTENT_UPDATED, PRIVACY_POLICY_VERSION, TERMS_VERSION } from "@/lib/content";
+import { DUVIDAS_PATH, duvidaRevisadaEm, duvidas } from "@/lib/duvidas";
 
 /**
  * Sem `changeFrequency` e `priority`: o Google os ignora. O <loc> de cada página sai de
@@ -41,5 +42,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: conteudo,
   }));
 
-  return [...semData, ...comData, ...treatmentRoutes];
+  // Dúvidas: só as aprovadas (src/content/duvidas-publicadas.json); sem nenhuma, nem o índice entra.
+  const duvidaRoutes: MetadataRoute.Sitemap = duvidas.length
+    ? [
+        { url: absoluteUrl(DUVIDAS_PATH) },
+        ...duvidas.map((d) => ({
+          url: absoluteUrl(`${DUVIDAS_PATH}/${d.conteudo.slug}`),
+          lastModified: new Date(duvidaRevisadaEm(d)),
+        })),
+      ]
+    : [];
+
+  return [...semData, ...comData, ...treatmentRoutes, ...duvidaRoutes];
 }

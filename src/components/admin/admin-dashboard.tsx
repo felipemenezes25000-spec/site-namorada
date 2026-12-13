@@ -20,6 +20,7 @@ import type { AppointmentLead, LeadStatus } from "@/types/lead";
 import { leadStatuses, leadStatusLabels } from "@/types/lead";
 import { updateLeadStatus, logout } from "@/app/admin/actions";
 import { LeadStatusBadge } from "@/components/ui/lead-status-badge";
+import { AdminNav } from "./admin-shell";
 import { formatPhone } from "@/lib/utils";
 import { cn } from "@/lib/utils";
 
@@ -132,11 +133,19 @@ export function AdminDashboard({
               {query ? ` para “${query}”` : ""}
             </p>
           </div>
-          <form action={logout}>
-            <button className="inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-painel-tinta/70 ring-1 ring-inset ring-painel-tinta/10 transition hover:bg-verde/[0.05] hover:text-verde">
-              <LogOut className="size-4" /> Sair
-            </button>
-          </form>
+          <div className="flex items-center gap-3">
+            <div className="hidden md:block">
+              <AdminNav active="leads" />
+            </div>
+            <form action={logout}>
+              <button className="inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-painel-tinta/70 ring-1 ring-inset ring-painel-tinta/10 transition hover:bg-verde/[0.05] hover:text-verde">
+                <LogOut className="size-4" /> Sair
+              </button>
+            </form>
+          </div>
+        </div>
+        <div className="container pb-3 md:hidden">
+          <AdminNav active="leads" />
         </div>
       </header>
 

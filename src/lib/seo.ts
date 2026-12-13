@@ -168,11 +168,15 @@ export function dentistSchema() {
       ? { geo: { "@type": "GeoCoordinates", latitude: lat, longitude: lng } }
       : {};
 
-  // Só localidades que já constam no site (endereço e SEO local).
-  const areaServed = [locale.bairro, locale.regiao, "Zona Norte"].map((name) => ({
-    "@type": "AdministrativeArea",
-    name: `${name}, ${locale.cidade}`,
-  }));
+  // Localidades que constam no site: o entorno do consultório e a cidade inteira (o consultório
+  // recebe pacientes de todas as regiões; `alcance` em site-config.ts). Não é endereço de unidade.
+  const areaServed = [
+    ...[locale.bairro, locale.regiao, "Zona Norte"].map((name) => ({
+      "@type": "AdministrativeArea",
+      name: `${name}, ${locale.cidade}`,
+    })),
+    { "@type": "City", name: `${locale.cidade} - ${locale.uf}` },
+  ];
 
   const hasPhone = !isPlaceholder(siteConfig.phoneDisplay);
 

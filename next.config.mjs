@@ -72,6 +72,11 @@ const nextConfig = {
   // Sem o "N" do Next sobre o canto da barra de ações durante o desenvolvimento e nas capturas.
   devIndicators: false,
   outputFileTracingRoot: __dirname,
+  // O painel lê os arquivos do benchmark e os rascunhos da central editorial (fs, em tempo de
+  // execução): eles precisam ir no pacote das rotas do /admin. Nada disso é servido ao público.
+  outputFileTracingIncludes: {
+    "/admin/**": ["./docs/visibilidade-sp-2026-12/*.csv"],
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     // Larguras do srcset (DESIGN.md): as telas reais do público (390 do celular, 640/828 do tablet e do

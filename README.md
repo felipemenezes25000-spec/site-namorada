@@ -2,7 +2,7 @@
 
 Site institucional da cirurgiã-dentista **Dra. Ana Beatriz Lemos Souza** (CRO-SP 177801), com consultório na R. Rio Verde, 1029, Vila Bruna (região da Freguesia do Ó), em São Paulo. Atendimento particular. O tráfego principal chega pelo celular, vindo do Google Ads; as conversões são o clique no WhatsApp e o formulário de agendamento.
 
-Direção visual vigente (versão 2.0.0, dezembro de 2026): [`docs/redesign-seo-2026-12/02_DIRECAO_VISUAL_DESIGN_SYSTEM.md`](./docs/redesign-seo-2026-12/02_DIRECAO_VISUAL_DESIGN_SYSTEM.md); resumo do redesenho, SEO, AEO e GEO em [`docs/redesign-seo-2026-12/00_RESUMO_EXECUTIVO.md`](./docs/redesign-seo-2026-12/00_RESUMO_EXECUTIVO.md). Regras de conteúdo, acessibilidade e decisões anteriores: [`DESIGN.md`](./DESIGN.md) (comece pela seção 0). O que preencher com dados reais: [`EDITAR-DEPOIS.md`](./EDITAR-DEPOIS.md). Anúncios e medição: [`GOOGLE-ADS-SETUP.md`](./GOOGLE-ADS-SETUP.md).
+Direção visual vigente (versão 2.0.0, dezembro de 2026): [`docs/redesign-seo-2026-12/02_DIRECAO_VISUAL_DESIGN_SYSTEM.md`](./docs/redesign-seo-2026-12/02_DIRECAO_VISUAL_DESIGN_SYSTEM.md); resumo do redesenho, SEO, AEO e GEO em [`docs/redesign-seo-2026-12/00_RESUMO_EXECUTIVO.md`](./docs/redesign-seo-2026-12/00_RESUMO_EXECUTIVO.md). Escopo municipal, benchmark em IAs e Google, concorrentes, central editorial e painel (dezembro de 2026): [`docs/visibilidade-sp-2026-12/00_RESUMO_VISIBILIDADE_SP.md`](./docs/visibilidade-sp-2026-12/00_RESUMO_VISIBILIDADE_SP.md). Regras de conteúdo, acessibilidade e decisões anteriores: [`DESIGN.md`](./DESIGN.md) (comece pela seção 0). O que preencher com dados reais: [`EDITAR-DEPOIS.md`](./EDITAR-DEPOIS.md). Anúncios e medição: [`GOOGLE-ADS-SETUP.md`](./GOOGLE-ADS-SETUP.md).
 
 ## Como rodar
 
@@ -55,7 +55,10 @@ A CI do GitHub (`.github/workflows/ci.yml`) roda a mesma sequência a cada push 
 | `/primeira-consulta`, `/valores`, `/urgencia-odontologica`, `/medo-de-dentista` | `src/app/(site)/<rota>/page.tsx`                 |
 | `/obrigado` (noindex)                                                           | `src/app/(site)/obrigado/page.tsx`               |
 | `/politica-de-privacidade`, `/termos-de-uso`                                    | `src/app/(site)/<rota>/page.tsx`                 |
+| `/duvidas`, `/duvidas/[slug]` (só dúvidas aprovadas; sem nenhuma, 404)          | `src/app/(site)/duvidas/`                        |
 | `/admin` (painel de leads, com senha)                                           | `src/app/admin/page.tsx`                         |
+| `/admin/conteudo` (central editorial: fila, revisão, aprovação)                 | `src/app/admin/conteudo/`                        |
+| `/admin/visibilidade` (painel de visibilidade municipal)                        | `src/app/admin/visibilidade/page.tsx`            |
 | `POST /api/leads`                                                               | `src/app/api/leads/route.ts`                     |
 | `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`                          | `src/app/sitemap.ts`, `robots.ts`, `manifest.ts` |
 
@@ -90,7 +93,7 @@ public/                imagens servidas (o que sai de uso vai para _arquivo/, fo
 
 ## Variáveis de ambiente
 
-Copie `.env.example` para `.env.local`. Para receber leads configure **uma** saída: Supabase (`NEXT_PUBLIC_SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY`, com o SQL de `supabase/schema.sql`; a chave anônima pública não é usada) ou Resend (`RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `LEAD_NOTIFY_EMAIL`). O painel `/admin` só liga com `ADMIN_PASSWORD` (12 caracteres ou mais) **e** `ADMIN_SESSION_SECRET` (32 ou mais, diferente da senha). Medição: `NEXT_PUBLIC_GTM_ID`, `NEXT_PUBLIC_GA_MEASUREMENT_ID`, `NEXT_PUBLIC_GOOGLE_ADS_ID`, `NEXT_PUBLIC_META_PIXEL_ID` (nada carrega sem o ID; veja `GOOGLE-ADS-SETUP.md`).
+Copie `.env.example` para `.env.local`. Para receber leads configure **uma** saída: Supabase (`NEXT_PUBLIC_SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY`, com o SQL de `supabase/schema.sql`; a chave anônima pública não é usada) ou Resend (`RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `LEAD_NOTIFY_EMAIL`). O painel `/admin` só liga com `ADMIN_PASSWORD` (12 caracteres ou mais) **e** `ADMIN_SESSION_SECRET` (32 ou mais, diferente da senha). A central editorial (`/admin/conteudo`) precisa do Supabase com `supabase/editorial.sql` e, para as aprovações, de `REVISORA_PASSWORD`, `REVISORA_NOME` e `REVISORA_REGISTRO` (a senha da cirurgiã-dentista que revisa; a equipe não aprova). Fluxo e publicação das páginas `/duvidas`: [`docs/visibilidade-sp-2026-12/editorial_approval_workflow.md`](./docs/visibilidade-sp-2026-12/editorial_approval_workflow.md). Medição: `NEXT_PUBLIC_GTM_ID`, `NEXT_PUBLIC_GA_MEASUREMENT_ID`, `NEXT_PUBLIC_GOOGLE_ADS_ID`, `NEXT_PUBLIC_META_PIXEL_ID` (nada carrega sem o ID; veja `GOOGLE-ADS-SETUP.md`).
 
 **Limite de envios na plataforma:** o limite de `/api/leads` e o bloqueio de login do `/admin` valem por instância do servidor (memória). Na Vercel, crie em **Firewall, Custom Rules** uma regra de _rate limit_ de 10 requisições por minuto por IP para os caminhos `/api/leads` e `/admin` (ação: negar com 429). É a camada que vale para todas as instâncias.
 

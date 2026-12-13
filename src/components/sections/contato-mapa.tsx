@@ -1,4 +1,4 @@
-import { locale } from "@/lib/site-config";
+import { alcance, locale } from "@/lib/site-config";
 import { Section } from "@/components/ui/section";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
@@ -31,7 +31,7 @@ export function ContatoMapa({ id = "como-chegar" }: { id?: string }) {
             </h2>
             <p className={`t-lead ${styles.lead}`}>
               O consultório fica na {locale.bairro}, na região da {REGIAO}, {locale.zona}, em uma
-              travessa da Av. Edgar Facó.
+              travessa da Av. Edgar Facó, e {alcance.frase}.
             </p>
 
             <div className={styles.addrBlock}>
@@ -50,7 +50,8 @@ export function ContatoMapa({ id = "como-chegar" }: { id?: string }) {
                 </div>
               </dl>
               <p className={`t-body ${styles.note}`}>
-                Dúvida sobre o caminho? Pergunte pelo WhatsApp.
+                Vem de outra região? Toque em “Como chegar” para ver o trajeto de onde você está ou
+                pergunte pelo WhatsApp.
               </p>
             </div>
 
