@@ -174,7 +174,7 @@ begin
   values (p_item_id, p_version, 'comment', p_actor_role, p_actor_name, nullif(p_actor_registro, ''), p_body);
 end$$;
 
--- Importação idempotente em lote: p_rows = [{item, version, event}, ...]. Para cada linha cria item,
+-- Importação idempotente em lote: p_rows = [{item, version, event, approvals}, ...]. Para cada linha cria item,
 -- versão 1 e evento; se o external_id já existe, não toca em nada (o texto revisado nunca é
 -- sobrescrito pela importação). Devolve quantos itens foram criados.
 create or replace function public.editorial_import(p_rows jsonb)
@@ -195,13 +195,16 @@ begin
   new_id := null;
   insert into public.editorial_items
     (external_id, kind, title, slug, cluster, macrozona, distrito, tratamento, risco_clinico,
-     risco_publicitario, requires_clinical, facts_pending, status, current_version)
+     risco_publicitario, requires_clinical, facts_pending, status, current_version,
+     approved_clinical_version, approved_editorial_version, published_version, published_url)
   values (
     p_item->>'external_id', p_item->>'kind', p_item->>'title', nullif(p_item->>'slug', ''),
     nullif(p_item->>'cluster', ''), nullif(p_item->>'macrozona', ''), nullif(p_item->>'distrito', ''),
     nullif(p_item->>'tratamento', ''), nullif(p_item->>'risco_clinico', ''),
     nullif(p_item->>'risco_publicitario', ''), (p_item->>'requires_clinical')::boolean,
-    (p_item->>'facts_pending')::boolean, (p_item->>'status')::editorial_status, 1
+    (p_item->>'facts_pending')::boolean, (p_item->>'status')::editorial_status, 1,
+    (p_item->>'approved_clinical_version')::int, (p_item->>'approved_editorial_version')::int,
+    (p_item->>'published_version')::int, nullif(p_item->>'published_url', '')
   )
   on conflict (external_id) do nothing
   returning id into new_id;
@@ -216,6 +219,16 @@ begin
       (item_id, version, action, to_status, actor_role, actor_name, comment)
     values (new_id, 1, 'import', (p_item->>'status')::editorial_status,
             p_event->>'actor_role', p_event->>'actor_name', p_event->>'comment');
+
+    -- Aprovações e publicação registradas fora da central (lote inicial), com a data original.
+    insert into public.editorial_events
+      (item_id, version, action, from_status, to_status, actor_role, actor_name, actor_registro,
+       comment, created_at)
+    select new_id, 1, a->>'action', (nullif(a->>'from_status', ''))::editorial_status,
+           (nullif(a->>'to_status', ''))::editorial_status, a->>'actor_role', a->>'actor_name',
+           nullif(a->>'actor_registro', ''), nullif(a->>'comment', ''),
+           coalesce((a->>'created_at')::timestamptz, now())
+    from jsonb_array_elements(coalesce(r->'approvals', '[]'::jsonb)) as x(a);
     criados := criados + 1;
   end if;
   end loop;

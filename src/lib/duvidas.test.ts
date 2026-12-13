@@ -36,8 +36,8 @@ function entrada(over: Partial<DuvidaPublicada> = {}): DuvidaPublicada {
 }
 
 describe("duvidas-publicadas.json", () => {
-  it("o arquivo do repositório é válido (hoje vazio: nada aprovado)", () => {
-    expect(Array.isArray(duvidas)).toBe(true);
+  it("o arquivo do repositório é válido (150 páginas aprovadas)", () => {
+    expect(duvidas).toHaveLength(150);
   });
 
   it("aceita entrada aprovada e íntegra", () => {

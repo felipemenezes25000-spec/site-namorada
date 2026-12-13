@@ -90,9 +90,46 @@ function seedToBundle(seed: DraftSeed): EditorialBundle {
         comment: seed.change_note,
         created_at: DEMO_DATE,
       },
+      ...seedEvents(seed, item.id),
     ],
     comments: [],
   };
+}
+
+/** Aprovações e publicação que o item já traz ao entrar na central (lote aprovado fora dela). */
+function seedEvents(seed: DraftSeed, itemId: string): EditorialEvent[] {
+  const eventos: EditorialEvent[] = seed.approvals.map((a) => ({
+    item_id: itemId,
+    version: 1,
+    action: a.action,
+    from_status: null,
+    to_status: null,
+    actor_role: "revisora",
+    actor_name: a.actor_name,
+    actor_registro: a.actor_registro,
+    comment: a.comment,
+    created_at: approvalTimestamp(a.date),
+  }));
+  if (seed.published_url && seed.approvals[0]) {
+    eventos.push({
+      item_id: itemId,
+      version: 1,
+      action: "mark_published",
+      from_status: "APPROVED_TO_PUBLISH",
+      to_status: "PUBLISHED",
+      actor_role: "equipe",
+      actor_name: "Equipe",
+      actor_registro: null,
+      comment: seed.published_url,
+      created_at: approvalTimestamp(seed.approvals[0].date),
+    });
+  }
+  return eventos;
+}
+
+/** Meio-dia em São Paulo do dia da aprovação: a data não muda ao converter para UTC. */
+function approvalTimestamp(date: string): string {
+  return `${date}T12:00:00-03:00`;
 }
 
 async function demoBundles(): Promise<EditorialBundle[]> {
@@ -373,6 +410,16 @@ export async function importSeeds(
         created_by_name: "Rascunho gerado por IA (Claude)",
       },
       event: { actor_role: actor.role, actor_name: actor.name, comment: s.change_note },
+      approvals: seedEvents(s, "").map((e) => ({
+        action: e.action,
+        actor_role: e.actor_role,
+        actor_name: e.actor_name,
+        actor_registro: e.actor_registro ?? "",
+        comment: e.comment ?? "",
+        created_at: e.created_at,
+        from_status: e.from_status,
+        to_status: e.to_status,
+      })),
     }));
     const { data, error } = await supabase.rpc("editorial_import", { p_rows: rows });
     if (error) {

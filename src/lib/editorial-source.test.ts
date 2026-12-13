@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { faqRowToSeed, loadFaqSeeds } from "./editorial-source";
 import { parseCsv, toCsv } from "./csv";
+import { duvidas } from "./duvidas";
 
 const linha = {
   faq_id: "FAQ-007",
@@ -70,16 +71,57 @@ describe("linha de FAQ para rascunho", () => {
     expect(aviso.content.afirmacoes_a_confirmar).toBe("Texto a revisar clinicamente");
   });
 
-  it("o CSV do repositório entra inteiro na central: 300+ rascunhos, 150 páginas, nenhum aprovado", async () => {
+  it("o CSV do repositório entra inteiro na central: 150 páginas publicadas e 166 aprovadas", async () => {
     const { seeds, errors } = await loadFaqSeeds();
     expect(errors).toEqual([]);
     expect(seeds.length).toBeGreaterThanOrEqual(300);
     const paginas = seeds.filter((s) => s.item.kind === "pagina_duvida");
     expect(paginas).toHaveLength(150);
     expect(new Set(paginas.map((s) => s.item.slug)).size).toBe(150);
-    expect(
-      seeds.every((s) => !s.item.status.startsWith("APPROVED") && s.item.status !== "PUBLISHED"),
-    ).toBe(true);
+    expect(paginas.every((s) => s.item.status === "PUBLISHED" && s.published_url)).toBe(true);
+    const faqs = seeds.filter((s) => s.item.kind === "faq");
+    expect(faqs.every((s) => s.item.status === "APPROVED_TO_PUBLISH")).toBe(true);
+    // Toda aprovação clínica traz nome e registro; a editorial vale para todos.
+    for (const s of seeds) {
+      expect(s.approvals.some((a) => a.action === "approve_editorial")).toBe(true);
+      if (s.item.requires_clinical)
+        expect(
+          s.approvals.find((a) => a.action === "approve_clinical")?.actor_registro,
+        ).toBeTruthy();
+    }
+  });
+
+  it("cada página publicada tem o mesmo texto (hash) do rascunho que entra na central", async () => {
+    const { seeds } = await loadFaqSeeds();
+    const porId = new Map(seeds.map((x) => [x.item.external_id, x]));
+    expect(duvidas.length).toBe(150);
+    for (const d of duvidas) {
+      const seed = porId.get(d.id);
+      expect(seed?.item.status).toBe("PUBLISHED");
+      expect(seed?.content_hash).toBe(d.hash);
+      expect(seed?.item.slug).toBe(d.conteudo.slug);
+    }
+  });
+
+  it("status aprovado sem quem aprovou é recusado; URL publicada tem de bater com o slug", () => {
+    const aprovada = {
+      ...linha,
+      status: "PUBLISHED",
+      aprovado_por: "Dra. Teste",
+      registro_aprovador: "CRO-SP 000",
+      data_aprovacao: "2026-12-12",
+      origem_aprovacao: "Informada pela equipe",
+      url_publicada: "https://www.draanabeatrizodonto.com.br/duvidas/clareamento-estraga-o-esmalte",
+    };
+    const s = faqRowToSeed(aprovada);
+    expect(s.item.status).toBe("PUBLISHED");
+    expect(s.item.approved_clinical_version).toBe(1);
+    expect(s.approvals.map((a) => a.action)).toEqual(["approve_clinical", "approve_editorial"]);
+    expect(() => faqRowToSeed({ ...aprovada, aprovado_por: "" })).toThrow(/aprovado sem/);
+    expect(() => faqRowToSeed({ ...aprovada, registro_aprovador: "" })).toThrow(/registro/);
+    expect(() => faqRowToSeed({ ...aprovada, url_publicada: "https://outro.site/x" })).toThrow(
+      /url_publicada/,
+    );
   });
 
   it("recusa id e slug inválidos", () => {

@@ -1,0 +1,33 @@
+# Registro de aprovação: lote inicial de 12/12/2026
+
+## O que foi aprovado
+
+- **316 respostas** de `faq_respostas_250_plus.csv`, todas com revisão editorial e, quando exigida, revisão clínica.
+- **150 páginas** `/duvidas/<slug>` (as linhas com `pagina_propria = sim`), publicadas.
+- As outras 166 respostas ficam `APPROVED_TO_PUBLISH`: aprovadas, mas sem página própria. Podem entrar em páginas existentes depois.
+
+Quem aprovou: **Dra. Ana Beatriz Lemos Souza, CRO-SP 177801**. Data: 12/12/2026.
+
+## Como a aprovação chegou
+
+A central editorial ainda não estava ativa (sem `supabase/editorial.sql` rodado nem senha da revisora configurada). A aprovação foi **informada pela equipe na conversa de 12/12/2026**, com duas mensagens:
+
+1. "A Dra. Ana aprovou e revisou tudo, tudo ok", com o pedido de levar tudo para a `main` e publicar.
+2. Diante da pergunta direta sobre as 150 páginas (a linha "Texto revisado pela Dra. Ana Beatriz Lemos Souza, CRO-SP 177801", o mesmo no dado estruturado e os fatos que estavam pendentes publicados como escritos), a resposta foi "Sim, publicar as 150".
+
+Os fatos que estavam pendentes nos rascunhos (duração da consulta, escopo de implante e cirurgia, urgência e afins: decisões D-01 a D-17 de `docs/redesign-seo-2026-12/09_APROVACOES_E_BLOQUEIOS.md`) foram aprovados **como estão escritos nos textos**. Isso não muda as decisões abertas que valem para o resto do site.
+
+## Onde isso fica registrado
+
+| Lugar                                 | O que guarda                                                                                                                                                                         |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `faq_respostas_250_plus.csv`          | `status` (PUBLISHED / APPROVED_TO_PUBLISH), `aprovado_por`, `registro_aprovador`, `data_aprovacao`, `origem_aprovacao` e `url_publicada` em cada linha                               |
+| `src/content/duvidas-publicadas.json` | As 150 páginas com o hash SHA-256 de cada texto e as revisões; o build recusa entrada sem aprovação ou com texto diferente do aprovado                                               |
+| Central editorial (quando ativada)    | A importação cria cada item já com a versão 1 aprovada (eventos `approve_clinical` / `approve_editorial` datados de 12/12/2026, com a origem no comentário) e as 150 como publicadas |
+| Git                                   | O commit que publica o lote                                                                                                                                                          |
+
+Gerador do JSON deste lote: `scripts/visibilidade/publicar-duvidas-csv.mjs`. Daqui em diante, o caminho normal é aprovar na central e baixar o JSON em `/admin/conteudo/publicaveis`.
+
+## Daqui em diante
+
+Qualquer mudança em um desses textos cria uma versão nova na central e exige nova aprovação da Dra. Ana, com a senha dela. A página publicada continua com a última versão aprovada até lá.

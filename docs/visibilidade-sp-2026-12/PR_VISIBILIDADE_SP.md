@@ -1,11 +1,11 @@
 # PR: visibilidade municipal, benchmark em IAs e Google, central editorial e 150 rotas /duvidas
 
-Branch: `visibilidade-sp-2026-12` (base `main` 7fbd86d, versão 2.0.0) · Estado: commits locais, **sem push e sem deploy**.
+Branch: `visibilidade-sp-2026-12` (base `main` 7fbd86d, versão 2.0.0) · Estado: merge na `main` e deploy autorizados pela equipe em 12/12/2026; inclui as 150 páginas aprovadas.
 
 ## O que muda no site público
 
 - **Alcance confirmado:** a seção de localização da home e o "Como chegar" de `/contato` passam a dizer que o consultório da Vila Bruna recebe pacientes de todas as regiões da cidade. O `llms.txt` ganha a linha "Alcance" e o JSON-LD `Dentist.areaServed` inclui a cidade de São Paulo. Fonte única: `alcance` em `src/lib/site-config.ts`.
-- **Rotas `/duvidas` e `/duvidas/<slug>`:** existem no código, mas **hoje não geram nenhuma página**, porque `src/content/duvidas-publicadas.json` está vazio. Cada página só aparece quando a Dra. Ana aprova o texto na central, e o build recusa entrada sem aprovação ou com texto diferente do aprovado (hash). Sitemap e `llms.txt` incluem só as aprovadas.
+- **Rotas `/duvidas` e `/duvidas/<slug>`:** 150 páginas aprovadas pela Dra. Ana (registro em `registro_aprovacao_2026-12-12.md`), mais o índice. Cada página só aparece quando a Dra. Ana aprova o texto na central, e o build recusa entrada sem aprovação ou com texto diferente do aprovado (hash). Sitemap e `llms.txt` incluem só as aprovadas.
 - Nenhuma afirmação clínica ou comercial nova no ar.
 
 ## O que muda no painel (/admin)
@@ -23,7 +23,7 @@ Branch: `visibilidade-sp-2026-12` (base `main` 7fbd86d, versão 2.0.0) · Estado
 
 | Comando / teste                                                            | Resultado                                                                                                                                                             |
 | -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run verify` (formatação, lint, CSS, tipos, testes, build, check-site) | Passou: 21 páginas verificadas, 0 problemas; maior JS inicial 191 kB gzip (orçamento 200)                                                                             |
+| `npm run verify` (formatação, lint, CSS, tipos, testes, build, check-site) | Passou com as 150 páginas aprovadas: 181 testes, 183 páginas estáticas, check-site em 172 páginas sem problema; maior JS inicial 191 kB gzip (orçamento 200)          |
 | `npx vitest run`                                                           | 22 arquivos, 179 testes, todos passando (inclui 15 de regra editorial, 7 de páginas publicadas, 6 do CSV real, 6 de métricas, 5 de papéis)                            |
 | 150 rotas com aprovação fictícia (só local, desfeito)                      | Build com 183 páginas estáticas; check-site 172 páginas, 0 problemas; sitemap com 170 URLs                                                                            |
 | Navegador local                                                            | `/duvidas` e uma página de dúvida no computador e no celular (375 px, sem rolagem lateral); central em demonstração; painel; home e `/contato` com o texto de alcance |
