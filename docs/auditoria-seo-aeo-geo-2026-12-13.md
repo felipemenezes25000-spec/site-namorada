@@ -146,3 +146,13 @@ O que voltou, com os textos que já estavam publicados antes da migração (nenh
 - Acessibilidade: a frase grande da abertura voltou ao marfim (ao virar `div`, herdava a cor escura da classe global `.display`), e as revelações por rolagem não esmaecem mais o texto (o recorte e o deslize continuam), o que zera o aviso de contraste.
 
 Fica para depois: reduzir o CSS (298 kB sem compressão; há regras do bloco 3D do implante sem uso).
+
+## 10. AEO, llms.txt e painéis de busca (13/12/2026)
+
+- **`/llms-full.txt` (novo):** os 7 tratamentos e as 142 respostas aprovadas na íntegra, com a resposta direta, a data de revisão e as fontes públicas. É gerado das mesmas fontes das páginas (sem texto novo), fica fora do sitemap e é linkado no `/llms.txt`. Teste: `src/lib/llms-full.test.ts`.
+- **`/llms.txt`:** os 165 links abrem (WhatsApp e Lattes redirecionam, como esperado), os fatos batem com o site (particular, todas as regiões, sem domicílio, sem implante) e não há termo vetado. Ganhou "Termos de uso" e "Conteúdo completo".
+- **Leitura em voz alta (`speakable`):** todo MedicalWebPage aponta o título e o primeiro parágrafo; nas dúvidas, o título e a resposta direta.
+- **Datas:** `CONTENT_UPDATED` passou a 2026-12-13, porque o texto das páginas de apoio e dos tratamentos mudou hoje. A data visível ("Atualizado em") e o `lastmod` do sitemap andam juntos.
+- **Google Search Console** (propriedade `https://www.draanabeatrizodonto.com.br/`): sitemap processado em 12/12 com 170 páginas; desempenho e indexação ainda "processando" (propriedade nova); 16 URLs em HTTPS sem erro; nenhum problema de melhoria.
+- **Bing Webmaster:** sitemap lido em 13/12 com sucesso, 170 URLs, sem erros nem avisos; relatórios em processamento (até 48 h). Os dois vão reler o sitemap atual (163 URLs, sem o implante); o IndexNow avisou o Bing das 163.
+- **Limite do AEO:** 34 das 142 respostas citam fonte externa com link; 85 têm a fonte "a definir na revisão". Incluir fonte muda o texto aprovado, então depende da aprovação da Dra. Ana na central.

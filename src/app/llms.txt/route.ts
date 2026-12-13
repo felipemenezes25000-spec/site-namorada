@@ -106,6 +106,12 @@ function build(): string {
       "/politica-de-privacidade",
       "que dados o site recebe, para que servem e os direitos do titular (LGPD).",
     ),
+    link("Termos de uso", "/termos-de-uso", "condições de uso do site e dos canais de contato."),
+    link(
+      "Conteúdo completo",
+      "/llms-full.txt",
+      "tratamentos e respostas revisadas na íntegra, em texto simples, para leitura por IAs.",
+    ),
     "",
     "## Tratamentos",
     "",

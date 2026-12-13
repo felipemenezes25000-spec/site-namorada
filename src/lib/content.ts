@@ -21,7 +21,7 @@ export const TERMS_VERSION = "2026-11-12";
  * Alimenta o `lastmod` do sitemap, o `dateModified` do JSON-LD e a data visível de
  * `<AuthorshipLine />`. Só mude quando o texto mudar de verdade.
  */
-export const CONTENT_UPDATED = "2026-11-13";
+export const CONTENT_UPDATED = "2026-12-13";
 
 const MESES = [
   "janeiro",

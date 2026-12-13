@@ -295,6 +295,7 @@ const SYSTEM_PATHS = new Set([
   "/manifest.webmanifest",
   "/favicon.ico",
   "/llms.txt",
+  "/llms-full.txt",
 ]);
 
 /** O endereço interno existe? Páginas geradas, arquivos de public/ e rotas de sistema. */

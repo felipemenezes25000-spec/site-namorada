@@ -308,12 +308,15 @@ export function medicalWebPageSchema({
   description,
   updatedAt = CONTENT_UPDATED,
   about,
+  speakable = ["h1", "h1 + p"],
 }: {
   path: string;
   name: string;
   description: string;
   updatedAt?: string;
   about?: { name: string; description?: string; extra?: Readonly<Record<string, string>> };
+  /** Trechos que assistentes de voz e buscadores podem ler em voz alta: o título e a resposta. */
+  speakable?: readonly string[];
 }) {
   const url = absoluteUrl(path);
   return {
@@ -327,6 +330,7 @@ export function medicalWebPageSchema({
     dateModified: updatedAt,
     isPartOf: { "@id": ID.website },
     publisher: { "@id": ID.dentist },
+    speakable: { "@type": "SpeakableSpecification", cssSelector: [...speakable] },
     ...(about
       ? {
           about: {

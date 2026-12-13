@@ -90,6 +90,7 @@ export default async function DuvidasPage({ params }: Params) {
     name: conteudo.title_seo,
     description: conteudo.meta_description,
     updatedAt: revisadaEm,
+    speakable: ["h1", "#duvida-resposta"],
   });
   const fontes = fontesPublicas(conteudo.fontes);
   const artigo = {
