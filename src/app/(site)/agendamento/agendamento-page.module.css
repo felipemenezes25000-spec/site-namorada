@@ -1,168 +1,191 @@
-/* /agendamento (redesenho 2026-12): formulário em cartão leve, painel de WhatsApp em verde escuro e
-   "o que esperar" em cartões. Uma cena osso. Celular: título, formulário, WhatsApp, "o que esperar", identificação
-   (a ordem visual vem de `order`; o HTML segue título, formulário, identificação, WhatsApp, lista).
-   A partir de 1024px: coluna principal em 7 colunas, painel e lista em 5, fixos ao rolar. */
-
-.sec {
-  padding-top: var(--s-5);
-  padding-bottom: var(--sec-y);
+/* Mesmo enquadramento dos capítulos da experiência e os campos validados da clínica. */
+.booking {
+  align-items: start;
 }
-.trilha {
+
+.booking .intro {
+  min-width: 0;
+}
+
+.booking .urgency {
+  margin-top: var(--s-4);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.urgency a,
+.card a:not(:global(.btn)) {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 0.23em;
+}
+
+.direct {
+  min-width: 0;
+}
+.direct details {
+  margin-top: var(--s-4);
+}
+.direct summary {
+  list-style: disclosure-closed;
+  list-style-position: inside;
+}
+.direct details[open] summary {
+  list-style: disclosure-open;
+  list-style-position: inside;
+}
+
+.booking .direct summary {
+  display: list-item;
+  font-size: 1rem;
+}
+
+.booking .card {
+  --font-display: Gar, Georgia, serif;
+  --font-sans: DM, Arial, sans-serif;
+  --verde: var(--green);
+  --head: var(--ink);
+  --fg: var(--text);
+  --fg-2: var(--text);
+  --osso: var(--paper);
+  --superficie: white;
+  --linha: #698277;
+  --focus: var(--green);
+  min-width: 0;
+  width: 100%;
+  padding: clamp(1.25rem, 3.2vw, 3.25rem);
+  border-radius: 1.5rem;
+  background: var(--pale);
+  box-shadow: 0 1.5rem 4.25rem rgb(8 38 26 / 4%);
+}
+
+.channels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-1);
+  margin: 0 0 var(--s-5);
+  padding: var(--s-1);
+  background: var(--paper);
+  border-radius: 3rem;
+  border: 1px solid var(--line);
+}
+
+.card .channels button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 2.875rem;
+  border-radius: 3rem;
+  padding-inline: var(--s-2);
+  gap: var(--s-2);
+  line-height: 1.35;
+  font-weight: 500;
+  font-size: 1rem;
+  transition:
+    color 0.24s,
+    background-color 0.24s;
+}
+.channels button[aria-pressed="true"] {
+  color: white;
+  background: var(--green);
+}
+
+.booking .card .planner {
+  box-shadow: none;
+  padding: 0;
+}
+
+.booking .card .planner :global(.textlink) {
+  min-height: 2.75rem;
+  margin-top: var(--s-2);
+  padding: 0;
+}
+
+.booking .card :global(.btn) {
+  white-space: normal;
+  height: auto;
+  min-height: 3.25rem;
+  padding: var(--s-3) var(--s-4);
+  text-align: center;
+}
+.booking .callback :global(.btn-primario) {
+  background: var(--green);
+  color: #fff;
+}
+.booking .card :global(.fld) {
+  min-width: 0;
+  max-width: 100%;
+  border-radius: 0.8rem;
+  font-size: 1rem;
+  text-overflow: ellipsis;
+}
+.booking .card :global(.fld-erro) {
+  color: var(--erro);
+  font-size: 1rem;
+  margin-top: var(--s-2);
+}
+.booking .card :global(.t-sm),
+.booking .card .other {
+  font-size: 0.975rem;
+  line-height: 1.55;
+}
+.booking .card .other {
+  margin-top: var(--s-5);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--line);
+}
+.booking .card :global(.fld-resumo) a {
+  color: var(--erro);
+}
+.card [hidden] {
   display: none;
 }
 
-.layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  row-gap: var(--s-6);
-  min-width: 0;
-}
-/* Abaixo de 1024px os dois invólucros somem da árvore de caixas: seus filhos entram na grade. */
-.main,
-.lado {
-  display: contents;
-}
-
-.intro {
-  order: 0;
-  position: relative;
-  min-width: 0;
-}
-.titulo {
-  margin: var(--s-3) 0 0;
-  max-width: 16ch;
-  text-wrap: balance;
-}
-.lede {
-  margin: var(--s-4) 0 0;
-  max-width: 34rem;
-  text-wrap: balance;
-}
-/* atalho de urgência, logo abaixo do lede (dor forte ou inchaço não esperam o formulário) */
-.urgente {
-  margin: var(--s-3) 0 0;
-  max-width: 34rem;
-  color: var(--fg);
-}
-
-.wa {
-  order: 2;
-  min-width: 0;
-  padding: var(--s-5) var(--s-5) var(--s-6);
-  border-radius: var(--r-lg);
-  background: var(--bg);
-  color: var(--fg);
-}
-.waTitulo {
-  margin: 0;
-}
-.waTexto {
-  margin: var(--s-3) 0 0;
-  max-width: 24rem;
-}
-.waBotao {
-  margin-top: var(--s-5);
-}
-/* o rótulo cabe numa linha até 320px (menos respiro lateral no cartão) */
-.waBotao :global(.btn) {
-  padding-inline: var(--s-3);
-  gap: var(--s-2);
-}
-
-.form {
-  order: 1;
-  min-width: 0;
-  padding: var(--s-4);
-  border: 1px solid var(--borda);
-  border-radius: var(--r-lg);
-  background: var(--superficie);
-}
-
-.rest {
-  order: 3;
-  min-width: 0;
-}
-.restTitulo {
-  margin: 0;
-}
-.passos {
-  margin: var(--s-4) 0 0;
-  padding: 0;
-  list-style: none;
-}
-.passos {
-  display: grid;
-  gap: var(--s-3);
-}
-.passo {
-  display: grid;
-  grid-template-columns: 2.5rem minmax(0, 1fr);
-  align-items: baseline;
-  column-gap: var(--s-2);
-  padding: var(--s-4);
-  border: 1px solid var(--borda);
-  border-radius: var(--r-md);
-  background: var(--superficie);
-}
-
-.trust {
-  order: 4;
-  min-width: 0;
-}
-
-@media (min-width: 760px) {
-  /* mesma abertura das outras páginas internas: trilha acima do título */
-  .sec {
-    padding-top: var(--s-6);
+/* A partir de 761px a grade de agendamento da experiência ganha duas colunas. */
+@media (min-width: 761px) {
+  .booking:global(.cols) {
+    grid-template-rows: auto 1fr;
+    row-gap: var(--s-5);
   }
-  .trilha {
-    display: block;
-    margin-bottom: var(--s-5);
+  .booking .card {
+    grid-column: 2;
+    grid-row: 1 / span 2;
   }
-  .layout {
-    row-gap: var(--s-7);
-  }
-  .form {
-    padding: var(--s-6);
-  }
-  .wa {
-    padding: var(--s-6) var(--s-6) var(--s-7);
+  .booking .direct {
+    grid-column: 1;
+    grid-row: 2;
   }
 }
 
-/* exceção ao 760/1100: a grade de 12 colunas do formulário entra quando cabe o painel lateral */
-@media (min-width: 1024px) {
-  .layout {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--gap);
-    align-items: start;
+/* A consulta de contêiner abrange os cartões estreitos no tablet e no celular. */
+.card {
+  container-type: inline-size;
+}
+
+@container (max-width: 23rem) {
+  .card .channels button {
+    font-size: 0.94rem;
+    gap: var(--s-1);
   }
-  .main {
-    display: block;
-    grid-column: 1 / 8;
-    min-width: 0;
-  }
-  .form {
-    margin-top: var(--s-6);
-  }
-  .trust {
-    margin-top: var(--s-8);
-  }
-  .lado {
-    display: block;
-    grid-column: 8 / 13;
-    min-width: 0;
-    position: sticky;
-    top: calc(var(--h-header) + var(--s-5));
-  }
-  .rest {
-    margin-top: var(--s-7);
+  .card .channels svg {
+    display: none;
   }
 }
 
-/* identificação em 2 x 2 (4 fatos) */
-@media (min-width: 760px) {
-  .trust {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (max-width: 760px) {
+  .booking .direct {
+    width: 100%;
+  }
+  .booking .direct :global(.btn) {
+    width: 100%;
+    padding-inline: var(--s-3);
+    white-space: normal;
+  }
+  .booking .intro .urgency {
+    margin-top: var(--s-2);
+  }
+  .booking .card {
+    padding: var(--s-4);
   }
 }

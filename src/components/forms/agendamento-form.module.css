@@ -226,3 +226,25 @@
     min-width: 21rem;
   }
 }
+
+.form .legendTitle,
+.form .sumTitulo {
+  font-family: var(--font-display), Georgia, serif;
+  color: var(--head);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  font-size: clamp(2rem, 3.1vw, 3.5rem);
+}
+.form .sumTitulo {
+  font-size: clamp(1.6rem, 2.25vw, 2.15rem);
+}
+.form .submit {
+  width: 100%;
+  min-width: 0;
+}
+@container (max-width: 27rem) {
+  .form .par {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

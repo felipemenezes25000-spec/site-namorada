@@ -38,7 +38,7 @@ export function CamposEssenciais({
     <div className={styles.etapa}>
       <fieldset className={styles.fieldset}>
         <legend className={styles.legend}>
-          <span className={cn("t-d3 display", styles.legendTitle)}>O essencial</span>
+          <span className={styles.legendTitle}>O essencial</span>
           <span className={`t-sm ${styles.req}`}>Os campos com * são obrigatórios.</span>
         </legend>
 
@@ -132,9 +132,7 @@ export function CamposOpcionais({
       >
         <summary className={styles.sum}>
           <span className={styles.sumTexto}>
-            <span className={cn("t-d3 display", styles.sumTitulo)}>
-              Se quiser, conte mais (opcional)
-            </span>
+            <span className={styles.sumTitulo}>Se quiser, conte mais (opcional)</span>
             <span className={`t-sm ${styles.sumAjuda}`}>
               Melhor período, e-mail, radiografia e o que trouxe você até aqui.
             </span>

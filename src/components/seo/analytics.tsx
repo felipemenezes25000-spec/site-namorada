@@ -64,7 +64,7 @@ export function Analytics() {
           ad_personalization: value,
           analytics_storage: value,
         });
-        if (!ok) window.fbq?.("consent", "revoke");
+        window.fbq?.("consent", ok ? "grant" : "revoke");
       } catch {
         /* sem medição */
       }

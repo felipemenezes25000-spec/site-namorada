@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Experience } from "@/components/experience/page";
 import { buildMetadata } from "@/lib/seo";
 import { Section } from "@/components/ui/section";
 import { Container } from "@/components/ui/container";
@@ -36,6 +37,16 @@ const passos = [
  * de novo" a quem acabou de agendar.
  */
 export default function ObrigadoPage() {
+  return (
+    <Experience path="/obrigado" bare>
+      <div data-native="" data-next-tracking="">
+        <ObrigadoContent />
+      </div>
+    </Experience>
+  );
+}
+
+function ObrigadoContent() {
   return (
     <>
       <Section tone="salvia" spacing="none" hideFloating className={styles.abertura}>

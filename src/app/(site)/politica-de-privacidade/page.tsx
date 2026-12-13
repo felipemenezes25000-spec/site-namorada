@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Experience } from "@/components/experience/page";
 import { siteConfig } from "@/lib/site-config";
 import { buildMetadata, breadcrumbSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -34,6 +35,16 @@ const SECOES: LegalSection[] = [
 const MAIL = `mailto:${siteConfig.email}`;
 
 export default function PrivacidadePage() {
+  return (
+    <Experience path="/politica-de-privacidade" bare>
+      <div data-native="" data-next-tracking="">
+        <PrivacidadeContent />
+      </div>
+    </Experience>
+  );
+}
+
+function PrivacidadeContent() {
   return (
     <>
       <JsonLd

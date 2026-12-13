@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
-import { locale, localeTexto } from "@/lib/site-config";
-import { buildMetadata, breadcrumbSchema } from "@/lib/seo";
+/* As âncoras abrem documentos completos para preservar transições nativas entre páginas.
+   Os retratos e as ilustrações têm formatos, cortes e tamanhos próprios em picture. */
+
+import { Icon } from "@/components/experience/icon";
+import { whatsappLink } from "@/lib/whatsapp";
 import { JsonLd } from "@/components/seo/json-ld";
-import { ContatoHero } from "@/components/sections/contato-hero";
-import { Section } from "@/components/ui/section";
-import { Container } from "@/components/ui/container";
-import { ContactMethods } from "@/components/sections/contact-methods";
-import { ContatoMapa } from "@/components/sections/contato-mapa";
-import { ContatoFecho } from "@/components/sections/contato-fecho";
+import type { Metadata } from "next";
+import { locale, localeTexto, siteConfig } from "@/lib/site-config";
+import { breadcrumbSchema, buildMetadata } from "@/lib/seo";
+import { Experience } from "@/components/experience/page";
+import { Emergency, Location } from "@/components/experience/sections";
 
 const TITLE = "Contato da Dra. Ana Beatriz | Dentista na Freguesia do Ó";
 
@@ -26,41 +27,142 @@ export const metadata: Metadata = {
   openGraph: { ...base.openGraph, title: TITLE },
   twitter: { ...base.twitter, title: TITLE },
 };
-
-/**
- * /contato (DESIGN.md 5.6). Ritmo osso (abertura) / papel (canais) / noite (como chegar) /
- * osso (fecho curto, só o formulário). Sem FAQ: não há fato confirmado sobre estacionamento ou
- * acessibilidade (pendência do dono).
- */
 export default function ContatoPage() {
   return (
-    <>
+    <Experience path="/contato" title="Contato">
       <JsonLd
         data={breadcrumbSchema([
           { name: "Início", path: "/" },
           { name: "Contato", path: "/contato" },
         ])}
       />
-      <ContatoHero />
-
-      <Section
-        tone="papel"
-        id="canais"
-        hideFloating
-        aria-labelledby="canais-titulo"
-        spacing="compact"
-      >
-        <Container>
-          <h2 id="canais-titulo" className="sr-only">
-            Formas de contato
+      <section className="wrap contact cols">
+        <div>
+          <span className="tag">Contato</span>
+          <h1>
+            Fale com a<br />
+            <em>Dra. Ana.</em>
+          </h1>
+          <p>
+            Para marcar sua avaliação, confirmar um retorno ou tirar dúvidas, escolha o canal que
+            preferir.
+          </p>
+          <a className="btn outline" href="/agendamento">
+            <Icon name="calendar" />
+            Solicitar horário
+          </a>
+        </div>
+        <div className="contactlist">
+          <a
+            href={whatsappLink(
+              "Olá, Dra. Ana! Vim pelo site e gostaria de agendar uma consulta particular. Quais horários estão disponíveis?",
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Icon name="wa" />
+            <span>
+              <small>WhatsApp</small>
+              {siteConfig.phoneDisplay}
+            </span>
+            <Icon name="next" />
+          </a>
+          <a href={"tel:+" + siteConfig.phone}>
+            <Icon name="phone" />
+            <span>
+              <small>Telefone</small>
+              {siteConfig.phoneDisplay}
+            </span>
+            <Icon name="next" />
+          </a>
+          <a href={"mailto:" + siteConfig.email}>
+            <Icon name="mail" />
+            <span>
+              <small>E-mail</small>
+              {siteConfig.email}
+            </span>
+            <Icon name="next" />
+          </a>
+          <a href={siteConfig.instagramUrl} target="_blank" rel="noopener noreferrer">
+            <Icon name="ig" />
+            <span>
+              <small>Instagram</small>
+              {siteConfig.instagram}
+            </span>
+            <Icon name="next" />
+          </a>
+        </div>
+      </section>
+      <section className="wrap cols inquiry" hidden>
+        <div>
+          <span className="tag">Mensagem pelo WhatsApp</span>
+          <h2>
+            Como posso <em>ajudar?</em>
           </h2>
-          <ContactMethods />
-        </Container>
-      </Section>
-
-      <ContatoMapa />
-
-      <ContatoFecho />
-    </>
+          <p>
+            Escolha o assunto e confira a mensagem. Você ainda pode editar o texto no WhatsApp antes
+            de enviar.
+          </p>
+        </div>
+        <form className="bookingbox" id="inquiry">
+          <label htmlFor="question">Sobre o que você quer conversar?</label>
+          <div className="select">
+            <select id="question">
+              <option
+                value={whatsappLink(
+                  "Olá, Dra. Ana! Vim pelo site e gostaria de saber quais horários estão disponíveis para uma primeira consulta.",
+                )}
+              >
+                Horários disponíveis
+              </option>
+              <option
+                value={whatsappLink(
+                  "Olá, Dra. Ana! Vim pelo site e gostaria de saber o valor da primeira consulta e as formas de pagamento.",
+                )}
+              >
+                Valor da consulta
+              </option>
+              <option
+                value={whatsappLink(
+                  "Olá, Dra. Ana! Vim pelo site e gostaria de combinar a data do meu retorno.",
+                )}
+              >
+                Retorno
+              </option>
+              <option
+                value={whatsappLink(
+                  "Olá, Dra. Ana! Vim pelo site e preciso remarcar uma consulta. Como posso fazer isso?",
+                )}
+              >
+                Remarcar uma consulta
+              </option>
+              <option
+                value={whatsappLink(
+                  "Olá, Dra. Ana! Vim pelo site e gostaria de confirmar o endereço e saber como chegar ao consultório.",
+                )}
+              >
+                Como chegar
+              </option>
+            </select>
+            <Icon name="down" />
+          </div>
+          <p role="status"></p>
+          <a
+            className="btn primary"
+            id="inquiry-send"
+            rel="noopener noreferrer"
+            target="_blank"
+            href={whatsappLink(
+              "Olá, Dra. Ana! Vim pelo site e gostaria de saber quais horários estão disponíveis para uma primeira consulta.",
+            )}
+          >
+            <Icon name="wa" />
+            Abrir WhatsApp
+          </a>
+        </form>
+      </section>
+      <Location />
+      <Emergency />
+    </Experience>
   );
 }

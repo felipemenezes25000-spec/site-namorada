@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Experience } from "@/components/experience/page";
 import Link from "next/link";
 import { siteConfig } from "@/lib/site-config";
 import { buildMetadata, breadcrumbSchema } from "@/lib/seo";
@@ -33,6 +34,16 @@ const SECOES: LegalSection[] = [
  * que dependiam de confirmação.
  */
 export default function PoliticaEditorialPage() {
+  return (
+    <Experience path="/politica-editorial" bare>
+      <div data-native="" data-next-tracking="">
+        <PoliticaEditorialContent />
+      </div>
+    </Experience>
+  );
+}
+
+function PoliticaEditorialContent() {
   return (
     <>
       <JsonLd

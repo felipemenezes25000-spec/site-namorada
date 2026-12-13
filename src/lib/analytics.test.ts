@@ -1,5 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+const consent = vi.hoisted(() => vi.fn(() => "accepted"));
+vi.mock("@/components/seo/cookie-consent", () => ({ getConsent: consent }));
 type Win = {
   gtag: ReturnType<typeof vi.fn>;
   fbq: ReturnType<typeof vi.fn>;
@@ -72,6 +74,17 @@ describe("track", () => {
   afterEach(() => {
     vi.unstubAllGlobals();
     vi.unstubAllEnvs();
+  });
+
+  it.each(["pending", "declined"])("não envia interações com consentimento %s", async (state) => {
+    const direct = await carregar();
+    const gtm = await carregar("GTM-ABC1234");
+    consent.mockReturnValueOnce(state).mockReturnValueOnce(state);
+    direct.track("lead_created", { location: "obrigado" });
+    gtm.track("form_start", { location: "appointment_page" });
+    expect(win.fbq).not.toHaveBeenCalled();
+    expect(win.gtag).not.toHaveBeenCalled();
+    expect(win.dataLayer).toHaveLength(0);
   });
 
   it("sem GTM, só o gtag recebe o evento, e o dataLayer fica vazio", async () => {

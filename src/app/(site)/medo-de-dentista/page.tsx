@@ -1,5 +1,12 @@
+/* As âncoras abrem documentos completos para preservar transições nativas entre páginas.
+   Os retratos e as ilustrações têm formatos, cortes e tamanhos próprios em picture. */
+
+import { Icon } from "@/components/experience/icon";
+import { whatsappLink } from "@/lib/whatsapp";
+import { waContextForPath } from "@/lib/whatsapp";
+import { JsonLd } from "@/components/seo/json-ld";
 import type { Metadata } from "next";
-import { localeTexto, siteConfig } from "@/lib/site-config";
+import { localeTexto } from "@/lib/site-config";
 import {
   breadcrumbSchema,
   buildMetadata,
@@ -8,25 +15,9 @@ import {
   medicalWebPageSchema,
 } from "@/lib/seo";
 import { respostas } from "@/lib/content";
-import { buttonClasses } from "@/components/ui/button";
-import { waMessages } from "@/lib/whatsapp";
 import { comFaqsAprovadas } from "@/lib/faqs-aprovadas";
-import { linksDuvidas } from "@/lib/duvidas";
-import { JsonLd } from "@/components/seo/json-ld";
-import { Container } from "@/components/ui/container";
-import { ArrowIcon } from "@/components/ui/icons";
-import { Section } from "@/components/ui/section";
-import { TrackedLink } from "@/components/ui/tracked-link";
-import { WhatsAppCTA } from "@/components/ui/cta";
-import { PageHero } from "@/components/sections/page-hero";
-import { BreathingGuide } from "@/components/sections/breathing-guide";
-import { FAQSection } from "@/components/sections/faq-section";
-import { CTASection } from "@/components/sections/cta-section";
-import { ApoioCabeca } from "@/components/sections/apoio-cabeca";
-import { ApoioCartoes } from "@/components/sections/apoio-cartoes";
-import { ApoioPassos } from "@/components/sections/apoio-passos";
-import { ApoioDeclaracao } from "@/components/sections/apoio-declaracao";
-import { ApoioAutoria } from "@/components/sections/apoio-autoria";
+import { Experience } from "@/components/experience/page";
+import { VisitFAQ, Invite } from "@/components/experience/sections";
 
 const PATH = "/medo-de-dentista";
 const TITLE = "Medo de dentista? Atendimento acolhedor | Dra. Ana Beatriz";
@@ -36,54 +27,6 @@ export const metadata: Metadata = buildMetadata({
   description: `Medo de ir ao dentista? Na ${localeTexto("bairroRegiao")}, a Dra. Ana começa pela conversa e segue no seu ritmo, com pausas combinadas com você.`,
   path: PATH,
 });
-
-const feelings = [
-  {
-    title: "Medo da dor durante o atendimento",
-    text: "É um receio comum. Aqui, o atendimento é feito com atenção ao conforto em cada etapa, e você pode avisar quando quiser uma pausa.",
-  },
-  {
-    title: "Vergonha do estado atual dos dentes",
-    text: "Não existe julgamento. O ponto de partida é sempre onde você está hoje, com acolhimento.",
-  },
-  {
-    title: "Experiências ruins no passado",
-    text: "Uma vivência difícil deixa marcas. Aqui, a proposta é construir uma nova relação, com calma.",
-  },
-  {
-    title: "Ansiedade com barulhos, agulhas ou o ambiente",
-    text: "Tudo é explicado antes, no seu tempo, para que nada chegue de surpresa.",
-  },
-  {
-    title: "Vergonha de ter demorado a voltar",
-    text: "Retomar os cuidados é sempre bem-vindo. O foco é ajudar, não cobrar pelo tempo que passou.",
-  },
-];
-
-const care = [
-  {
-    title: "Escuta sem pressa",
-    description:
-      "Antes de qualquer procedimento, a conversa. A primeira consulta pode ser apenas uma conversa e avaliação.",
-  },
-  {
-    title: "Cada passo explicado",
-    description:
-      "Tudo é dito em linguagem simples, antes de começar, para você ter clareza e controle.",
-  },
-  {
-    title: "Anestesia e pausas combinadas com você",
-    description:
-      "Você pode pedir uma pausa ou combinar um sinal a qualquer momento. A anestesia é aplicada com cuidado para o seu conforto.",
-  },
-  {
-    title: "Ritmo respeitado",
-    description:
-      "Nada é feito com pressa e você não precisa resolver tudo no mesmo dia. O ambiente é calmo e acolhedor, do primeiro contato ao retorno.",
-  },
-];
-
-/** A mesma lista vai ao <FAQ> (via FAQSection) e ao JSON-LD; nenhuma pergunta repete a da home. */
 const faqs = [
   {
     q: "E se eu sentir vergonha do estado dos meus dentes?",
@@ -110,24 +53,15 @@ const faqs = [
     a: "Sim. Cada etapa é explicada antes de começar, em linguagem simples, para que você tenha clareza e controle sobre o que acontece.",
   },
 ];
-
+const todasFaqs = comFaqsAprovadas(PATH, faqs);
 const pageSchema = medicalWebPageSchema({
   path: PATH,
   name: TITLE,
   description: `Atendimento acolhedor para quem tem medo ou ansiedade de ir ao dentista, com a Dra. Ana Beatriz, na ${localeTexto("bairroRegiao")}.`,
 });
-
-/**
- * /medo-de-dentista (briefing 7.2): salvia (abertura calma com retrato) · osso (sentimentos em cartões) ·
- * noite #respirar (guia de respiração) · salvia (como tornamos mais leve) · osso (o primeiro passo é só
- * uma conversa) · papel (dúvidas) · osso (fecho com waMessages.fear) · papel (autoria).
- */
-/** Perguntas da página + respostas aprovadas pela Dra. Ana que não repetem nenhuma (faqs-aprovadas.ts). */
-const todasFaqs = comFaqsAprovadas(PATH, faqs);
-
 export default function MedoDeDentistaPage() {
   return (
-    <>
+    <Experience path="/medo-de-dentista" title="Medo de dentista">
       <JsonLd
         data={[
           pageSchema,
@@ -138,109 +72,92 @@ export default function MedoDeDentistaPage() {
           ]),
         ]}
       />
-
-      <PageHero
-        tone="salvia"
-        kicker="Acolhimento"
-        title="Sente medo de ir ao dentista? Você não está só."
-        lede="O medo do dentista é mais comum do que parece, e não é motivo de vergonha. Aqui, o atendimento começa pela escuta e segue no seu ritmo, com explicação clara e foco no seu conforto a cada etapa."
-        breadcrumbs={[{ name: "Início", href: "/" }, { name: "Medo de dentista" }]}
-        actions={
-          <>
-            <WhatsAppCTA location="fear_hero" message={waMessages.fear} />
-            <TrackedLink
-              href="#respirar"
-              event="cta_click"
-              eventParams={{ location: "fear_hero", target: "breathing_guide" }}
-              className={buttonClasses("contorno", "md")}
+      <section className="wrap top split">
+        <div>
+          <span className="tag">Medo de dentista</span>
+          <h1>
+            No seu <em>ritmo.</em>
+          </h1>
+          <p>
+            Se faz tempo que você não vai ao dentista ou se uma experiência anterior foi difícil,
+            pode contar isso já no primeiro contato. A primeira visita pode ser dedicada à conversa
+            e à avaliação.
+          </p>
+          <div className="actions">
+            <a
+              className="btn primary"
+              target="_blank"
+              rel="noopener noreferrer"
+              href={whatsappLink(
+                "Olá, Dra. Ana! Vim pelo site e gostaria de conversar sobre como tornar minha primeira visita mais tranquila.",
+              )}
             >
-              Ir ao guia de respiração
-            </TrackedLink>
-          </>
-        }
-        figure={{
-          src: "/dra-ana-retrato.jpg",
-          alt: `${siteConfig.doctorName}, cirurgiã-dentista, sorrindo, de jaleco branco`,
-          width: 600,
-          height: 800,
-          caption: `${siteConfig.doctorName} · ${siteConfig.cro}`,
-        }}
-      />
-
-      <Section tone="osso" id="sentimentos" aria-labelledby="sentimentos-titulo">
-        <Container>
-          <ApoioCabeca
-            id="sentimentos-titulo"
-            kicker="Você não está só"
-            title="Você reconhece algum destes sentimentos?"
-          >
-            Se algo aqui soa familiar, saiba que é absolutamente compreensível, e que existe um
-            caminho mais leve para cuidar da sua saúde bucal.
-          </ApoioCabeca>
-          <ApoioCartoes items={feelings} colunas={3} fecho="Você pode começar por uma conversa." />
-        </Container>
-      </Section>
-
-      <Section tone="noite" id="respirar" aria-labelledby="respirar-titulo">
-        <BreathingGuide />
-      </Section>
-
-      <Section tone="salvia" id="mais-leve" aria-labelledby="mais-leve-titulo">
-        <Container>
-          <ApoioCabeca
-            id="mais-leve-titulo"
-            kicker="Cuidado humanizado"
-            title="Como tornamos a experiência mais leve"
-          >
-            Cada detalhe do atendimento é pensado para devolver a você a sensação de confiança e
-            controle. O cuidado é construído junto, no seu tempo.
-          </ApoioCabeca>
-          <ApoioPassos items={care} />
-        </Container>
-      </Section>
-
-      <ApoioDeclaracao
-        id="primeiro-passo"
-        tone="osso"
-        kicker="Sem pressão"
-        title="O primeiro passo é só uma conversa"
-        actions={
-          <>
-            <WhatsAppCTA location="fear_page" message={waMessages.fear} />
-            <TrackedLink
-              href="/primeira-consulta"
-              event="cta_click"
-              eventParams={{ location: "fear_page", target: "primeira_consulta" }}
-              className={buttonClasses("texto", "md")}
-            >
-              Como é a primeira consulta
-              <ArrowIcon />
-            </TrackedLink>
-          </>
-        }
-      >
-        <p>
-          A primeira consulta é, antes de tudo, uma conversa. Você não precisa chegar sabendo o que
-          precisa, nem decidir nada na hora, e não há pressão para fechar tratamento.
-        </p>
-        <p>
-          É um momento para a Dra. Ana entender a sua história, esclarecer dúvidas e, juntos, pensar
-          nos próximos passos com calma.
-        </p>
-      </ApoioDeclaracao>
-
-      <FAQSection
-        items={todasFaqs}
-        duvidas={linksDuvidas({ clusters: ["medo"] }, "Mais dúvidas sobre medo de dentista")}
-        tone="papel"
-        eyebrow="Dúvidas sobre o atendimento"
-        title="Perguntas frequentes"
-        whatsappMessage={waMessages.fear}
-      />
-
-      <CTASection tone="osso" message={waMessages.fear} />
-
-      <ApoioAutoria tone="papel" />
-    </>
+              <Icon name="wa" />
+              Conversar com a Dra. Ana
+            </a>
+            <a className="btn outline" href="#respirar">
+              Pausa para respirar
+            </a>
+          </div>
+        </div>
+        <div className="visual">
+          <small className="art-caption">Imagem ilustrativa</small>
+          <span aria-hidden="true" className="vignette shot3"></span>
+        </div>
+      </section>
+      <section className="pad pastel">
+        <div className="wrap cols">
+          <div>
+            <span className="tag">O atendimento</span>
+            <h2>
+              Você participa de <em>cada etapa.</em>
+            </h2>
+          </div>
+          <ol className="steps">
+            <li>
+              <h3>Escolha o que contar</h3>
+              <p>
+                Pode ser o som de um aparelho, o receio da anestesia ou a vergonha de voltar depois
+                de muito tempo. A conversa começa pelo que você quer compartilhar.
+              </p>
+            </li>
+            <li>
+              <h3>Combine um sinal</h3>
+              <p>Levantar a mão pode ser o sinal para interromper o exame e fazer uma pausa.</p>
+            </li>
+            <li>
+              <h3>Pergunte antes de começar</h3>
+              <p>
+                Você pode pedir para conhecer cada instrumento, entender a próxima etapa ou deixar
+                uma decisão para outro dia.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+      <section className="wrap pad cols breathing" id="respirar">
+        <div>
+          <span className="tag">Pausa guiada</span>
+          <h2>
+            Um tempo para <em>respirar.</em>
+          </h2>
+          <p>
+            Se for confortável, inspire por quatro segundos e solte o ar por seis. São três ciclos.
+            Você pode parar a qualquer momento e voltar ao seu ritmo habitual.
+          </p>
+          <button className="btn primary" id="breathe">
+            Começar a pausa
+          </button>
+        </div>
+        <div className="breathart">
+          <div className="bloom"></div>
+          <span role="status" id="phase">
+            Respire no seu ritmo
+          </span>
+        </div>
+      </section>
+      <VisitFAQ items={todasFaqs} />
+      <Invite message={waContextForPath(PATH).message} />
+    </Experience>
   );
 }

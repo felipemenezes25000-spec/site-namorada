@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Experience } from "@/components/experience/page";
 import Link from "next/link";
 import { siteConfig } from "@/lib/site-config";
 import { buildMetadata, breadcrumbSchema } from "@/lib/seo";
@@ -35,6 +36,16 @@ const SECOES: LegalSection[] = [
 const MAIL = `mailto:${siteConfig.email}`;
 
 export default function TermosPage() {
+  return (
+    <Experience path="/termos-de-uso" bare>
+      <div data-native="" data-next-tracking="">
+        <TermosContent />
+      </div>
+    </Experience>
+  );
+}
+
+function TermosContent() {
   return (
     <>
       <JsonLd

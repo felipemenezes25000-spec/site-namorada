@@ -13,6 +13,7 @@ import { FieldError, ErrorSummary, Checkbox } from "@/components/ui/field";
 import { Button } from "@/components/ui/button";
 import { PhoneCTA, WhatsAppCTA, CTA_CONTINUAR_WHATSAPP } from "@/components/ui/cta";
 import { ArrowIcon } from "@/components/ui/icons";
+import { requestedService } from "./booking-preferences";
 import { CamposEssenciais, CamposOpcionais } from "./appointment-form-campos";
 import {
   OPTIONAL_FIELDS,
@@ -107,8 +108,7 @@ export function AppointmentForm({
   // navegador, depois da hidratação, para a página continuar estática; não sobrescreve uma escolha já feita.
   useEffect(() => {
     setMinDate(todayLocal());
-    const slug = new URLSearchParams(window.location.search).get("tratamento");
-    const option = slug && Object.hasOwn(treatmentBySlug, slug) ? treatmentBySlug[slug] : undefined;
+    const option = requestedService(window.location, treatmentBySlug);
     if (option && !getValues("treatmentInterest")) setValue("treatmentInterest", option);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

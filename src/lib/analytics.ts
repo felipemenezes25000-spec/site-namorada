@@ -4,6 +4,8 @@
  * SOMENTE se as tags estiverem carregadas. Nunca quebra o site.
  */
 
+import { getConsent } from "@/components/seo/cookie-consent";
+
 type EventParams = Record<string, string | number | boolean | undefined>;
 
 /**
@@ -49,6 +51,10 @@ export interface TrackEventMap {
   whatsapp_click: BaseParams;
   appointment_form_submit: BaseParams;
   treatment_card_click: BaseParams;
+  treatment_page_view: BaseParams;
+  contact_form_start: BaseParams;
+  /** Abertura da conversa após revisão. Não confirma envio nem cria um lead. */
+  contact_form_submit: BaseParams;
   map_click: BaseParams;
   instagram_click: BaseParams;
   phone_click: BaseParams;
@@ -113,6 +119,8 @@ export function track<E extends TrackEvent>(
 ): void {
   if (typeof window === "undefined") return;
   try {
+    // O Consent Mode mantém seu bootstrap. Eventos de interação exigem aceite explícito.
+    if (getConsent() !== "accepted") return;
     const params = sanitizeParams(rawParams as EventParams);
     // Um caminho por modo: com GTM só o dataLayer ({ event, ... }); sem GTM só o gtag.
     if (GTM_ID) {

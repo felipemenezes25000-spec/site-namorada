@@ -1,4 +1,12 @@
+/* As âncoras abrem documentos completos para preservar transições nativas entre páginas.
+   Os retratos e as ilustrações têm formatos, cortes e tamanhos próprios em picture. */
+/* eslint-disable @next/next/no-html-link-for-pages */
+import { Icon } from "@/components/experience/icon";
+import { whatsappLink } from "@/lib/whatsapp";
+import { waContextForPath } from "@/lib/whatsapp";
+import { JsonLd } from "@/components/seo/json-ld";
 import type { Metadata } from "next";
+import { locale, localeTexto, siteConfig } from "@/lib/site-config";
 import {
   breadcrumbSchema,
   buildMetadata,
@@ -6,23 +14,9 @@ import {
   faqSchema,
   medicalWebPageSchema,
 } from "@/lib/seo";
-import { locale, localeTexto } from "@/lib/site-config";
-import { respostas } from "@/lib/content";
-import { waMessages } from "@/lib/whatsapp";
 import { comFaqsAprovadas } from "@/lib/faqs-aprovadas";
-import { linksDuvidas } from "@/lib/duvidas";
-import { JsonLd } from "@/components/seo/json-ld";
-import { Container } from "@/components/ui/container";
-import { Section } from "@/components/ui/section";
-import { PhoneCTA, WhatsAppCTA } from "@/components/ui/cta";
-import { PageHero } from "@/components/sections/page-hero";
-import { FAQSection } from "@/components/sections/faq-section";
-import { CTASection } from "@/components/sections/cta-section";
-import { ApoioAutoria } from "@/components/sections/apoio-autoria";
-import { ApoioAviso } from "@/components/sections/apoio-aviso";
-import { ApoioCabeca } from "@/components/sections/apoio-cabeca";
-import { ApoioLista, ApoioListas } from "@/components/sections/apoio-lista";
-import { ApoioPassos } from "@/components/sections/apoio-passos";
+import { Experience } from "@/components/experience/page";
+import { VisitFAQ, Invite } from "@/components/experience/sections";
 
 const PATH = "/urgencia-odontologica";
 const TITLE = `Urgência odontológica na ${locale.regiao} | Dra. Ana Beatriz`;
@@ -33,60 +27,6 @@ export const metadata: Metadata = buildMetadata({
   description: DESCRIPTION,
   path: PATH,
 });
-
-/**
- * Triagem em duas listas que nunca se sobrepõem. Texto a validar pela Dra. Ana antes de ir ao ar
- * como definitivo. Consultório: o que a Dra. Ana atende. Emergência: o que não espera resposta
- * de WhatsApp (192 ou pronto-socorro).
- */
-const whenToSeek = [
-  "Dor de dente intensa ou latejante",
-  "Dente quebrado, trincado ou que saiu do lugar (batida na boca)",
-  "Sangramento na gengiva que não para",
-  "Abscesso (pus) na gengiva, sem dificuldade para respirar ou engolir",
-  "Siso inflamado ou dolorido",
-  "Sensibilidade intensa e súbita",
-  "Restauração, faceta ou coroa que caiu ou quebrou",
-];
-
-const emergencySigns = [
-  "Dificuldade para respirar ou engolir",
-  "Inchaço que cresce rápido no rosto ou no pescoço",
-  "Febre alta com inchaço",
-  "Desmaio",
-  "Trauma na cabeça",
-];
-
-const whatToDo = [
-  "Respire fundo e tente manter a calma.",
-  "Para inchaço, use compressa fria por fora do rosto (nunca calor).",
-  "Evite alimentos muito quentes, gelados ou duros do lado afetado.",
-  "Se um dente inteiro saiu, guarde-o em soro fisiológico ou leite e leve o quanto antes.",
-  "Não coloque aspirina ou outros comprimidos diretamente sobre a gengiva.",
-  "Analgésicos só conforme orientação: evite se automedicar.",
-];
-
-const steps = [
-  {
-    title: "Fale pelo WhatsApp",
-    description: "Descreva o que você está sentindo e o que aconteceu, com calma, no seu tempo.",
-  },
-  {
-    title: "Receba orientação",
-    description:
-      "A Dra. Ana orienta os primeiros cuidados para aliviar o desconforto até o atendimento.",
-  },
-  {
-    title: "Horário combinado",
-    description: `A Dra. Ana define um horário de atendimento no consultório da ${locale.bairro}, ${locale.zona}, com prioridade para urgências.`,
-  },
-  {
-    title: "O atendimento",
-    description: "No atendimento, o foco é aliviar a dor, com cuidado com o seu conforto.",
-  },
-];
-
-/** A mesma lista vai ao <FAQ> (via FAQSection) e ao JSON-LD; nenhuma pergunta repete a da home. */
 const faqs = [
   {
     q: "A Dra. Ana atende urgência no mesmo dia?",
@@ -109,19 +49,10 @@ const faqs = [
     a: "O atendimento é particular. O foco inicial é aliviar a dor e estabilizar a situação; depois, a Dra. Ana explica com transparência os próximos passos e o orçamento, sem compromisso de fechar tratamento na hora.",
   },
 ];
-
-/**
- * /urgencia-odontologica (briefing 7.2): página de destino de anúncio, sem alarmismo. osso (abertura com
- * WhatsApp e telefone, aviso de emergência e disponibilidade conforme a agenda) · papel (quando
- * procurar o consultório e quando ligar 192) · osso (o que fazer) · noite (como funciona) · osso (faixa
- * de ação) · papel (dúvidas) · osso (autoria).
- */
-/** Perguntas da página + respostas aprovadas pela Dra. Ana que não repetem nenhuma (faqs-aprovadas.ts). */
 const todasFaqs = comFaqsAprovadas(PATH, faqs);
-
 export default function UrgenciaOdontologicaPage() {
   return (
-    <>
+    <Experience path="/urgencia-odontologica" title="Urgência odontológica">
       <JsonLd
         data={[
           medicalWebPageSchema({
@@ -136,103 +67,117 @@ export default function UrgenciaOdontologicaPage() {
           ]),
         ]}
       />
-
-      <PageHero
-        tone="osso"
-        kicker="Urgência odontológica"
-        title="Está com dor ou um problema que não pode esperar?"
-        lede="Fale com a Dra. Ana pelo WhatsApp. Você recebe orientação inicial, e ela combina o atendimento o quanto antes, conforme a agenda."
-        breadcrumbs={[{ name: "Início", href: "/" }, { name: "Urgência odontológica" }]}
-        actions={
-          <>
-            <WhatsAppCTA location="urgency_hero" message={waMessages.urgency} />
-            <PhoneCTA location="urgency_hero" label="Ligar" />
-          </>
-        }
-        note={
-          <div className="grid gap-3">
-            <ApoioAviso />
-            <p className="t-cap m-0">{respostas.orientacaoWhatsapp}</p>
+      <section className="wrap top">
+        <div>
+          <span className="tag">Atendimento conforme a agenda</span>
+          <h1>
+            Urgência <em>odontológica.</em>
+          </h1>
+          <p>
+            Para verificar um encaixe, ligue ou envie uma mensagem. O consultório não oferece
+            plantão 24 horas. A orientação por mensagem não substitui o exame.
+          </p>
+          <div className="warning">
+            <h2>Quando procurar um pronto-socorro</h2>
+            <p>
+              Se houver dificuldade para respirar ou engolir, inchaço rápido no rosto ou pescoço,
+              febre alta com inchaço, desmaio, trauma na cabeça ou sangramento intenso que não para,
+              procure um pronto-socorro agora ou <a href="tel:192">ligue para o SAMU 192</a>. Não
+              espere resposta pelo WhatsApp.
+            </p>
           </div>
-        }
-      />
-
-      <Section tone="papel" id="quando-procurar" aria-labelledby="quando-procurar-titulo">
-        <Container>
-          <ApoioCabeca
-            id="quando-procurar-titulo"
-            kicker="Sinais que pedem atenção"
-            title="Quando procurar atendimento de urgência"
-          >
-            Alguns sinais pedem cuidado o quanto antes. Se você se identificar com qualquer um
-            deles, fale com a Dra. Ana.
-          </ApoioCabeca>
-          <ApoioListas>
-            <ApoioLista
-              id="consultorio-titulo"
-              variante="neutra"
-              title="Fale com a Dra. Ana se notar"
-              items={whenToSeek}
-            />
-            <ApoioLista
-              id="pronto-socorro-titulo"
-              variante="alerta"
-              rotulo="Emergência"
-              title="Quando ligar 192 ou ir a um pronto-socorro"
-              intro="Estes sinais não esperam resposta de WhatsApp. Ligue 192 (SAMU) ou vá a um pronto-socorro agora:"
-              items={emergencySigns}
-            />
-          </ApoioListas>
-        </Container>
-      </Section>
-
-      <Section tone="osso" id="enquanto-isso" aria-labelledby="enquanto-isso-titulo">
-        <Container>
-          <ApoioCabeca
-            id="enquanto-isso-titulo"
-            kicker="Primeiros cuidados"
-            title="O que fazer enquanto você espera a resposta"
-          >
-            Estas orientações simples ajudam a reduzir o desconforto até o atendimento. Vá com
-            calma.
-          </ApoioCabeca>
-          <ApoioPassos modo="lista" items={whatToDo.map((t) => ({ title: t }))} />
-        </Container>
-      </Section>
-
-      <Section tone="noite" id="como-funciona" aria-labelledby="como-funciona-titulo">
-        <Container>
-          <ApoioCabeca
-            id="como-funciona-titulo"
-            kicker="Passo a passo"
-            title="Como funciona o atendimento de urgência"
-          />
-          <ApoioPassos items={steps} />
-        </Container>
-      </Section>
-
-      {/* fecho no mesmo componente das outras páginas, com o telefone no lugar do formulário */}
-      <CTASection
-        id="agora"
-        tone="osso"
-        eyebrow="Não espere"
-        title="Está com dor agora?"
-        description="Fale com a Dra. Ana pelo WhatsApp e receba orientação para aliviar o desconforto até o atendimento. Se preferir, ligue."
-        message={waMessages.urgency}
-        location="urgency_midpage"
-        secondary={<PhoneCTA location="urgency_midpage" variant="contorno-claro" />}
-      />
-
-      <FAQSection
-        items={todasFaqs}
-        duvidas={linksDuvidas({ clusters: ["urgencia"] }, "Mais dúvidas sobre urgência")}
-        tone="papel"
-        eyebrow="Dúvidas sobre urgência"
-        title="Perguntas frequentes"
-        whatsappMessage={waMessages.urgency}
-      />
-
-      <ApoioAutoria tone="osso" />
-    </>
+          <div className="actions">
+            <a className="btn primary" href={"tel:+" + siteConfig.phone}>
+              <Icon name="phone" />
+              Ligar {siteConfig.phoneDisplay}
+            </a>
+            <a
+              className="btn primary"
+              target="_blank"
+              rel="noopener noreferrer"
+              href={whatsappLink(
+                "Olá, Dra. Ana! Vim pelo site e preciso verificar se há encaixe para atendimento de urgência.",
+              )}
+            >
+              <Icon name="wa" />
+              Consultar encaixe
+            </a>
+          </div>
+        </div>
+      </section>
+      <section className="pad pastel">
+        <div className="wrap cols">
+          <div>
+            <span className="tag">Sinais de atenção</span>
+            <h2>
+              Quando buscar um <em>dentista?</em>
+            </h2>
+          </div>
+          <ol className="steps">
+            <li>
+              <h3>Dor ou inchaço</h3>
+              <p>
+                Dor intensa, siso inflamado, pus na gengiva e sensibilidade súbita precisam de
+                avaliação rápida. Se não conseguir um horário, procure um serviço de urgência
+                odontológica.
+              </p>
+            </li>
+            <li>
+              <h3>Batida ou fratura</h3>
+              <p>
+                Se um dente saiu, mudou de posição ou quebrou, procure atendimento imediatamente. O
+                tempo é importante em casos de trauma.
+              </p>
+            </li>
+            <li>
+              <h3>Coroa ou restauração solta</h3>
+              <p>
+                Evite mastigar sobre a área afetada. Se tiver a peça, leve ao consultório para
+                avaliação.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+      <div className="wrap relatedwrap">
+        <section className="related">
+          <h2>Perguntas sobre urgência</h2>
+          <a href="/duvidas/dor-de-dente-a-noite-o-que-fazer-ate-conseguir-atendimento">
+            O que fazer com dor de dente à noite até conseguir atendimento?
+            <Icon name="next" />
+          </a>
+          <a href="/duvidas/dente-quebrado-o-que-fazer-antes-de-chegar-ao-dentista">
+            O que fazer com um dente quebrado antes de chegar ao dentista?
+            <Icon name="next" />
+          </a>
+          <a href="/duvidas/dente-que-saiu-inteiro-como-guardar-e-por-que-o-tempo">
+            Como guardar um dente que saiu inteiro e por que agir rápido?
+            <Icon name="next" />
+          </a>
+          <a href="/duvidas/inchaco-no-rosto-por-causa-de-um-dente-quando-e-grave">
+            Quando o inchaço no rosto causado por um dente é grave?
+            <Icon name="next" />
+          </a>
+          <a href="/duvidas/dor-de-dente-e-caso-de-pronto-socorro-ou-de-dentista">
+            Dor de dente é caso de pronto-socorro ou de dentista?
+            <Icon name="next" />
+          </a>
+          <a href="/duvidas/restauracao-que-caiu-e-urgencia">
+            Restauração que caiu é urgência?
+            <Icon name="next" />
+          </a>
+          <a href="/duvidas/o-que-e-um-abscesso-na-gengiva-e-o-que-fazer">
+            O que é um abscesso na gengiva e o que fazer?
+            <Icon name="next" />
+          </a>
+          <a href="/duvidas/sangramento-na-gengiva-que-nao-para-o-que-fazer">
+            O que fazer se o sangramento na gengiva não parar?
+            <Icon name="next" />
+          </a>
+        </section>
+      </div>
+      <VisitFAQ items={todasFaqs} />
+      <Invite message={waContextForPath(PATH).message} />
+    </Experience>
   );
 }
