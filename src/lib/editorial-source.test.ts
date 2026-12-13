@@ -71,24 +71,34 @@ describe("linha de FAQ para rascunho", () => {
     expect(aviso.content.afirmacoes_a_confirmar).toBe("Texto a revisar clinicamente");
   });
 
-  it("o CSV do repositório entra inteiro na central: 152 páginas publicadas, 1 em revisão e 166 aprovadas", async () => {
+  it("o CSV do repositório entra inteiro na central: 142 publicadas, 3 em revisão, 11 do implante fora do ar", async () => {
     const { seeds, errors } = await loadFaqSeeds();
     expect(errors).toEqual([]);
     expect(seeds.length).toBeGreaterThanOrEqual(300);
     const paginas = seeds.filter((s) => s.item.kind === "pagina_duvida");
     expect(paginas).toHaveLength(153);
     expect(new Set(paginas.map((s) => s.item.slug)).size).toBe(153);
-    // FAQ-318 saiu do ar em 13/12/2026 (fato novo) e voltou à revisão com o texto corrigido.
-    const emRevisao = paginas.filter((s) => s.item.external_id === "FAQ-318");
-    expect(emRevisao).toHaveLength(1);
-    expect(emRevisao[0].published_url).toBeNull();
-    expect(emRevisao[0].approvals).toEqual([]);
-    const publicadas = paginas.filter((s) => s.item.external_id !== "FAQ-318");
+    // Saíram do ar em 13/12/2026 e voltaram à central sem aprovação:
+    // FAQ-318 (fato novo, texto corrigido), FAQ-119 e FAQ-161 (citavam o implante, versão 2) e o
+    // conteúdo de implante (FAQ-165 a FAQ-175), que a Dra. Ana não faz por completo.
+    const implante = Array.from({ length: 11 }, (_, i) => `FAQ-${165 + i}`);
+    const revisao = ["FAQ-318", "FAQ-119", "FAQ-161"];
+    const fora = new Set([...revisao, ...implante]);
+    for (const s of seeds.filter((x) => fora.has(x.item.external_id))) {
+      expect(s.published_url).toBeNull();
+      expect(s.approvals).toEqual([]);
+      expect(s.item.status).not.toBe("PUBLISHED");
+      // implante: fato pendente (escopo, D-04) até a Dra. Ana decidir o que pode ser dito
+      expect(s.item.facts_pending).toBe(implante.includes(s.item.external_id));
+    }
+    expect(seeds.filter((s) => fora.has(s.item.external_id))).toHaveLength(14);
+    const publicadas = paginas.filter((s) => !fora.has(s.item.external_id));
+    expect(publicadas).toHaveLength(142);
     expect(publicadas.every((s) => s.item.status === "PUBLISHED" && s.published_url)).toBe(true);
-    const faqs = seeds.filter((s) => s.item.kind === "faq");
+    const faqs = seeds.filter((s) => s.item.kind === "faq" && !fora.has(s.item.external_id));
     expect(faqs.every((s) => s.item.status === "APPROVED_TO_PUBLISH")).toBe(true);
     // Toda aprovação clínica traz nome e registro; a editorial vale para todos.
-    for (const s of seeds.filter((x) => x.item.external_id !== "FAQ-318")) {
+    for (const s of seeds.filter((x) => !fora.has(x.item.external_id))) {
       expect(s.approvals.some((a) => a.action === "approve_editorial")).toBe(true);
       if (s.item.requires_clinical)
         expect(
@@ -100,7 +110,7 @@ describe("linha de FAQ para rascunho", () => {
   it("cada página publicada tem o mesmo texto (hash) do rascunho que entra na central", async () => {
     const { seeds } = await loadFaqSeeds();
     const porId = new Map(seeds.map((x) => [x.item.external_id, x]));
-    expect(duvidas.length).toBe(152);
+    expect(duvidas.length).toBe(142);
     for (const d of duvidas) {
       const seed = porId.get(d.id);
       expect(seed?.item.status).toBe("PUBLISHED");

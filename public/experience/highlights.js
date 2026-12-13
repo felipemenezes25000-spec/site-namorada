@@ -2,7 +2,6 @@ export function highlights({
   $,
   all,
   reduce,
-  signal,
   on,
   onDispose,
   observer,
@@ -288,105 +287,6 @@ export function highlights({
       }
     });
     swipe($(".storyShell"), (n) => stage(current + n));
-  }
-  const model = $(".modelview");
-  if (model) {
-    const parts = all(".part", model),
-      copy = all(".partcopy p", model),
-      canvas = $(".modelstage", model),
-      image = $(".modelFallback img", model);
-    let api,
-      step = 0;
-    parts.forEach((part, n) =>
-      on(part, "click", () => {
-        parts.forEach((a, k) => {
-          a.setAttribute("aria-pressed", String(n === k));
-          copy[k].hidden = k !== n;
-        });
-        step = n;
-        if (api) api.setStep(n);
-        else {
-          image.src = "/assets/implant/" + n + ".webp";
-          if (!reduce.matches)
-            image.animate(
-              [
-                { opacity: 0.5, transform: "translateY(7px) scale(.97)" },
-                { opacity: 1, transform: "none" },
-              ],
-              { duration: 350, easing: "ease-out" },
-            );
-        }
-      }),
-    );
-    const exhibit = $(".modelFallback", model);
-    const label = $(".modelhint span", model);
-    function flatMode() {
-      model.classList.remove("interactive");
-      model.classList.add("illustrated");
-      label.textContent = "Deslize para explorar as peças";
-      exhibit.tabIndex = 0;
-      exhibit.setAttribute("role", "group");
-      exhibit.setAttribute(
-        "aria-label",
-        "Modelo ilustrativo. Deslize ou use as setas laterais para ver as peças.",
-      );
-      function advance(delta) {
-        parts[mod(step + delta, parts.length)].click();
-      }
-      swipe(exhibit, advance, true);
-      on(exhibit, "keydown", (e) => {
-        if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
-          e.preventDefault();
-          advance(e.key === "ArrowLeft" ? -1 : 1);
-        }
-      });
-    }
-    onDispose(() => {
-      api?.destroy();
-      api = null;
-    });
-    const loadModel = async () => {
-      try {
-        if (!("WebGL2RenderingContext" in window) || navigator.connection?.saveData) {
-          flatMode();
-          return;
-        }
-        const modelModule = await import("/assets/implant/implante.js");
-        if (signal.aborted) return;
-        const next = await modelModule.mount(canvas);
-        if (signal.aborted) {
-          next.destroy();
-          return;
-        }
-        api = next;
-        api.setStep(step);
-        model.classList.add("interactive");
-        on($("canvas", canvas), "webglcontextlost", () => {
-          image.src = "/assets/implant/" + step + ".webp";
-          api?.destroy();
-          api = null;
-          flatMode();
-        });
-      } catch {
-        if (signal.aborted) return;
-        api?.destroy();
-        api = null;
-        flatMode();
-      }
-    };
-    if ("IntersectionObserver" in window) {
-      const preload = observer(
-        IntersectionObserver,
-        ([entry]) => {
-          if (entry.isIntersecting) {
-            preload.disconnect();
-            loadModel();
-          }
-        },
-        { rootMargin: "420px 0px" },
-      );
-      preload.observe(model);
-    } else loadModel();
   }
   all(".yourvisit").forEach((v) => {
     const rows = all("details", v),

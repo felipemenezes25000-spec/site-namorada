@@ -90,7 +90,7 @@ export const homeFaqs = [
   },
   {
     q: "Quais são as áreas de atuação da Dra. Ana?",
-    a: "Avaliação odontológica, limpeza dental, clareamento dental, restaurações, prevenção, cirurgia oral (incluindo extração de sisos), implante dentário e remoção de dentes inclusos e cirurgias na boca. Há também atendimento de urgência odontológica.",
+    a: "Avaliação odontológica, limpeza dental, clareamento dental, restaurações, prevenção, cirurgia oral (incluindo extração de sisos) e remoção de dentes inclusos e cirurgias na boca. Há também atendimento de urgência odontológica.",
   },
   {
     q: "Quando devo procurar atendimento de urgência?",

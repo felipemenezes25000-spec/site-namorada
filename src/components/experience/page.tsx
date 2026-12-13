@@ -70,7 +70,7 @@ type ExperienceProps = {
   title?: string;
   children: ReactNode;
   bare?: boolean;
-  film?: "implante" | "espelho" | "cor";
+  film?: "espelho" | "cor";
 };
 export function Experience({
   path,
@@ -93,7 +93,7 @@ export function Experience({
       : path.startsWith("/duvidas/")
         ? "guide"
         : "general";
-  const initial = film ?? (path === "/" || path === "/tratamentos" ? "implante" : "espelho");
+  const initial = film ?? "espelho";
   return (
     <div
       className={path === "/" ? "experience home" : "experience inside"}
@@ -255,7 +255,6 @@ export function Experience({
               <a href="/tratamentos/restauracoes">Restaurações</a>
               <a href="/tratamentos/prevencao">Prevenção odontológica</a>
               <a href="/tratamentos/cirurgia-oral">Cirurgia oral</a>
-              <a href="/tratamentos/implante">Implante dentário</a>
               <a href="/tratamentos/cirurgia-buco-maxilo-facial">Dentes inclusos</a>
             </div>
             <div>
@@ -371,22 +370,6 @@ function FilmRoom() {
             >
               <img src="/assets/filmes/cor.webp" width="88" height="55" alt="" loading="lazy" />
               <span>Cores</span>
-            </button>
-            <button
-              type="button"
-              data-study="implante"
-              data-title="Partes do implante"
-              data-alt="Uma coroa, um pilar e um implante de titânio se separam e voltam a se encaixar."
-              aria-pressed="false"
-            >
-              <img
-                src="/assets/filmes/implante.webp"
-                width="88"
-                height="55"
-                alt=""
-                loading="lazy"
-              />
-              <span>Implante</span>
             </button>
           </div>
         </div>

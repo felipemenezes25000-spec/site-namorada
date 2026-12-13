@@ -4,7 +4,7 @@ type Visual = {
   alt: string;
   intro: string;
   heading?: string;
-  film?: "espelho" | "implante" | "cor";
+  film?: "espelho" | "cor";
 };
 
 export const treatmentVisuals: Readonly<Record<string, Visual | undefined>> = {
@@ -30,12 +30,6 @@ export const treatmentVisuals: Readonly<Record<string, Visual | undefined>> = {
     intro:
       "Antes de escolher a técnica, a Dra. Ana avalia o esmalte, a gengiva e o que você espera da mudança de cor.",
     film: "cor",
-  },
-  implante: {
-    alt: "Modelo de implante de titânio com coroa dentária",
-    intro:
-      "Depois da perda de um dente, a Dra. Ana avalia a gengiva e o osso disponível para discutir as opções de reposição.",
-    film: "implante",
   },
   "limpeza-dental": {
     alt: "Escova profissional de polimento em um modelo dentário",

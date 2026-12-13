@@ -32,18 +32,6 @@ const films = [
     duration: "PT8S",
     uploadDate: "2026-12-13",
   },
-  {
-    "@type": "VideoObject",
-    "@id": absoluteUrl("/#filme-implante"),
-    name: "Partes do implante em 3D",
-    description: "Uma coroa, um pilar e um implante de titânio se separam e voltam a se encaixar.",
-    inLanguage: "pt-BR",
-    thumbnailUrl: absoluteUrl("/assets/filmes/implante.webp"),
-    contentUrl: absoluteUrl("/assets/filmes/implante.mp4"),
-    encodingFormat: "video/mp4",
-    duration: "PT7S",
-    uploadDate: "2026-12-13",
-  },
 ];
 export function Collection() {
   return (
@@ -80,16 +68,6 @@ export function Collection() {
                   />
                   <video loop muted playsInline preload="none"></video>
                 </div>
-                <div className="cut" data-cut="implante">
-                  <img
-                    loading="lazy"
-                    width="960"
-                    height="600"
-                    alt=""
-                    src="/assets/filmes/implante.webp"
-                  />
-                  <video loop muted playsInline preload="none"></video>
-                </div>
               </div>
               <button aria-label="Pausar filme" className="round pause-film">
                 <Icon name="pause" />
@@ -116,17 +94,13 @@ export function Collection() {
                   <span>02</span>
                   <i></i>
                 </a>
-                <a href="#filme-implante" aria-label="03 · Partes do implante">
-                  <span>03</span>
-                  <i></i>
-                </a>
               </div>
             </div>
           </div>
           <div className="chapters-film">
             <div className="film-chapter" id="filme-espelho" data-chapter="espelho">
               <div>
-                <span className="tag">Filme 01 &nbsp; / &nbsp; 03</span>
+                <span className="tag">Filme 01 &nbsp; / &nbsp; 02</span>
                 <h3>Espelho de exame</h3>
                 <p>
                   O espelho ajuda a observar superfícies dos dentes que ficam fora do campo de visão
@@ -150,7 +124,7 @@ export function Collection() {
             </div>
             <div className="film-chapter" id="filme-cor" data-chapter="cor">
               <div>
-                <span className="tag">Filme 02 &nbsp; / &nbsp; 03</span>
+                <span className="tag">Filme 02 &nbsp; / &nbsp; 02</span>
                 <h3>Escala de cores</h3>
                 <p>
                   Antes do clareamento, comparar a cor dos dentes com as amostras ajuda a registrar
@@ -169,30 +143,6 @@ export function Collection() {
                     <span>Explorar em 3D</span>
                   </button>
                   <a href="/tratamentos/clareamento-dental">Entenda o clareamento</a>
-                </div>
-              </div>
-            </div>
-            <div className="film-chapter" id="filme-implante" data-chapter="implante">
-              <div>
-                <span className="tag">Filme 03 &nbsp; / &nbsp; 03</span>
-                <h3>Partes do implante</h3>
-                <p>
-                  Na ilustração, o pilar faz a ligação entre o implante e a coroa, a parte que
-                  aparece no sorriso.
-                </p>
-                <div className="film-ctas">
-                  <button
-                    type="button"
-                    aria-haspopup="dialog"
-                    aria-controls="studio"
-                    className="btn"
-                    data-film="implante"
-                    data-mode="model"
-                  >
-                    <Icon name="cube" />
-                    <span>Explorar em 3D</span>
-                  </button>
-                  <a href="/tratamentos/implante">Conheça o implante</a>
                 </div>
               </div>
             </div>

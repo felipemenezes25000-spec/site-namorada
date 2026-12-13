@@ -72,8 +72,7 @@ export default function SobrePage() {
               Além das consultas de rotina, realizo{" "}
               <a href="/tratamentos/restauracoes">restaurações</a>,{" "}
               <a href="/tratamentos/clareamento-dental">clareamento</a> e{" "}
-              <a href="/tratamentos/cirurgia-oral">pequenas cirurgias orais</a>. Também avalio a
-              reposição de dentes perdidos com <a href="/tratamentos/implante">implantes</a>.
+              <a href="/tratamentos/cirurgia-oral">pequenas cirurgias orais</a>.
             </p>
             <a
               className="btn primary"
@@ -112,10 +111,6 @@ export default function SobrePage() {
           <li>
             <h3>Cirurgia Oral Menor</h3>
             <p>Aperfeiçoamento na São Leopoldo Mandic.</p>
-          </li>
-          <li>
-            <h3>Implante dentário</h3>
-            <p>Cursos na ABO Central e na APCD Central.</p>
           </li>
           <li>
             <h3>Dentes inclusos e pequenas cirurgias orais</h3>

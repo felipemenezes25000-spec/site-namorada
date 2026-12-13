@@ -92,10 +92,34 @@ const nextConfig = {
     // Dúvidas que saíram do ar por texto desatualizado: a URL antiga leva à página que cobre o assunto.
     // FAQ-318 (13/12/2026): dizia que não havia atendimento em outro endereço. A versão corrigida
     // aguarda aprovação na central; ao publicá-la, retire esta linha.
+    // Implante (13/12/2026): a Dra. Ana não faz o tratamento completo; a página e as dúvidas do
+    // assunto saíram do site. FAQ-119 e FAQ-161 citavam o implante e voltaram à revisão (versão 2).
+    const implanteRetirado = [
+      "quais-alternativas-existem-ao-implante-dentario",
+      "o-que-e-osseointegracao-do-implante",
+      "o-que-e-enxerto-osseo-e-quando-pode-ser-necessario",
+      "fumante-pode-colocar-implante",
+      "o-implante-precisa-de-cuidados-especiais-de-higiene",
+      "quanto-tempo-depois-da-extracao-se-pode-pensar-em-implante",
+      "perder-um-dente-afeta-o-osso-e-a-mastigacao",
+      "quem-tem-gengivite-pode-colocar-implante",
+    ].map((slug) => ({ source: `/duvidas/${slug}`, destination: "/duvidas", permanent: true }));
     const duvidasRetiradas = [
       {
         source: "/duvidas/moro-em-outra-regiao-de-sao-paulo",
         destination: "/dentista-particular-sao-paulo",
+        permanent: true,
+      },
+      { source: "/tratamentos/implante", destination: "/tratamentos", permanent: true },
+      ...implanteRetirado,
+      {
+        source: "/duvidas/fumar-muda-os-cuidados-preventivos-com-a-boca",
+        destination: "/tratamentos/prevencao",
+        permanent: true,
+      },
+      {
+        source: "/duvidas/o-que-fazer-com-o-espaco-depois-de-extrair-um-dente",
+        destination: "/tratamentos/cirurgia-oral",
         permanent: true,
       },
     ];

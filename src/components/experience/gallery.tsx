@@ -6,11 +6,7 @@ import { TreatmentArt } from "@/components/experience/treatment-art";
 export function Cards() {
   return (
     <>
-      <a
-        className="tcard"
-        href="/tratamentos/avaliacao-odontologica"
-        aria-label="Avaliação odontológica"
-      >
+      <a className="tcard" href="/tratamentos/avaliacao-odontologica">
         <TreatmentArt slug="avaliacao-odontologica" />
         <span className="cap">
           <span>
@@ -21,7 +17,7 @@ export function Cards() {
           </span>
         </span>
       </a>
-      <a className="tcard" href="/tratamentos/clareamento-dental" aria-label="Clareamento dental">
+      <a className="tcard" href="/tratamentos/clareamento-dental">
         <TreatmentArt slug="clareamento-dental" />
         <span className="cap">
           <span>
@@ -32,7 +28,7 @@ export function Cards() {
           </span>
         </span>
       </a>
-      <a className="tcard" href="/tratamentos/limpeza-dental" aria-label="Limpeza dental">
+      <a className="tcard" href="/tratamentos/limpeza-dental">
         <TreatmentArt slug="limpeza-dental" />
         <span className="cap">
           <span>
@@ -43,7 +39,7 @@ export function Cards() {
           </span>
         </span>
       </a>
-      <a className="tcard" href="/tratamentos/restauracoes" aria-label="Restaurações">
+      <a className="tcard" href="/tratamentos/restauracoes">
         <TreatmentArt slug="restauracoes" />
         <span className="cap">
           <span>
@@ -54,7 +50,7 @@ export function Cards() {
           </span>
         </span>
       </a>
-      <a className="tcard" href="/tratamentos/prevencao" aria-label="Prevenção odontológica">
+      <a className="tcard" href="/tratamentos/prevencao">
         <TreatmentArt slug="prevencao" />
         <span className="cap">
           <span>
@@ -65,7 +61,7 @@ export function Cards() {
           </span>
         </span>
       </a>
-      <a className="tcard" href="/tratamentos/cirurgia-oral" aria-label="Cirurgia oral">
+      <a className="tcard" href="/tratamentos/cirurgia-oral">
         <TreatmentArt slug="cirurgia-oral" />
         <span className="cap">
           <span>
@@ -76,22 +72,7 @@ export function Cards() {
           </span>
         </span>
       </a>
-      <a className="tcard" href="/tratamentos/implante" aria-label="Implante dentário">
-        <TreatmentArt slug="implante" />
-        <span className="cap">
-          <span>
-            Implante dentário<small>Reposição de dentes</small>
-          </span>
-          <span className="more">
-            <Icon name="plus" />
-          </span>
-        </span>
-      </a>
-      <a
-        className="tcard"
-        href="/tratamentos/cirurgia-buco-maxilo-facial"
-        aria-label="Dentes inclusos"
-      >
+      <a className="tcard" href="/tratamentos/cirurgia-buco-maxilo-facial">
         <TreatmentArt slug="cirurgia-buco-maxilo-facial" />
         <span className="cap">
           <span>

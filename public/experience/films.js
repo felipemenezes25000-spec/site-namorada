@@ -27,7 +27,6 @@ export function films({
   const actions = {
     cor: ["Abrir leque", "Recolher leque"],
     espelho: ["Ver o perfil", "Ver de frente"],
-    implante: ["Separar peças", "Juntar peças"],
   };
   let key,
     mode,
@@ -258,10 +257,7 @@ export function films({
       return;
     }
     try {
-      const modelModule =
-        key === "implante"
-          ? await import("/assets/implant/implante.js")
-          : await import("/assets/implant/objetos.js");
+      const modelModule = await import("/assets/modelos/objetos.js");
       if (id !== generation) return;
       scene.hidden = false;
       const next = await modelModule.mount(scene, key);

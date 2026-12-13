@@ -10,7 +10,7 @@
  *
  * Pendente de confirmação da doutora (nada disto foi alterado; são os valores publicados antes do
  * redesenho): `duration` e `sessions` de todos os tratamentos, "a cada seis meses" (limpeza e
- * prevenção) e os cuidados pós-operatórios (repouso, compressa, alimentação) de implante e cirurgias.
+ * prevenção) e os cuidados pós-operatórios (repouso, compressa, alimentação) das cirurgias.
  */
 
 import { respostas } from "./content";
@@ -546,7 +546,7 @@ export const treatments: Treatment[] = [
       "O orçamento depende de quantos dentes serão removidos, da dificuldade de cada extração e dos exames pedidos. Ele vem depois do exame, com as opções explicadas.",
     related: [
       { slug: "cirurgia-buco-maxilo-facial", label: "Remoção de dentes inclusos" },
-      { slug: "implante", label: "Implante para repor um dente extraído" },
+      { slug: "prevencao", label: "Prevenção e consultas de rotina" },
       { slug: "avaliacao-odontologica", label: "Avaliação antes da cirurgia" },
     ],
     // "siso" no título, na descrição e no H2 (whatTitle): esta é a página da busca por extração de siso
@@ -586,119 +586,6 @@ export const treatments: Treatment[] = [
       "Sangramento intenso que não cede com compressão",
       "Inchaço que cresce muito após o terceiro dia",
       "Febre ou dor que aumenta com o passar dos dias",
-      "Dificuldade para respirar ou engolir: ligue 192 ou vá a um pronto-socorro",
-    ],
-  },
-  {
-    slug: "implante",
-    layout: "limite",
-    name: "Implante dentário",
-    shortName: "Implante",
-    excerpt:
-      "Reposição de dentes perdidos com implantes, com planejamento individual e avaliação criteriosa.",
-    intro:
-      "Perder um dente muda mais do que a aparência: afeta a mastigação, a fala e, muitas vezes, a confiança. O implante é uma forma de repor o dente perdido, sempre a partir de um planejamento individual.",
-    what: "O implante dentário é um pino de titânio colocado no osso, no lugar da raiz do dente perdido. Sobre ele vai uma coroa, que repõe a parte visível do dente. É uma reabilitação que une cirurgia e prótese, conduzida em etapas e planejada com exames de imagem (radiografias ou tomografia).",
-    forWhom: [
-      "Quem perdeu um ou mais dentes e deseja recuperar a mastigação",
-      "Quem usa prótese removível e busca uma solução mais estável",
-      "Quem teve indicação de extração e quer planejar a reposição",
-      "Quem busca uma segunda opinião antes de decidir pelo procedimento",
-    ],
-    benefits: [
-      "Planejamento com exames de imagem (radiografias ou tomografia)",
-      "Opções explicadas antes de qualquer decisão",
-      "Cirurgia e prótese conduzidas em etapas, com acompanhamento",
-      "Orientação sobre higiene e manutenção ao longo do tempo",
-    ],
-    steps: [
-      {
-        title: "Avaliação e planejamento",
-        description:
-          "Exame clínico e análise de imagens (radiografias ou tomografia) para avaliar o osso e planejar o implante.",
-      },
-      {
-        title: "Instalação do implante",
-        description:
-          "Procedimento cirúrgico realizado sob anestesia local, com foco no seu conforto.",
-      },
-      {
-        title: "Osseointegração",
-        description:
-          "Período em que o implante se integra ao osso. O tempo varia conforme cada caso e é acompanhado de perto.",
-      },
-      {
-        title: "Coroa definitiva",
-        description: "Instalação da coroa no lugar do dente perdido, com ajuste da mordida.",
-      },
-    ],
-    faqs: [
-      {
-        q: "Como é a instalação do implante?",
-        a: "O procedimento é feito sob anestesia local, com foco no conforto. No pós-operatório pode haver desconforto, acompanhado com a medicação orientada para o seu caso.",
-      },
-      {
-        q: "Quanto tempo demora o tratamento com implante?",
-        a: "Depende de cada caso. Entre a instalação do implante e a coroa definitiva costuma haver um período de cicatrização (osseointegração) de alguns meses. O tempo exato é estimado após a avaliação.",
-      },
-      {
-        q: "Todo mundo pode fazer implante?",
-        a: "É preciso avaliar a saúde geral, a qualidade do osso e as condições da gengiva. Algumas situações pedem cuidados ou etapas prévias, definidos na avaliação com exames de imagem.",
-      },
-      {
-        q: "Quanto tempo dura um implante?",
-        a: "Depende da higiene, do acompanhamento regular e da manutenção ao longo do tempo. Como qualquer reabilitação, o implante precisa de cuidados para se manter saudável.",
-      },
-      {
-        q: "Preciso fazer tomografia antes?",
-        a: "Na maioria dos casos, sim. A tomografia mostra o volume e a qualidade do osso e a posição de estruturas importantes, e permite planejar o implante com mais cuidado. O exame necessário é orientado na avaliação.",
-      },
-    ],
-    onde: "A avaliação com exames de imagem e o acompanhamento das etapas são feitos no consultório.",
-    valores:
-      "O orçamento depende de quantos implantes o seu caso pede, das etapas prévias necessárias e do tipo de prótese. O plano e o orçamento são apresentados juntos, depois da avaliação.",
-    related: [
-      { slug: "cirurgia-oral", label: "Cirurgia oral, quando há dente a extrair" },
-      { slug: "prevencao", label: "Prevenção e manutenção ao longo do tempo" },
-      { slug: "avaliacao-odontologica", label: "Avaliação para planejar o implante" },
-    ],
-    metaTitle: `Implante dentário na ${locale.regiao} | ${marca}`,
-    metaDescription: `Implante dentário na ${loc}: reposição de dentes perdidos em etapas, com planejamento por imagem e avaliação.`,
-    duration: "Instalação: cerca de 1 hora (varia por caso)",
-    sessions: "Tratamento em etapas, ao longo de alguns meses",
-    notFor:
-      "O implante não é uma solução única para todos os casos. Quando o osso é insuficiente ou há outras condições, podem ser necessárias etapas prévias (como enxerto) ou alternativas, sempre avaliadas individualmente.",
-    contraindications: [
-      "Gengiva inflamada ou doença periodontal ativa precisam ser tratadas antes",
-      "Algumas condições de saúde e o tabagismo exigem cuidados específicos, avaliados caso a caso",
-      "Como em qualquer cirurgia, há riscos, como infecção, falha de integração ao osso ou necessidade de refazer etapas; eles e as alternativas ao implante são explicados na avaliação",
-    ],
-    preparation: [
-      "Informe medicamentos de uso contínuo, alergias e condições de saúde na avaliação",
-      "Leve exames de imagem recentes, se tiver (radiografias ou tomografia)",
-      "Siga as orientações pré-operatórias passadas para o seu caso",
-    ],
-    aftercare: [
-      {
-        title: "Repouso e gelo",
-        description:
-          "Descanse após a instalação e use compressa fria por fora do rosto, como orientado, para o inchaço.",
-      },
-      {
-        title: "Alimentação",
-        description:
-          "Prefira alimentos macios, frios ou mornos nos primeiros dias, mastigando do lado oposto ao da cirurgia.",
-      },
-      {
-        title: "Higiene e medicação",
-        description:
-          "Mantenha a higiene conforme orientado e tome a medicação prescrita nos horários indicados.",
-      },
-    ],
-    warningSigns: [
-      "Sangramento intenso que não cede com compressão",
-      "Inchaço que aumenta muito após o terceiro dia",
-      "Febre ou dor que cresce com o passar dos dias",
       "Dificuldade para respirar ou engolir: ligue 192 ou vá a um pronto-socorro",
     ],
   },
@@ -771,7 +658,7 @@ export const treatments: Treatment[] = [
       "O orçamento depende da posição do dente, do exame de imagem necessário e da complexidade do procedimento. Primeiro vem a imagem; o orçamento, depois da avaliação.",
     related: [
       { slug: "cirurgia-oral", label: "Cirurgia oral: sisos e extrações" },
-      { slug: "implante", label: "Implante para repor um dente" },
+      { slug: "prevencao", label: "Prevenção e consultas de rotina" },
       { slug: "avaliacao-odontologica", label: "Avaliação odontológica com imagem" },
     ],
     metaTitle: `Dentes inclusos na ${locale.regiao} | ${marca}`,

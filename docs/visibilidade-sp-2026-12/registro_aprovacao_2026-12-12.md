@@ -57,3 +57,11 @@ A Dra. Ana informou em 13/12/2026 que, além do consultório da Vila Bruna, aten
 - a linha da FAQ-318 no CSV voltou para revisão (`READY_FOR_REVIEW`, versão 2) com o texto corrigido e sem os campos de aprovação. A versão 2 **não** foi aprovada: precisa da revisão clínica e editorial da Dra. Ana na central. Ao publicá-la, retirar o redirecionamento.
 
 Pedido dela sobre a redação: o texto público não fala em aluguel nem em sala reservada; usa "consultórios de outras regiões".
+
+## Correção de 13/12/2026: implante fora do site
+
+A Dra. Ana informou em 13/12/2026 que não faz o tratamento completo de implante (pendência D-04: o que é feito no consultório e o que é encaminhado). O implante deixou de aparecer como tratamento oferecido:
+
+- saíram a página `/tratamentos/implante` (redireciona com 308 para `/tratamentos`), o cartão da galeria, o link do rodapé, o filme e o modelo 3D do implante, a prévia em vídeo da abertura (refeita com o espelho de exame) e a menção na página Sobre;
+- as 8 dúvidas do assunto (FAQ-165 a FAQ-172) saíram de `duvidas-publicadas.json` e redirecionam para `/duvidas`; as 3 respostas sem página própria (FAQ-173 a FAQ-175) saíram de `faqs-aprovadas.json`. No CSV, as 11 linhas ficaram em `NEEDS_FACT_CHECK`, sem os campos de aprovação, até a Dra. Ana decidir o que pode ser dito;
+- FAQ-119 (`/duvidas/fumar-muda-os-cuidados-preventivos-com-a-boca`) e FAQ-161 (`/duvidas/o-que-fazer-com-o-espaco-depois-de-extrair-um-dente`) citavam o implante como algo descrito no site. Saíram do ar (redirecionam para `/tratamentos/prevencao` e `/tratamentos/cirurgia-oral`) e voltaram para revisão (`READY_FOR_REVIEW`, versão 2) sem essa frase. A versão 2 **não** foi aprovada; ao publicá-la, retirar o redirecionamento.

@@ -2,11 +2,17 @@
    Os retratos e as ilustrações têm formatos, cortes e tamanhos próprios em picture. */
 
 import { Icon } from "@/components/experience/icon";
-import { whatsappLink } from "@/lib/whatsapp";
-import { waContextForPath } from "@/lib/whatsapp";
+import { waContextForPath, waMessages, whatsappLink } from "@/lib/whatsapp";
 import { JsonLd } from "@/components/seo/json-ld";
 import type { Metadata } from "next";
-import { alcance, locale, localeTexto, PAGINA_ALCANCE, siteConfig } from "@/lib/site-config";
+import {
+  alcance,
+  locale,
+  localeTexto,
+  PAGINA_ALCANCE,
+  regioesSP,
+  siteConfig,
+} from "@/lib/site-config";
 import {
   breadcrumbSchema,
   buildMetadata,
@@ -14,7 +20,9 @@ import {
   faqSchema,
   medicalWebPageSchema,
 } from "@/lib/seo";
-import { homeFaqs } from "@/lib/content";
+import { formatDatePtBR, homeFaqs } from "@/lib/content";
+import { getDuvida } from "@/lib/duvidas";
+import { treatments } from "@/lib/treatments";
 import { Experience } from "@/components/experience/page";
 import { VisitFAQ, Location, Invite } from "@/components/experience/sections";
 
@@ -59,6 +67,14 @@ const faqs = [
   faqHome("É possível receber um orçamento antes da consulta?"),
   faqHome("A Dra. Ana realiza atendimentos de urgência?"),
 ];
+const leituras = [
+  "como-escolher-um-dentista-particular-em-sao-paulo",
+  "como-funciona-o-atendimento-particular",
+  "por-que-alguns-dentistas-so-atendem-particular",
+]
+  .map((slug) => getDuvida(slug))
+  .filter((d) => d !== undefined)
+  .map((d) => ({ slug: d.conteudo.slug, pergunta: d.conteudo.pergunta }));
 const medicalSchema = medicalWebPageSchema({
   path: PATH,
   name: TITLE,
@@ -67,7 +83,7 @@ const medicalSchema = medicalWebPageSchema({
 });
 export default function DentistaParticularSaoPauloPage() {
   return (
-    <Experience path="/dentista-particular-sao-paulo" title="Dentista em São Paulo">
+    <Experience path="/dentista-particular-sao-paulo" title="Dentista particular em São Paulo">
       <JsonLd
         data={[
           medicalSchema,
@@ -82,23 +98,18 @@ export default function DentistaParticularSaoPauloPage() {
         <div>
           <span className="tag">Atendimento particular</span>
           <h1>
-            Dentista em <em>São Paulo.</em>
+            Dentista particular para pacientes de <em>toda São Paulo.</em>
           </h1>
-          <p>
-            A Dra. Ana atende pacientes de todas as regiões da capital. O consultório de referência
-            fica na {siteConfig.address.neighborhood}, na região da {siteConfig.neighborhood}.
-          </p>
+          <p>{alcance.resumo}</p>
           <div className="actions">
             <a
               className="btn primary"
               target="_blank"
               rel="noopener noreferrer"
-              href={whatsappLink(
-                "Olá, Dra. Ana! Vim pelo site e gostaria de consultar os locais e horários de atendimento em São Paulo.",
-              )}
+              href={whatsappLink(waMessages.cityWide)}
             >
               <Icon name="wa" />
-              Consultar local e horário
+              Agendar pelo WhatsApp
             </a>
             <a className="btn outline" href="#localizacao">
               Como chegar
@@ -109,6 +120,41 @@ export default function DentistaParticularSaoPauloPage() {
           <small className="art-caption">Imagem ilustrativa</small>
           <span aria-hidden="true" className="vignette shot0"></span>
         </div>
+      </section>
+      <section className="pad wrap cols" id="resumo" aria-labelledby="resumo-titulo">
+        <div>
+          <span className="tag">Em resumo</span>
+          <h2 id="resumo-titulo">
+            Como é o <em>atendimento.</em>
+          </h2>
+        </div>
+        <ol className="steps">
+          <li>
+            <h3>Quem atende</h3>
+            <p>
+              {siteConfig.doctorName}, cirurgiã-dentista, {siteConfig.cro}.
+            </p>
+          </li>
+          <li>
+            <h3>Modalidade</h3>
+            <p>Atendimento particular, sem convênios ou planos de saúde.</p>
+          </li>
+          <li>
+            <h3>Onde</h3>
+            <p>
+              No consultório da {locale.ruaNumero}, na {locale.bairro}, região da{" "}
+              {siteConfig.neighborhood}, zona norte. A Dra. Ana {alcance.outrosLocais}. Não há
+              atendimento em domicílio.
+            </p>
+          </li>
+          <li>
+            <h3>Como agendar</h3>
+            <p>
+              Pelo WhatsApp ou telefone {siteConfig.whatsappDisplay}, ou pelo formulário do site. O
+              dia, o horário e o local são combinados com você.
+            </p>
+          </li>
+        </ol>
       </section>
       <section className="pad pastel">
         <div className="wrap cols">
@@ -141,6 +187,42 @@ export default function DentistaParticularSaoPauloPage() {
         </div>
       </section>
       <Location />
+      <div className="wrap relatedwrap">
+        <section className="related" aria-labelledby="regioes-titulo">
+          <h2 id="regioes-titulo">Regiões atendidas</h2>
+          <ul className="list">
+            {regioesSP.map((regiao) => (
+              <li key={regiao}>
+                {regiao} de {locale.cidade}
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section className="related pt-12" aria-labelledby="tratamentos-titulo">
+          <h2 id="tratamentos-titulo">Tratamentos</h2>
+          {treatments.map((t) => (
+            <a key={t.slug} href={`/tratamentos/${t.slug}`}>
+              {t.name}
+              <Icon name="next" />
+            </a>
+          ))}
+        </section>
+        {leituras.length > 0 && (
+          <section className="related pt-12" aria-labelledby="leia-titulo">
+            <h2 id="leia-titulo">Leia também</h2>
+            {leituras.map(({ slug, pergunta }) => (
+              <a key={slug} href={`/duvidas/${slug}`}>
+                {pergunta}
+                <Icon name="next" />
+              </a>
+            ))}
+          </section>
+        )}
+        <p className="fine pt-8">
+          Conteúdo do consultório da {siteConfig.doctorName}, {siteConfig.cro}. Atualizado em{" "}
+          <time dateTime={ATUALIZADA}>{formatDatePtBR(ATUALIZADA)}</time>.
+        </p>
+      </div>
       <VisitFAQ items={faqs} />
       <Invite message={waContextForPath(PATH).message} />
     </Experience>

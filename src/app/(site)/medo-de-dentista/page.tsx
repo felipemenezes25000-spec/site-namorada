@@ -74,9 +74,9 @@ export default function MedoDeDentistaPage() {
       />
       <section className="wrap top split">
         <div>
-          <span className="tag">Medo de dentista</span>
+          <span className="tag">Atendimento acolhedor</span>
           <h1>
-            No seu <em>ritmo.</em>
+            Medo de dentista? <em>No seu ritmo.</em>
           </h1>
           <p>
             Se faz tempo que você não vai ao dentista ou se uma experiência anterior foi difícil,

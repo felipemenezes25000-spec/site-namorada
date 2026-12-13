@@ -149,18 +149,19 @@ export function Opening() {
           <small className="scene-label">Cena ilustrativa</small>
           <div className="chapters">
             <div className="chapter ch0 shown" role="group" aria-label="Destaque 1 de 3">
-              <div className="eyeline">
+              {/* O H1 diz o que a página é (busca e IA); a frase grande segue como destaque visual. */}
+              <h1 className="eyeline">
                 <Icon name="pin" />
-                {siteConfig.neighborhood} &nbsp;·&nbsp; São Paulo
-              </div>
-              <h1 className="display">
+                Dentista particular na {siteConfig.neighborhood}, São Paulo
+              </h1>
+              <div className="display">
                 <span>
                   <b>Antes de tudo,</b>
                 </span>
                 <span>
                   <em>eu te escuto.</em>
                 </span>
-              </h1>
+              </div>
               <p>
                 Sou a <strong>{siteConfig.doctorName}.</strong> Na consulta particular, explico o
                 que precisa de cuidado agora e o que pode esperar.
@@ -184,12 +185,12 @@ export function Opening() {
                   aria-haspopup="dialog"
                   aria-controls="studio"
                   className="film-peek"
-                  data-film="implante"
+                  data-film="espelho"
                   data-mode="video"
                 >
                   <span className="teaser">
                     <img
-                      src="/assets/filmes/implante-separado.webp"
+                      src="/assets/filmes/previa.webp"
                       width="96"
                       height="60"
                       alt=""

@@ -56,4 +56,21 @@ describe("next.config (produção)", () => {
     );
     expect(r).toMatchObject({ destination: "/dentista-particular-sao-paulo", permanent: true });
   });
+
+  it("o implante saiu do site: a página e as dúvidas do assunto redirecionam", async () => {
+    const cfg = await configDeProducao();
+    const lista = (await cfg.redirects()) as { source?: string; destination?: string }[];
+    const destino = (source: string) => lista.find((x) => x.source === source)?.destination;
+    expect(destino("/tratamentos/implante")).toBe("/tratamentos");
+    expect(destino("/duvidas/fumante-pode-colocar-implante")).toBe("/duvidas");
+    expect(destino("/duvidas/fumar-muda-os-cuidados-preventivos-com-a-boca")).toBe(
+      "/tratamentos/prevencao",
+    );
+    expect(destino("/duvidas/o-que-fazer-com-o-espaco-depois-de-extrair-um-dente")).toBe(
+      "/tratamentos/cirurgia-oral",
+    );
+    // nenhuma URL publicada é origem de redirecionamento
+    const { duvidas } = await import("./duvidas");
+    for (const d of duvidas) expect(destino(`/duvidas/${d.conteudo.slug}`)).toBeUndefined();
+  });
 });

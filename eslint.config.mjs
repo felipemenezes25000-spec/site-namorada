@@ -11,7 +11,7 @@ const config = [
     ignores: [
       ".next/**",
       "node_modules/**",
-      "public/assets/implant/three.module.min.js",
+      "public/assets/modelos/three.module.min.js",
       "_arquivo/**",
       "coverage/**",
       "test-results/**",

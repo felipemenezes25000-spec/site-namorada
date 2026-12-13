@@ -5,7 +5,7 @@
 import { WA_LABELS } from "@/components/ui/cta";
 import { Icon } from "@/components/experience/icon";
 import { TreatmentArt } from "@/components/experience/treatment-art";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, alcance, PAGINA_ALCANCE } from "@/lib/site-config";
 import { whatsappLink } from "@/lib/whatsapp";
 import { waMessages, waIntentForMessage } from "@/lib/whatsapp";
 export function Guide() {
@@ -155,7 +155,8 @@ export function Location() {
           </p>
           <p>
             Travessa da Av. Edgar Facó, na Zona Norte de São Paulo. Atendimento particular com hora
-            marcada.
+            marcada. A Dra. Ana {alcance.frase}: quem mora longe pode ser atendido em um consultório
+            mais perto. <a href={PAGINA_ALCANCE}>Veja como funciona</a>.
           </p>
           <div className="actions">
             <a
@@ -271,93 +272,6 @@ export function Visit({ dedicated = false }: { dedicated?: boolean }) {
           <Icon name="calendar" />
           {dedicated ? "Solicitar horário" : "Prepare sua primeira consulta"}
         </a>
-      </div>
-    </section>
-  );
-}
-export function Implant() {
-  return (
-    <section className="modelview" id="implante">
-      <div className="wrap modelgrid">
-        <div className="modeltitle">
-          <span className="tag">Implante dentário</span>
-          <h2>
-            Um implante <em>por dentro.</em>
-          </h2>
-        </div>
-        <div className="exhibit">
-          <div className="aura" aria-hidden="true"></div>
-          <div className="modelFallback">
-            <img
-              width="744"
-              height="744"
-              loading="lazy"
-              alt="Modelo de implante"
-              src="/assets/implant/0.webp"
-            />
-          </div>
-          <div
-            className="modelstage"
-            role="group"
-            aria-label="Modelo ilustrativo das partes do implante"
-          ></div>
-          <div className="modelhint">
-            <Icon name="rotate" />
-            <span>Arraste para girar</span>
-          </div>
-        </div>
-        <div className="parts">
-          <div className="partlist" role="group" aria-label="Explorar as partes do implante">
-            <button className="part" aria-pressed="true" data-part="0">
-              Visão geral
-            </button>
-            <button className="part" aria-pressed="false" data-part="1">
-              Coroa
-            </button>
-            <button className="part" aria-pressed="false" data-part="2">
-              Pilar
-            </button>
-            <button className="part" aria-pressed="false" data-part="3">
-              Implante
-            </button>
-          </div>
-          <div className="partcopy" aria-live="polite">
-            <p>
-              O implante substitui a raiz do dente perdido. Sobre ele, um conector sustenta a coroa
-              que aparece no sorriso.
-            </p>
-            <p hidden>
-              É a parte visível. O formato e a tonalidade são planejados para combinar com os dentes
-              vizinhos e com a mordida.
-            </p>
-            <p hidden>
-              Essa peça conecta a coroa ao implante. O tipo e a posição do pilar dependem do
-              planejamento de cada caso.
-            </p>
-            <p hidden>
-              A peça de titânio é instalada no osso. O tempo até receber a coroa varia conforme a
-              cicatrização e a avaliação da dentista.
-            </p>
-          </div>
-          <div className="implant-actions">
-            <a className="btn primary" href="/agendamento#interesse=implante">
-              <Icon name="calendar" />
-              Agendar avaliação
-            </a>
-            <button
-              type="button"
-              aria-haspopup="dialog"
-              aria-controls="studio"
-              className="film-link"
-              data-film="implante"
-              data-mode="video"
-            >
-              <Icon name="play" />
-              <span>Ver montagem</span>
-            </button>
-          </div>
-          <small>Ilustração educativa. A indicação depende de avaliação individual.</small>
-        </div>
       </div>
     </section>
   );

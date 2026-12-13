@@ -94,3 +94,31 @@ A Dra. Ana informou que, além do consultório da Vila Bruna, atende em consult�
 - Nenhum endereço de outro consultório é publicado (variam); o único endereço fixo continua o da Vila Bruna.
 - A dúvida FAQ-318 dizia o contrário e saiu do ar com redirecionamento 308 para a página nova; a versão corrigida aguarda aprovação (registro em `visibilidade-sp-2026-12/registro_aprovacao_2026-12-12.md`).
 - Teste novo garante que os textos públicos de alcance não citam aluguel, sala reservada nem domicílio como serviço.
+
+## 8. Migração da experiência (8b2ae29) e retirada do implante
+
+Comparação feita no mesmo computador, com `next build` + `next start` de cada versão e a mesma auditoria das URLs do sitemap: **antes** = a9a7f6f, **migração** = 8b2ae29 e **final** = esta correção.
+
+| Medida                                   | Antes                                                  | Migração                                   | Final                                              |
+| ---------------------------------------- | ------------------------------------------------------ | ------------------------------------------ | -------------------------------------------------- |
+| URLs no sitemap, todas 200               | 174                                                    | 174                                        | 163 (implante fora)                                |
+| Títulos/descrições duplicados, canonical | 0 / 0 / ok                                             | 0 / 0 / ok                                 | 0 / 0 / ok                                         |
+| H1 da home                               | com "dentista particular"                              | "Antes de tudo, eu te escuto."             | "Dentista particular na Freguesia do Ó, São Paulo" |
+| H1 de /dentista-particular-sao-paulo     | "Dentista particular para pacientes de toda São Paulo" | "Dentista em São Paulo."                   | igual ao antes                                     |
+| Palavras nessa página                    | 1.159                                                  | 513                                        | 763                                                |
+| Tipos de JSON-LD                         | 7                                                      | 10 (+Article, CollectionPage, VideoObject) | 10                                                 |
+| CTAs no conteúdo (média por página)      | 5,1                                                    | 2,3                                        | 2,3                                                |
+| Palavras no conteúdo (média)             | 483                                                    | 411                                        | 411                                                |
+| Lighthouse celular, home (a11y/BP/SEO)   | 100/100/100                                            | 96/100/100                                 | 96/100/100 (\*)                                    |
+| LCP celular (4G, CPU 4x), CLS            | 1,03 s, 0                                              | 0,96 s, 0                                  | —                                                  |
+| CSS da home (sem compressão)             | 119 kB                                                 | 298 kB                                     | 298 kB                                             |
+
+(\*) A falha que resta é de contraste em títulos durante a animação de entrada (o título começa claro e escurece ao aparecer); o Lighthouse fotografa no meio da animação. A outra falha da migração (nome acessível dos cartões de tratamento) foi corrigida.
+
+O que a migração preservou: título, descrição, canonical, sitemap, robots, `llms.txt` (idêntico), FAQPage, BreadcrumbList, MedicalWebPage, Dentist e Person. O que ela piorou: H1 sem palavra-chave na home e em páginas de apoio, a página de alcance encolhida, menos CTAs dentro do conteúdo e menos texto em tratamentos (-13%), dúvidas (-14%), medo de dentista, primeira consulta, sobre, valores, urgência e contato.
+
+Corrigido aqui: H1 da home (a linha de destaque virou o H1; a frase grande continua igual), H1 de /medo-de-dentista, a página /dentista-particular-sao-paulo (H1, resumo citável, regiões, tratamentos, leituras e data de atualização), "consultório de referência" (termo vetado) trocado, os `aria-label` dos cartões que escondiam o subtítulo visível e a frase de alcance no bloco de localização (home, contato, sobre, tratamentos e alcance).
+
+Implante: a Dra. Ana informou em 13/12/2026 que não faz o tratamento completo. Detalhes e redirecionamentos no registro de aprovação (seção "Correção de 13/12/2026: implante fora do site").
+
+Fica para depois: devolver texto e CTAs às páginas de apoio que encolheram, sem desmontar o visual novo, e reduzir o CSS (há regras do bloco 3D do implante que ficaram sem uso).

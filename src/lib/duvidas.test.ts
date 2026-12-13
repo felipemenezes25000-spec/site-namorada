@@ -36,9 +36,19 @@ function entrada(over: Partial<DuvidaPublicada> = {}): DuvidaPublicada {
 }
 
 describe("duvidas-publicadas.json", () => {
-  it("o arquivo do repositório é válido (152 páginas aprovadas; a FAQ-318 voltou à revisão)", () => {
-    expect(duvidas).toHaveLength(152);
-    expect(duvidas.some((d) => d.id === "FAQ-318")).toBe(false);
+  it("o arquivo do repositório é válido (142 páginas; FAQ-318, FAQ-119, FAQ-161 e implante fora do ar)", () => {
+    expect(duvidas).toHaveLength(142);
+    const fora = [
+      "FAQ-318",
+      "FAQ-119",
+      "FAQ-161",
+      ...Array.from({ length: 8 }, (_, i) => `FAQ-${165 + i}`),
+    ];
+    expect(duvidas.some((d) => fora.includes(d.id))).toBe(false);
+    expect(duvidas.some((d) => d.tratamento === "implante")).toBe(false);
+    expect(duvidas.some((d) => d.conteudo.destino_url.startsWith("/tratamentos/implante"))).toBe(
+      false,
+    );
   });
 
   it("aceita entrada aprovada e íntegra", () => {

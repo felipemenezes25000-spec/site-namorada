@@ -5,7 +5,6 @@ import { grupoDe, grupoId, type DuvidaPublicada } from "@/lib/duvidas";
 export const filmes = {
   espelho: "Espelho de exame",
   cor: "Escala de cores",
-  implante: "Partes do implante",
 };
 
 export function midiaDoGuia(d: DuvidaPublicada) {

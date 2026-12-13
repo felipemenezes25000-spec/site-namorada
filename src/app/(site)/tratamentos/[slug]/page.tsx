@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/experience/icon";
 import { Experience, Trail } from "@/components/experience/page";
-import { Implant, Invite, VisitFAQ } from "@/components/experience/sections";
+import { Invite, VisitFAQ } from "@/components/experience/sections";
 import {
   TreatmentArt,
   treatmentImage,
@@ -319,18 +319,13 @@ export default async function TreatmentPage({ params }: { params: Params }) {
             <Items items={t.forWhom} />
           </section>
         </div>
-        {slug === "implante" && <Implant />}
         {(t.duration || t.sessions) && (
           <section id="antes-de-agendar" className="timing wrap">
             <div>
               <h2>
                 Para se <em>organizar</em>
               </h2>
-              <p>
-                {slug === "implante"
-                  ? "O prazo depende da cicatrização. Na avaliação, confirme quem realiza cada etapa e onde ela será feita."
-                  : "São estimativas. O exame e o plano individual definem o tempo necessário."}
-              </p>
+              <p>São estimativas. O exame e o plano individual definem o tempo necessário.</p>
             </div>
             <dl>
               {t.duration && (

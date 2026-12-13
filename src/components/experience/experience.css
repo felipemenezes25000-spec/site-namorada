@@ -3005,6 +3005,11 @@ body:has(.experience dialog[open]) {
   color: #f7ddae;
   margin-bottom: clamp(1.25rem, 1.82vw, 2rem);
 }
+/* Na abertura da home, a linha de destaque é o H1: mantém a fonte do texto, não a dos títulos. */
+.experience h1.eyeline:where(:not([data-native], [data-native] *, #lead-form, #lead-form *)) {
+  font-family: inherit;
+  text-wrap: pretty;
+}
 .experience .eyeline .icon:where(:not([data-native], [data-native] *, #lead-form, #lead-form *)) {
   width: 18px;
   height: 19px;
