@@ -285,8 +285,19 @@
 .relLink:focus-visible {
   outline-offset: 3px;
 }
+/* toque: o cartão responde quando o dedo encosta */
+.relLink:active {
+  border-color: var(--ouro);
+  transform: scale(0.985);
+  transition-duration: var(--d-toque);
+}
 .todos {
   margin: var(--s-5) 0 0;
+}
+.todos a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 .rodape {
   margin-top: var(--s-7);

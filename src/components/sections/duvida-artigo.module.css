@@ -70,3 +70,13 @@
 .relacionadas li {
   line-height: 1.5;
 }
+/* cada link é um alvo de toque de 44px */
+.relacionadas a,
+.fontes a {
+  display: inline-block;
+  padding-block: 0.55rem;
+}
+.relacionadas ul,
+.fontes ul {
+  gap: 0;
+}

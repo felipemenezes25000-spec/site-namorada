@@ -15,10 +15,17 @@ import { RouteAgendarCTA, RouteWhatsAppCTA, useWaRoute } from "./route-ctas";
  * Some enquanto um elemento `[data-hide-floating]` está na tela (o fecho da página, o rodapé e o
  * botão de WhatsApp da abertura): lá já existe o mesmo botão, e dois iguais na mesma tela só atrapalham.
  */
+/** Campo que abre o teclado do celular (caixas de marcar e opções não abrem). */
+const CAMPO_DE_TEXTO =
+  "input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=submit]):not([type=button]), textarea, select, [contenteditable=true]";
+
 export function MobileActionBar() {
   const pathname = usePathname();
   const urgencia = useWaRoute().kind === "urgency";
   const [hidden, setHidden] = useState(false);
+  // Com o teclado aberto, a barra fixa flutuaria sobre o campo que a pessoa está preenchendo:
+  // ela sai enquanto há um campo de texto com foco e volta quando o foco sai dele.
+  const [digitando, setDigitando] = useState(false);
 
   useEffect(() => {
     const inView = new Set<Element>();
@@ -33,8 +40,29 @@ export function MobileActionBar() {
     return () => io.disconnect();
   }, [pathname]);
 
+  useEffect(() => {
+    const ehCampo = (t: EventTarget | null) => t instanceof Element && t.matches(CAMPO_DE_TEXTO);
+    const entrou = (e: FocusEvent) => {
+      if (ehCampo(e.target)) setDigitando(true);
+    };
+    // foco que passa de um campo para outro (botão "próximo" do teclado) não mostra a barra no meio
+    const saiu = (e: FocusEvent) => {
+      if (ehCampo(e.target) && !ehCampo(e.relatedTarget)) setDigitando(false);
+    };
+    document.addEventListener("focusin", entrou);
+    document.addEventListener("focusout", saiu);
+    return () => {
+      document.removeEventListener("focusin", entrou);
+      document.removeEventListener("focusout", saiu);
+    };
+  }, []);
+
   return (
-    <nav aria-label="Ações rápidas" className="abar" data-hidden={hidden ? "" : undefined}>
+    <nav
+      aria-label="Ações rápidas"
+      className="abar"
+      data-hidden={hidden || digitando ? "" : undefined}
+    >
       <RouteWhatsAppCTA location="mobile_bar" compactLabel="WhatsApp" className="btn-fixo" />
       {urgencia ? (
         <PhoneCTA location="mobile_bar" label={CTA_LIGAR} className="shrink-0" />

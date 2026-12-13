@@ -68,6 +68,9 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  // Android: o teclado encolhe a área da página (como no iPhone), então o campo com foco continua à
+  // vista acima do teclado. A barra fixa sai enquanto há campo com foco (mobile-action-bar.tsx).
+  interactiveWidget: "resizes-content",
   colorScheme: "light",
 };
 

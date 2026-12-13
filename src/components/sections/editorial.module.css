@@ -524,10 +524,17 @@
     border-color var(--d-base) var(--ease-toque),
     box-shadow var(--d-base) var(--ease-toque);
 }
-.areaLineItem:hover,
-.areaLineItem:focus-within {
+.areaLineItem:focus-within,
+.areaLineItem:active {
   border-color: var(--ouro);
   box-shadow: var(--sombra-suave);
+}
+/* hover só com mouse: no toque ele "gruda" depois do toque */
+@media (hover: hover) and (pointer: fine) {
+  .areaLineItem:hover {
+    border-color: var(--ouro);
+    box-shadow: var(--sombra-suave);
+  }
 }
 .areaLineLink {
   display: flex;

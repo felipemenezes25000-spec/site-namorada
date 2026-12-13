@@ -1112,9 +1112,18 @@
     font-size: 1.125rem;
   }
   .idx-link[aria-current="true"],
-  .idx-link:hover,
   .idx-link:focus-visible {
     color: var(--head);
+  }
+  /* hover só com mouse: no toque o :hover "gruda" depois do toque */
+  @media (hover: hover) and (pointer: fine) {
+    .idx-link:hover {
+      color: var(--head);
+    }
+  }
+  /* toque: resposta no instante em que o dedo encosta, não ao soltar */
+  .idx-link:active .idx-t {
+    color: var(--accent);
   }
   .idx-link .idx-t {
     transition: color var(--d-toque) var(--ease-toque);
@@ -1241,9 +1250,34 @@
   .faq-item[open] > .faq-q svg {
     transform: rotate(45deg);
   }
+  .faq-q:active {
+    color: var(--accent);
+  }
   .faq-a {
     max-width: 34rem;
     padding-bottom: 22px;
+  }
+  /* A resposta abre e fecha deslizando (só onde o navegador anima até "auto"; nos outros, o
+     <details> abre na hora, como antes). A busca da página continua abrindo o item sozinha. */
+  @supports (interpolate-size: allow-keywords) {
+    .faq-item {
+      interpolate-size: allow-keywords;
+    }
+    .faq-item::details-content {
+      block-size: 0;
+      overflow-y: clip;
+      transition:
+        block-size var(--d-base) var(--ease-toque),
+        content-visibility var(--d-base) allow-discrete;
+    }
+    .faq-item[open]::details-content {
+      block-size: auto;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .faq-item::details-content {
+      transition: none;
+    }
   }
 
   /* -------------------------- Prose (páginas de texto) -------------------------- */
@@ -1703,6 +1737,9 @@
     .sheet-link {
       min-height: 56px;
     }
+  }
+  .sheet-link:active .display {
+    color: var(--accent);
   }
   .sheet-link[aria-current="page"] .display {
     text-decoration: underline;

@@ -82,6 +82,12 @@
 .cardLink:focus-visible {
   outline-offset: 3px;
 }
+/* toque: o cartão responde quando o dedo encosta */
+.cardLink:active {
+  border-color: var(--ouro);
+  transform: scale(0.985);
+  transition-duration: var(--d-toque);
+}
 
 /* ---- por onde começar ---- */
 .caminhos {

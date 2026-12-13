@@ -73,6 +73,38 @@
 .cardLink:focus-visible {
   outline-offset: 3px;
 }
+/* toque: o cartão responde quando o dedo encosta */
+.cardLink:active {
+  border-color: var(--ouro);
+  transform: scale(0.985);
+  transition-duration: var(--d-toque);
+}
+
+/* Celular: os três destaques viram um trilho que desliza para o lado, com encaixe por cartão e a
+   ponta do próximo à vista (convite para deslizar). A página fica ~600px mais curta. O trilho vai
+   até a borda da tela e o primeiro cartão continua alinhado ao texto (padding = margem da página).
+   Rolagem nativa: a física do navegador, sem JavaScript; o foco por teclado rola o trilho sozinho. */
+@media (max-width: 759px) {
+  .cards {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(84%, 22rem);
+    gap: var(--s-3);
+    margin-inline: calc(var(--pad) * -1);
+    padding: var(--s-1) var(--pad) var(--s-2);
+    scroll-padding-inline: var(--pad);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .cards::-webkit-scrollbar {
+    display: none;
+  }
+  .card {
+    scroll-snap-align: start;
+  }
+}
 
 /* ---- lista compacta ---- */
 .listBlock {
@@ -136,8 +168,16 @@
     transform: translateX(3px);
   }
 }
+.row:active .rowName {
+  color: var(--accent);
+}
 .all {
   margin: var(--s-4) 0 0;
+}
+.all a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 /* ---- por onde começar ---- */
