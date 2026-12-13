@@ -9,6 +9,8 @@ import {
 import { locale, localeTexto } from "@/lib/site-config";
 import { respostas } from "@/lib/content";
 import { waMessages } from "@/lib/whatsapp";
+import { comFaqsAprovadas } from "@/lib/faqs-aprovadas";
+import { linksDuvidas } from "@/lib/duvidas";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
@@ -114,6 +116,9 @@ const faqs = [
  * procurar o consultório e quando ligar 192) · osso (o que fazer) · noite (como funciona) · osso (faixa
  * de ação) · papel (dúvidas) · osso (autoria).
  */
+/** Perguntas da página + respostas aprovadas pela Dra. Ana que não repetem nenhuma (faqs-aprovadas.ts). */
+const todasFaqs = comFaqsAprovadas(PATH, faqs);
+
 export default function UrgenciaOdontologicaPage() {
   return (
     <>
@@ -124,7 +129,7 @@ export default function UrgenciaOdontologicaPage() {
             name: TITLE,
             description: `Orientação e atendimento de urgência odontológica com a Dra. Ana Beatriz, na ${localeTexto("bairroRegiaoCidade")}.`,
           }),
-          faqSchema(exclusiveFaqs(faqs)),
+          faqSchema(exclusiveFaqs(todasFaqs)),
           breadcrumbSchema([
             { name: "Início", path: "/" },
             { name: "Urgência odontológica", path: PATH },
@@ -219,7 +224,8 @@ export default function UrgenciaOdontologicaPage() {
       />
 
       <FAQSection
-        items={faqs}
+        items={todasFaqs}
+        duvidas={linksDuvidas({ clusters: ["urgencia"] }, "Mais dúvidas sobre urgência")}
         tone="papel"
         eyebrow="Dúvidas sobre urgência"
         title="Perguntas frequentes"

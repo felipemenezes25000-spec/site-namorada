@@ -35,6 +35,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(PRIVACY_POLICY_VERSION),
     },
     { url: absoluteUrl("/termos-de-uso"), lastModified: new Date(TERMS_VERSION) },
+    { url: absoluteUrl("/politica-editorial"), lastModified: new Date("2026-12-12") },
   ];
 
   const treatmentRoutes: MetadataRoute.Sitemap = treatmentSlugs.map((slug) => ({

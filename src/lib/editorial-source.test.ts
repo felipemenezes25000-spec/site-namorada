@@ -71,13 +71,13 @@ describe("linha de FAQ para rascunho", () => {
     expect(aviso.content.afirmacoes_a_confirmar).toBe("Texto a revisar clinicamente");
   });
 
-  it("o CSV do repositório entra inteiro na central: 150 páginas publicadas e 166 aprovadas", async () => {
+  it("o CSV do repositório entra inteiro na central: 153 páginas publicadas e 166 aprovadas", async () => {
     const { seeds, errors } = await loadFaqSeeds();
     expect(errors).toEqual([]);
     expect(seeds.length).toBeGreaterThanOrEqual(300);
     const paginas = seeds.filter((s) => s.item.kind === "pagina_duvida");
-    expect(paginas).toHaveLength(150);
-    expect(new Set(paginas.map((s) => s.item.slug)).size).toBe(150);
+    expect(paginas).toHaveLength(153);
+    expect(new Set(paginas.map((s) => s.item.slug)).size).toBe(153);
     expect(paginas.every((s) => s.item.status === "PUBLISHED" && s.published_url)).toBe(true);
     const faqs = seeds.filter((s) => s.item.kind === "faq");
     expect(faqs.every((s) => s.item.status === "APPROVED_TO_PUBLISH")).toBe(true);
@@ -94,7 +94,7 @@ describe("linha de FAQ para rascunho", () => {
   it("cada página publicada tem o mesmo texto (hash) do rascunho que entra na central", async () => {
     const { seeds } = await loadFaqSeeds();
     const porId = new Map(seeds.map((x) => [x.item.external_id, x]));
-    expect(duvidas.length).toBe(150);
+    expect(duvidas.length).toBe(153);
     for (const d of duvidas) {
       const seed = porId.get(d.id);
       expect(seed?.item.status).toBe("PUBLISHED");

@@ -74,6 +74,11 @@ function build(): string {
     ),
     link("Contato", "/contato", "endereço, mapa e canais de contato."),
     link(
+      "Política editorial",
+      "/politica-editorial",
+      "quem escreve, quem revisa e como os textos são atualizados.",
+    ),
+    link(
       "Política de privacidade",
       "/politica-de-privacidade",
       "que dados o site recebe, para que servem e os direitos do titular (LGPD).",

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { buildMetadata, faqSchema } from "@/lib/seo";
 import { homeFaqs } from "@/lib/content";
+import { linksDuvidas } from "@/lib/duvidas";
 import { locale, localeTexto } from "@/lib/site-config";
 import { JsonLd } from "@/components/seo/json-ld";
 import { HomeHero } from "@/components/home/home-hero";
@@ -37,7 +38,14 @@ export default function HomePage() {
       <HomeAcolhimento />
       <HomePassos />
       <HomeLocal />
-      <FAQSection items={homeFaqs} tone="osso" />
+      <FAQSection
+        items={homeFaqs}
+        tone="osso"
+        duvidas={linksDuvidas(
+          { clusters: ["descoberta_municipal", "primeira_consulta"] },
+          "Mais dúvidas respondidas",
+        )}
+      />
       <CTASection tone="verde" />
     </>
   );

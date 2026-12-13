@@ -141,9 +141,23 @@ describe("fluxo completo", () => {
     expect(
       applyAction(i, { type: "mark_published", url: "http://outro.site/x" }, "equipe", HASH),
     ).toEqual({ ok: false, error: "invalid_url" });
+    expect(
+      applyAction(
+        i,
+        {
+          type: "mark_published",
+          url: "https://www.draanabeatrizodonto.com.br/duvidas/outro-slug",
+        },
+        "equipe",
+        HASH,
+      ),
+    ).toEqual({ ok: false, error: "invalid_url" });
     i = aplicar(
       i,
-      { type: "mark_published", url: "https://www.draanabeatrizodonto.com.br/duvidas/x" },
+      {
+        type: "mark_published",
+        url: "https://www.draanabeatrizodonto.com.br/duvidas/clareamento-deixa-dentes-sensiveis",
+      },
       "equipe",
       HASH,
     );

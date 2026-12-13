@@ -60,6 +60,8 @@ export function countBy(rows: Row[], key: string): [string, number][] {
 }
 
 const sim = (v: string | undefined) => (v ?? "").trim().toLowerCase() === "sim";
+/** Campo factual_errors sem erro: vazio, "nenhum", "não", "n/a" ou "-". */
+const SEM_ERRO = /^(|nenhum|nenhuma|n[aã]o|n\/a|-)$/i;
 const STALE_DAYS = 45;
 
 /**
@@ -154,7 +156,7 @@ export function aiMetrics(
       "Precisão da entidade (quando citada)",
       comMencao.filter((r) =>
         ["entity_name_ok", "entity_cro_ok", "entity_address_ok", "entity_services_ok"].every(
-          (k) => !r[k] || sim(r[k]) || r[k] === "n/a",
+          (k) => sim(r[k]) || r[k] === "n/a",
         ),
       ).length,
       comMencao.length,
@@ -162,7 +164,7 @@ export function aiMetrics(
     m(
       "hallucination_rate",
       "Erro factual relevante (quando citada)",
-      comMencao.filter((r) => (r.factual_errors ?? "").trim() !== "").length,
+      comMencao.filter((r) => !SEM_ERRO.test((r.factual_errors ?? "").trim())).length,
       comMencao.length,
     ),
     m(

@@ -258,44 +258,50 @@ export async function listPublishable(): Promise<
 > {
   if (editorialSource() !== "db") return [];
   const supabase = getAdminSupabase();
-  if (!supabase) return [];
-  const candidatos = (await allItems()).filter(
+  if (!supabase) throw new Error("no_db");
+  const { data: itens, error } = await supabase
+    .from("editorial_items")
+    .select("*")
+    .eq("kind", "pagina_duvida")
+    .limit(5000);
+  // Erro de leitura NUNCA vira lista vazia: um JSON vazio derrubaria todas as páginas no ar.
+  if (error) throw new Error(`editorial_items: ${error.code ?? "erro"}`);
+  const candidatos = ((itens as EditorialItem[]) ?? []).filter(
     (i) =>
-      i.kind === "pagina_duvida" &&
-      !i.closed_status &&
-      (i.status === "APPROVED_TO_PUBLISH" ||
-        i.status === "PUBLISHED" ||
-        i.published_version !== null),
+      // Versão atual liberada (e não fechada) ou uma versão já publicada: rejeitar ou arquivar uma
+      // versão NOVA não tira do ar a que já está publicada.
+      (!i.closed_status && (i.status === "APPROVED_TO_PUBLISH" || i.status === "PUBLISHED")) ||
+      i.published_version !== null,
   );
-  if (!candidatos.length) return [];
-  const ids = candidatos.map((i) => i.id);
-  const [versoes, eventos] = await Promise.all([
-    supabase.from("editorial_versions").select("*").in("item_id", ids),
-    supabase
-      .from("editorial_events")
-      .select("*")
-      .in("item_id", ids)
-      .in("action", ["approve_clinical", "approve_editorial"])
-      .order("created_at"),
-  ]);
-  if (versoes.error || eventos.error) {
-    console.error("[editorial] publishable error");
-    return [];
+  const versoes: EditorialVersion[] = [];
+  const eventos: EditorialEvent[] = [];
+  for (let k = 0; k < candidatos.length; k += 100) {
+    const ids = candidatos.slice(k, k + 100).map((i) => i.id);
+    const [v, e] = await Promise.all([
+      supabase.from("editorial_versions").select("*").in("item_id", ids).limit(5000),
+      supabase
+        .from("editorial_events")
+        .select("*")
+        .in("item_id", ids)
+        .in("action", ["approve_clinical", "approve_editorial"])
+        .order("created_at")
+        .limit(5000),
+    ]);
+    if (v.error || e.error) throw new Error("editorial_versions/events: erro de leitura");
+    versoes.push(...((v.data as EditorialVersion[]) ?? []));
+    eventos.push(...((e.data as EditorialEvent[]) ?? []));
   }
   const out: { item: EditorialItem; version: EditorialVersion; events: EditorialEvent[] }[] = [];
   for (const item of candidatos) {
-    const liberadaAgora = item.status === "APPROVED_TO_PUBLISH" || item.status === "PUBLISHED";
+    const liberadaAgora =
+      !item.closed_status && (item.status === "APPROVED_TO_PUBLISH" || item.status === "PUBLISHED");
     const alvo = liberadaAgora ? item.current_version : item.published_version;
-    const version = (versoes.data as EditorialVersion[]).find(
-      (v) => v.item_id === item.id && v.version === alvo,
-    );
+    const version = versoes.find((v) => v.item_id === item.id && v.version === alvo);
     if (!version) continue;
     out.push({
       item,
       version,
-      events: (eventos.data as EditorialEvent[]).filter(
-        (e) => e.item_id === item.id && e.version === alvo,
-      ),
+      events: eventos.filter((e) => e.item_id === item.id && e.version === alvo),
     });
   }
   return out;
@@ -345,6 +351,7 @@ export async function commitTransition(
   const { error } = await supabase.rpc("editorial_commit", {
     p_item_id: item.id,
     p_expected_version: item.current_version,
+    p_expected_updated_at: item.updated_at,
     p_patch: patch,
     p_version: t.newVersion
       ? {

@@ -43,7 +43,9 @@ export function parseCsv(text: string): Record<string, string>[] {
 }
 
 function cell(value: unknown): string {
-  const s = value === null || value === undefined ? "" : String(value);
+  let s = value === null || value === undefined ? "" : String(value);
+  // Planilhas executam células que começam com = + - @: o apóstrofo as mantém como texto.
+  if (/^[=+\-@]/.test(s)) s = `'${s}`;
   return /[;"\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 

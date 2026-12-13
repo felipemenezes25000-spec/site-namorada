@@ -4,6 +4,8 @@ import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { FAQ } from "@/components/ui/faq";
 import { WhatsAppCTA } from "@/components/ui/cta";
+import type { LinksDuvidas } from "@/lib/duvidas";
+import { DuvidasLinks } from "./duvidas-links";
 import styles from "./editorial.module.css";
 
 /** Perguntas abertas à vista; as outras ficam em "Ver todas" (mesma lista vai ao JSON-LD). */
@@ -26,6 +28,7 @@ export function FAQSection({
   title = "Perguntas que ouvimos com frequência",
   description = "Não achou a sua dúvida? Pergunte pelo WhatsApp.",
   whatsappMessage = waMessages.questions,
+  duvidas,
 }: {
   items: { q: string; a: string }[];
   id?: string;
@@ -34,6 +37,8 @@ export function FAQSection({
   title?: string;
   description?: string;
   whatsappMessage?: string;
+  /** Links para as páginas /duvidas do mesmo assunto (só as publicadas). */
+  duvidas?: LinksDuvidas;
 }) {
   return (
     <Section tone={tone} id={id} aria-labelledby={`${id}-titulo`} className={styles.secM}>
@@ -63,6 +68,7 @@ export function FAQSection({
                 <FAQ items={items.slice(FAQ_VISIVEIS)} />
               </details>
             )}
+            {duvidas ? <DuvidasLinks {...duvidas} /> : null}
           </div>
         </div>
       </Container>

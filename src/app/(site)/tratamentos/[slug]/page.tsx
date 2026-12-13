@@ -10,6 +10,8 @@ import {
 } from "@/lib/seo";
 import { waMessages } from "@/lib/whatsapp";
 import { locale } from "@/lib/site-config";
+import { comFaqsAprovadas } from "@/lib/faqs-aprovadas";
+import { linksDuvidas } from "@/lib/duvidas";
 import { JsonLd } from "@/components/seo/json-ld";
 import type { SectionTone } from "@/components/ui/section";
 import { PageHero } from "@/components/sections/page-hero";
@@ -89,13 +91,16 @@ export default async function TreatmentPage({ params }: { params: Params }) {
     },
   });
 
+  // Perguntas do tratamento + respostas aprovadas pela Dra. Ana que não repetem nenhuma.
+  const faqs = comFaqsAprovadas(`/tratamentos/${t.slug}`, t.faqs, 3);
+
   return (
     <>
       <JsonLd
         data={[
           medicalSchema,
           // a lista visível vai inteira ao <FAQSection>; o JSON-LD leva só as perguntas que não estão na home
-          faqSchema(exclusiveFaqs(t.faqs)),
+          faqSchema(exclusiveFaqs(faqs)),
           breadcrumbSchema([
             { name: "Início", path: "/" },
             { name: "Tratamentos", path: "/tratamentos" },
@@ -150,7 +155,8 @@ export default async function TreatmentPage({ params }: { params: Params }) {
       <FAQSection
         id="duvidas"
         tone={proximo()}
-        items={t.faqs}
+        items={faqs}
+        duvidas={linksDuvidas({ tratamento: t.slug }, `Mais dúvidas sobre ${t.name.toLowerCase()}`)}
         eyebrow="Dúvidas sobre o tratamento"
         title={`Perguntas sobre ${t.name.toLowerCase()}`}
         whatsappMessage={message}

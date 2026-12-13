@@ -9,6 +9,8 @@ import {
 } from "@/lib/seo";
 import { respostas } from "@/lib/content";
 import { waMessages } from "@/lib/whatsapp";
+import { comFaqsAprovadas } from "@/lib/faqs-aprovadas";
+import { linksDuvidas } from "@/lib/duvidas";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
@@ -105,13 +107,16 @@ const medicalSchema = medicalWebPageSchema({
  * antes de agendar, em cartões) · papel (sem pressa, com links para tratamentos e contato) · osso
  * (dúvidas) · papel (fecho com waMessages.firstVisit) · osso (autoria).
  */
+/** Perguntas da página + respostas aprovadas pela Dra. Ana que não repetem nenhuma (faqs-aprovadas.ts). */
+const todasFaqs = comFaqsAprovadas(PATH, faqs);
+
 export default function PrimeiraConsultaPage() {
   return (
     <>
       <JsonLd
         data={[
           medicalSchema,
-          faqSchema(exclusiveFaqs(faqs)),
+          faqSchema(exclusiveFaqs(todasFaqs)),
           breadcrumbSchema([
             { name: "Início", path: "/" },
             { name: "Primeira consulta", path: PATH },
@@ -205,7 +210,11 @@ export default function PrimeiraConsultaPage() {
       </ApoioDeclaracao>
 
       <FAQSection
-        items={faqs}
+        items={todasFaqs}
+        duvidas={linksDuvidas(
+          { clusters: ["primeira_consulta"] },
+          "Mais dúvidas sobre a primeira consulta",
+        )}
         tone="osso"
         eyebrow="Dúvidas sobre a primeira consulta"
         title="Perguntas frequentes"

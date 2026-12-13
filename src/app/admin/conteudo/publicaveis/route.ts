@@ -1,7 +1,7 @@
 import { currentRole } from "@/lib/admin-auth";
 import { dataSP } from "@/lib/utils";
 import { listPublishable } from "@/lib/editorial-store";
-import { validateDuvidas, type DuvidaPublicada, type Revisao } from "@/lib/duvidas";
+import { duvidas, validateDuvidas, type DuvidaPublicada, type Revisao } from "@/lib/duvidas";
 import type { EditorialEvent } from "@/lib/editorial";
 
 /**
@@ -28,16 +28,24 @@ export async function GET(): Promise<Response> {
       headers: { "Cache-Control": "no-store" },
     });
 
+  let publicaveis: Awaited<ReturnType<typeof listPublishable>>;
+  try {
+    publicaveis = await listPublishable();
+  } catch (e) {
+    console.error("[editorial] publicaveis:", (e as Error).message);
+    return texto(500, "Não foi possível ler o banco. Nada foi exportado; tente de novo.");
+  }
+
   const lista: DuvidaPublicada[] = [];
   const ignoradas: string[] = [];
-  for (const { item, version, events } of await listPublishable()) {
+  for (const { item, version, events } of publicaveis) {
     const editorial = revisao(events, "approve_editorial");
     const clinica = revisao(events, "approve_clinical");
     if (!editorial || (item.requires_clinical && !clinica)) {
-      ignoradas.push(item.external_id);
+      ignoradas.push(`${item.external_id} (sem aprovação registrada)`);
       continue;
     }
-    lista.push({
+    const entrada: DuvidaPublicada = {
       id: item.external_id,
       versao: version.version,
       hash: version.content_hash,
@@ -47,24 +55,40 @@ export async function GET(): Promise<Response> {
       revisao_clinica: clinica,
       revisao_editorial: editorial,
       conteudo: version.content,
-    });
+    };
+    // A mesma validação do build, item a item: um texto inválido fica de fora sem travar os outros.
+    try {
+      validateDuvidas([entrada]);
+      lista.push(entrada);
+    } catch (e) {
+      ignoradas.push(
+        `${item.external_id} (${(e as Error).message.split("\n").slice(1).join(" ").trim()})`,
+      );
+    }
   }
   lista.sort((a, b) => a.id.localeCompare(b.id));
-  // A mesma validação do build: o arquivo baixado já sai conferido.
   try {
-    validateDuvidas(lista);
+    validateDuvidas(lista); // slugs repetidos entre itens
   } catch (e) {
-    return new Response(`Exportação recusada:\n${(e as Error).message}`, {
-      status: 422,
-      headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" },
-    });
+    return texto(422, `Exportação recusada:\n${(e as Error).message}`);
   }
+  // Páginas que estão no ar (build atual) e sumiriam com este arquivo: avisa no cabeçalho.
+  const ids = new Set(lista.map((d) => d.id));
+  const removidas = duvidas.filter((d) => !ids.has(d.id)).map((d) => d.id);
   return new Response(JSON.stringify(lista, null, 2) + "\n", {
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "Content-Disposition": 'attachment; filename="duvidas-publicadas.json"',
       "Cache-Control": "no-store",
-      ...(ignoradas.length ? { "X-Ignoradas": ignoradas.join(",") } : {}),
+      ...(ignoradas.length ? { "X-Ignoradas": encodeURIComponent(ignoradas.join("; ")) } : {}),
+      ...(removidas.length ? { "X-Sairiam-do-ar": removidas.join(",") } : {}),
     },
+  });
+}
+
+function texto(status: number, corpo: string): Response {
+  return new Response(corpo, {
+    status,
+    headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" },
   });
 }

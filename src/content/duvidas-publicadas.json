@@ -4300,5 +4300,88 @@
       "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente; Atendimento a crianças a partir de 7 anos (D-08)"
     }
+  },
+  {
+    "id": "FAQ-317",
+    "versao": 1,
+    "hash": "2edc454d7cad348b09c324743f93196967f08981d7b446422e8c93162bbe9ee2",
+    "cluster": "particular_pagamento",
+    "tratamento": null,
+    "requer_revisao_clinica": false,
+    "revisao_clinica": null,
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Como funciona o atendimento particular no consultório da Vila Bruna?",
+      "resposta_direta": "O atendimento da Dra. Ana é particular, sem convênios ou planos de saúde. A avaliação é paga, com o valor informado pelo WhatsApp ao agendar, e o orçamento do tratamento só é feito depois do exame, sem pressão para decidir.",
+      "resposta_completa": "## O que significa particular: No consultório da R. Rio Verde, 1029, na Vila Bruna, não há convênio nem plano de saúde. Você agenda diretamente com a Dra. Ana e paga pelo que for feito.\n\n## Como começa: Pelo WhatsApp (11) 93922-2289 ou pelo formulário do site, você conta o que precisa e combina o melhor dia e horário. O valor da consulta de avaliação é informado ao agendar; o site não divulga valores.\n\n## O que a avaliação inclui: É uma consulta completa, com exame clínico, diagnóstico e plano de cuidado, de 40 a 60 minutos em média. A avaliação organiza o planejamento e não significa que um procedimento será indicado.\n\n## Como funciona o orçamento: O orçamento do tratamento só é feito depois do exame, porque cada caso é diferente; por isso ele não é passado pelo WhatsApp sem examinar. Você pode levar o plano para casa, pensar com calma e, se quiser, pedir outra opinião. As formas de pagamento são informadas no atendimento, pelo WhatsApp.\n\n## Se você tem plano de saúde: O consultório não atende por convênio. A possibilidade de reembolso depende do contrato do seu plano e deve ser consultada diretamente com ele.",
+      "title_seo": "Como funciona o atendimento particular? | Dra. Ana Beatriz",
+      "meta_description": "Atendimento particular, sem convênio: como agendar, o que a avaliação inclui e por que o orçamento só é feito depois do exame, sem pressão.",
+      "slug": "como-funciona-o-atendimento-particular",
+      "destino_url": "/valores",
+      "fontes": "src/lib/content.ts (respostas: avaliação, orçamento, pagamento, convênio)",
+      "afirmacoes_a_confirmar": ""
+    }
+  },
+  {
+    "id": "FAQ-318",
+    "versao": 1,
+    "hash": "79a80c230f94fd943d64a50620240d0691540967e90c4bbfec3b0f418d62ae15",
+    "cluster": "descoberta_municipal",
+    "tratamento": null,
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Moro em outra região de São Paulo: posso me consultar com a Dra. Ana?",
+      "resposta_direta": "Pode. A Dra. Ana atende pacientes de todas as regiões de São Paulo, no consultório fixo da Vila Bruna, na Zona Norte. Não há outra unidade: para ver o caminho a partir de onde você está, use o Como chegar da página de contato.",
+      "resposta_completa": "## Quem pode ser atendido: Pacientes de qualquer região da cidade. A Dra. Ana trabalha fixo no consultório da R. Rio Verde, 1029, na Vila Bruna, região da Freguesia do Ó, e não atende em outro endereço. O atendimento é particular e a avaliação é presencial.\n\n## Como planejar o caminho: Na página de contato, o botão Como chegar abre a rota no seu aplicativo de mapas a partir do ponto de onde você sai. Se tiver dúvida sobre o trajeto, pergunte pelo WhatsApp (11) 93922-2289 antes de ir.\n\n## Para organizar as idas: A avaliação costuma ser uma ida, de 40 a 60 minutos em média, com horário combinado pelo WhatsApp. Se houver tratamento, o número de retornos só é definido depois da avaliação, e você pode planejar as próximas idas com antecedência.\n\n## Se for urgência: A Dra. Ana atende urgência conforme a agenda, e o WhatsApp não é canal de emergência. Com dificuldade para respirar ou engolir, inchaço que cresce rápido ou trauma com sangramento que não para, procure o pronto-socorro mais próximo ou ligue 192.",
+      "title_seo": "Moro em outra região de SP: posso me consultar?",
+      "meta_description": "A Dra. Ana atende pacientes de todas as regiões de São Paulo no consultório fixo da Vila Bruna. Veja como planejar o trajeto e a primeira consulta.",
+      "slug": "moro-em-outra-regiao-de-sao-paulo",
+      "destino_url": "/contato#como-chegar",
+      "fontes": "src/lib/site-config.ts (alcance, confirmado pela equipe em 12/12/2026)",
+      "afirmacoes_a_confirmar": ""
+    }
+  },
+  {
+    "id": "FAQ-319",
+    "versao": 1,
+    "hash": "62f664dc6951ee1a83b262b7e918dc96baf26d35d47058a54b4175dd315e7a96",
+    "cluster": "primeira_consulta",
+    "tratamento": null,
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Como se preparar para a primeira consulta odontológica?",
+      "resposta_direta": "Leve um documento e, se tiver, radiografias ou exames recentes, e anote o que traz você ao consultório e as suas dúvidas. Conte sobre doenças, remédios e alergias. Você não precisa chegar sabendo qual tratamento quer: a avaliação existe para isso.",
+      "resposta_completa": "## O que levar: Um documento e, se tiver, radiografias ou exames recentes; se não tiver, o que for necessário é pedido na própria consulta. Leve também a lista dos remédios que você usa, as alergias que conhece e as suas dúvidas anotadas.\n\n## O que contar: O que trouxe você até ali (dor, sensibilidade, vontade de cuidar do sorriso ou tempo sem ir ao dentista), doenças, remédios de uso contínuo, alergias, hábitos como fumar, tratamentos anteriores e se você tem medo. Essas informações ajudam a atender com segurança.\n\n## Se você tem medo ou dor: Avise ao agendar e no começo da consulta. A primeira consulta pode ser só conversa e avaliação, e nada é feito sem a sua autorização. Se houver dor, descreva ao agendar: o WhatsApp não é canal de emergência, e dificuldade para respirar ou engolir, inchaço que cresce rápido ou sangramento que não para pedem pronto-socorro ou o 192.\n\n## O que perguntar e o que esperar: Pergunte o que foi encontrado, o que é urgente e o que pode esperar, quais são as opções e os retornos previstos. A consulta dura de 40 a 60 minutos, em média. Você sai com o diagnóstico explicado e o plano de cuidado, e o orçamento do tratamento só é feito depois do exame, para decidir no seu tempo.",
+      "title_seo": "Como se preparar para a primeira consulta no dentista",
+      "meta_description": "O que levar, o que contar ao dentista e o que perguntar na primeira consulta, em passos simples, para chegar tranquilo e decidir sem pressa.",
+      "slug": "como-se-preparar-para-a-primeira-consulta",
+      "destino_url": "/primeira-consulta",
+      "fontes": "src/lib/content.ts (duração, avaliação, orçamento); src/app/(site)/primeira-consulta/page.tsx",
+      "afirmacoes_a_confirmar": ""
+    }
   }
 ]

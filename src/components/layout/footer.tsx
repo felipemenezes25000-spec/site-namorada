@@ -11,6 +11,7 @@ import { TrackedLink } from "@/components/ui/tracked-link";
 const legal = [
   { label: "Política de Privacidade", href: "/politica-de-privacidade" },
   { label: "Termos de Uso", href: "/termos-de-uso" },
+  { label: "Política editorial", href: "/politica-editorial" },
 ];
 
 /** Título de coluna: texto, não cabeçalho (o rodapé não tem h2 e as colunas não são seções); a lista se liga a ele. */

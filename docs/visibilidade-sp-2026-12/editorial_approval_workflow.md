@@ -44,7 +44,7 @@ Regras que o código garante e os testes cobrem (`src/lib/editorial.test.ts`):
 ## 4. Passo a passo
 
 1. **Ativar (uma vez):** rodar `supabase/schema.sql` (se ainda não rodou) e `supabase/editorial.sql` no SQL Editor do Supabase; configurar `REVISORA_PASSWORD`, `REVISORA_NOME` ("Dra. Ana Beatriz Lemos Souza") e `REVISORA_REGISTRO` ("CRO-SP 177801") na Vercel; fazer deploy.
-2. **Importar:** em `/admin/conteudo`, clicar em "Importar rascunhos do repositório". A importação é idempotente: um item que já existe nunca é sobrescrito.
+2. **Importar (com o login da revisora, porque o arquivo traz textos já aprovados no lote de 12/12/2026):** em `/admin/conteudo`, clicar em "Importar rascunhos do repositório". A importação é idempotente: um item que já existe nunca é sobrescrito. Por isso, importe uma vez, depois de rodar o SQL, antes de qualquer edição na central. Com o login da equipe, a importação de textos já aprovados é recusada.
 3. **Revisar:** a Dra. Ana entra com a senha dela e cai direto na fila. Ela filtra por estado, tema, serviço, região ou risco, abre o item, lê a prévia da página e o texto completo, vê os fatos a confirmar em destaque, comenta trechos, edita, pede alterações, aprova ou rejeita.
 4. **Liberar para publicar:** quando as aprovações exigidas existem para a versão atual, o item fica `APPROVED_TO_PUBLISH`.
 5. **Publicar (humano, no Git):** baixar "páginas liberadas (JSON para publicação)" na fila, substituir `src/content/duvidas-publicadas.json`, rodar `npm run verify`, conferir o diff e fazer o deploy. O build **falha** se uma entrada não tiver a aprovação editorial, a clínica (quando exigida, com registro) ou se o texto não bater com o hash aprovado.

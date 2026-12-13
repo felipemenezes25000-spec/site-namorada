@@ -22,6 +22,7 @@ import {
   editorialSource,
 } from "@/lib/editorial-store";
 import { loadFaqSeeds } from "@/lib/editorial-source";
+import { destinoLabel } from "@/lib/duvidas";
 
 export type EditorialFormState = { ok?: boolean; message?: string; error?: string };
 
@@ -29,10 +30,11 @@ const texto = (max: number) => z.string().max(max).default("");
 
 const ContentSchema = z.object({
   pergunta: z.string().trim().min(5).max(300),
-  resposta_direta: texto(1200),
+  resposta_direta: z.string().trim().min(10).max(1200),
   resposta_completa: z.string().trim().min(20).max(12000),
-  title_seo: texto(80),
-  meta_description: texto(200),
+  // Mesmos limites do build (src/lib/duvidas.ts): um texto aprovado fora deles travaria a publicação.
+  title_seo: texto(60),
+  meta_description: texto(155),
   slug: texto(60),
   destino_url: texto(200),
   fontes: texto(3000),
@@ -110,8 +112,18 @@ export async function editorialAction(
     if (!parsed.success)
       return {
         error:
-          "Revise os campos: pergunta e resposta completa são obrigatórias e há limites de tamanho.",
+          "Revise os campos: pergunta, resposta direta e resposta completa são obrigatórias; title até 60 e description até 155 caracteres.",
       };
+    if (parsed.data.destino_url && !destinoLabel(parsed.data.destino_url))
+      return {
+        error:
+          "A página principal do assunto não existe no site. Use uma rota como /tratamentos/clareamento-dental.",
+      };
+    if (
+      bundle.item.kind === "pagina_duvida" &&
+      (!parsed.data.title_seo || !parsed.data.meta_description)
+    )
+      return { error: "Página de dúvida precisa de title e meta description." };
     action = { type: "edit", content: parsed.data, note: str(formData, "note").slice(0, 500) };
   } else if (tipo === "mark_published") {
     action = { type: "mark_published", url: str(formData, "url").slice(0, 300) };
@@ -155,6 +167,12 @@ export async function editorialImport(): Promise<EditorialFormState> {
   if (!role) return { error: "Sua sessão expirou. Entre de novo para continuar." };
   if (editorialSource() !== "db") return { error: erroDeGravacao("no_db") };
   const { seeds, errors } = await loadFaqSeeds();
+  // Textos que entram já aprovados levam o nome e o CRO da revisora: só ela pode importá-los.
+  if (role !== "revisora" && seeds.some((s) => s.approvals.length))
+    return {
+      error:
+        "O arquivo traz textos já aprovados: a importação precisa ser feita com o login da revisora.",
+    };
   const r = await importSeeds(seeds, { role, ...roleActor(role) });
   if (!r.ok) return { error: erroDeGravacao(r.error) };
   revalidatePath("/admin/conteudo");

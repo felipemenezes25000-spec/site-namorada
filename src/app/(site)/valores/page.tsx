@@ -8,6 +8,8 @@ import {
   medicalWebPageSchema,
 } from "@/lib/seo";
 import { waMessages } from "@/lib/whatsapp";
+import { comFaqsAprovadas } from "@/lib/faqs-aprovadas";
+import { linksDuvidas } from "@/lib/duvidas";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
@@ -93,13 +95,16 @@ const pageSchema = medicalWebPageSchema({
  * (como o orçamento é apresentado, em 3 passos) · noite (declaração) · osso (dúvidas) · papel (fecho).
  * Sem preço, desconto, comparação ou forma de pagamento.
  */
+/** Perguntas da página + respostas aprovadas pela Dra. Ana que não repetem nenhuma (faqs-aprovadas.ts). */
+const todasFaqs = comFaqsAprovadas(PATH, faqs);
+
 export default function ValoresPage() {
   return (
     <>
       <JsonLd
         data={[
           pageSchema,
-          faqSchema(exclusiveFaqs(faqs)),
+          faqSchema(exclusiveFaqs(todasFaqs)),
           breadcrumbSchema([
             { name: "Início", path: "/" },
             { name: "Como funcionam os valores", path: PATH },
@@ -159,7 +164,11 @@ export default function ValoresPage() {
       </ApoioDeclaracao>
 
       <FAQSection
-        items={faqs}
+        items={todasFaqs}
+        duvidas={linksDuvidas(
+          { clusters: ["particular_pagamento"] },
+          "Mais dúvidas sobre atendimento particular",
+        )}
         tone="osso"
         eyebrow="Dúvidas sobre valores"
         title="Perguntas frequentes"

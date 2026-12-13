@@ -75,7 +75,7 @@ export interface DraftContent {
   afirmacoes_a_confirmar: string;
 }
 
-/** Ordem fixa das chaves no hash: igual em scripts/visibilidade/editorial-hash.mjs. */
+/** Ordem fixa das chaves no hash: igual em scripts/visibilidade/conteudo.mjs. */
 export const CONTENT_KEYS: readonly (keyof DraftContent)[] = [
   "pergunta",
   "resposta_direta",
@@ -357,11 +357,17 @@ export function applyAction(
     case "reopen":
       if (!item.closed_status) return { ok: false, error: "not_closed" };
       state.closed_status = null;
+      // Reabrir não devolve aprovação antiga: o texto passa de novo pelas revisões.
+      state.approved_clinical_version = null;
+      state.approved_editorial_version = null;
       break;
     case "mark_published": {
       if (from !== "APPROVED_TO_PUBLISH") return { ok: false, error: "not_approved" };
       const url = action.url.trim();
       if (!url.startsWith(`${SITE_ORIGIN}/`) || /[\s?#]/.test(url))
+        return { ok: false, error: "invalid_url" };
+      // Página de dúvida: a URL tem de ser a do slug aprovado.
+      if (item.slug && url !== `${SITE_ORIGIN}/duvidas/${item.slug}`)
         return { ok: false, error: "invalid_url" };
       state.published_version = v;
       publishedUrl = url;

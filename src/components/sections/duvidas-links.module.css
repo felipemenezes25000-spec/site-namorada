@@ -1,0 +1,24 @@
+/* Lista de links para as páginas /duvidas, abaixo das perguntas frequentes. Sem cartão: fio no
+   topo e texto do sistema. */
+.box {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+.titulo {
+  margin: 0 0 0.75rem;
+  color: var(--head);
+}
+.lista {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.6rem;
+  line-height: 1.45;
+}
+.todas {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  margin-top: 0.5rem;
+}

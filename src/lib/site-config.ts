@@ -151,6 +151,9 @@ export const mainNav: readonly {
 ];
 
 /** Atalhos fora do menu principal (folha do celular e rodapé). */
-export const supportNav = [{ label: "Medo de dentista", href: "/medo-de-dentista" }] as const;
+export const supportNav = [
+  { label: "Medo de dentista", href: "/medo-de-dentista" },
+  { label: "Dúvidas frequentes", href: "/duvidas" },
+] as const;
 
 export type SiteConfig = typeof siteConfig;

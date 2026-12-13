@@ -10,6 +10,8 @@ import {
 import { respostas } from "@/lib/content";
 import { buttonClasses } from "@/components/ui/button";
 import { waMessages } from "@/lib/whatsapp";
+import { comFaqsAprovadas } from "@/lib/faqs-aprovadas";
+import { linksDuvidas } from "@/lib/duvidas";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Container } from "@/components/ui/container";
 import { ArrowIcon } from "@/components/ui/icons";
@@ -120,13 +122,16 @@ const pageSchema = medicalWebPageSchema({
  * noite #respirar (guia de respiração) · salvia (como tornamos mais leve) · osso (o primeiro passo é só
  * uma conversa) · papel (dúvidas) · osso (fecho com waMessages.fear) · papel (autoria).
  */
+/** Perguntas da página + respostas aprovadas pela Dra. Ana que não repetem nenhuma (faqs-aprovadas.ts). */
+const todasFaqs = comFaqsAprovadas(PATH, faqs);
+
 export default function MedoDeDentistaPage() {
   return (
     <>
       <JsonLd
         data={[
           pageSchema,
-          faqSchema(exclusiveFaqs(faqs)),
+          faqSchema(exclusiveFaqs(todasFaqs)),
           breadcrumbSchema([
             { name: "Início", path: "/" },
             { name: "Medo de dentista", path: PATH },
@@ -225,7 +230,8 @@ export default function MedoDeDentistaPage() {
       </ApoioDeclaracao>
 
       <FAQSection
-        items={faqs}
+        items={todasFaqs}
+        duvidas={linksDuvidas({ clusters: ["medo"] }, "Mais dúvidas sobre medo de dentista")}
         tone="papel"
         eyebrow="Dúvidas sobre o atendimento"
         title="Perguntas frequentes"

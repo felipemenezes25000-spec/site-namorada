@@ -1,0 +1,2062 @@
+[
+  {
+    "id": "FAQ-002",
+    "hash": "17800aaa8d3e13102df06ffae08591d7ca1584c2f28046cfcbba4a064c944f81",
+    "cluster": "descoberta_municipal",
+    "requer_revisao_clinica": false,
+    "revisao_clinica": null,
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Quanto tempo dura uma consulta de avaliação odontológica?",
+      "resposta_direta": "Varia de profissional para profissional e de caso para caso. No consultório da Dra. Ana, o site informa de 40 a 60 minutos, em média, para exame, diagnóstico e conversa sobre o plano de cuidado.",
+      "resposta_completa": "Varia de profissional para profissional e de caso para caso. No consultório da Dra. Ana, o site informa de 40 a 60 minutos, em média, para exame, diagnóstico e conversa sobre o plano de cuidado.\n\nEsse tempo é uma média publicada no site e ainda depende de confirmação da Dra. Ana. Se você tem um horário apertado, pergunte pelo WhatsApp antes de agendar.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/primeira-consulta",
+      "fontes": "Site: src/app/(site)/primeira-consulta/page.tsx; src/lib/content.ts",
+      "afirmacoes_a_confirmar": "Duração da consulta (40 a 60 minutos, em média) e/ou duração e número de sessões de tratamento (D-01, D-02) ainda não confirmados pela Dra. Ana"
+    }
+  },
+  {
+    "id": "FAQ-004",
+    "hash": "d6996955f1246ac4c5463df8a8e77adef98630cba97d7fadca9cedf34b4d19b7",
+    "cluster": "descoberta_municipal",
+    "requer_revisao_clinica": false,
+    "revisao_clinica": null,
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Dentista particular atende quem não tem convênio?",
+      "resposta_direta": "Sim, o atendimento particular é justamente o que não depende de convênio. A Dra. Ana atende de forma particular e não trabalha com convênios ou planos de saúde.",
+      "resposta_completa": "Sim, o atendimento particular é justamente o que não depende de convênio. A Dra. Ana atende de forma particular e não trabalha com convênios ou planos de saúde.\n\nIsso vale para quem tem plano e quer consultar por fora e para quem nunca teve. O valor da consulta de avaliação é informado pelo WhatsApp ao agendar. Quem tem plano e prefere esse formato pode escolher o consultório particular por conta própria.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/valores",
+      "fontes": "Site: src/app/(site)/valores/page.tsx; src/lib/content.ts",
+      "afirmacoes_a_confirmar": "Nenhuma afirmação nova: o texto reaproveita fatos já publicados no site"
+    }
+  },
+  {
+    "id": "FAQ-005",
+    "hash": "0aa4f491e43d8f80dc4478c4eaeb9ad9cec97cf2629e607cd48b90df87f56c26",
+    "cluster": "descoberta_municipal",
+    "requer_revisao_clinica": false,
+    "revisao_clinica": null,
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Vale a pena procurar dentista particular em vez de usar o plano?",
+      "resposta_direta": "Não há resposta única: depende do seu plano, do que você precisa e do que valoriza no atendimento. O que o consultório particular pode oferecer é a escolha do profissional e o tempo da consulta, sem promessas de resultado.",
+      "resposta_completa": "Não há resposta única: depende do seu plano, do que você precisa e do que valoriza no atendimento. O que o consultório particular pode oferecer é a escolha do profissional e o tempo da consulta, sem promessas de resultado.\n\nCompare com calma: peça informações sobre como é a consulta, como o orçamento é apresentado e o que acontece depois. Na Vila Bruna, a Dra. Ana atende só de forma particular e apresenta o orçamento após a avaliação, sem pressão para decidir na hora.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/valores",
+      "fontes": "Site: src/app/(site)/valores/page.tsx; src/lib/content.ts",
+      "afirmacoes_a_confirmar": "Nenhuma afirmação nova: o texto reaproveita fatos já publicados no site"
+    }
+  },
+  {
+    "id": "FAQ-007",
+    "hash": "e28e1174d26036d72ee79ea79725cd5276c225257e385270e86537fd4f01827c",
+    "cluster": "descoberta_municipal",
+    "requer_revisao_clinica": false,
+    "revisao_clinica": null,
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Existe dentista que só passa orçamento depois de examinar?",
+      "resposta_direta": "Sim, e é a prática mais segura: cada boca é diferente, e um valor dado sem exame pode criar expectativa errada. Na Vila Bruna, a Dra. Ana apresenta o plano e o orçamento só depois da avaliação.",
+      "resposta_completa": "Sim, e é a prática mais segura: cada boca é diferente, e um valor dado sem exame pode criar expectativa errada. Na Vila Bruna, a Dra. Ana apresenta o plano e o orçamento só depois da avaliação.\n\nIsso também vale para pedidos por mensagem: sem examinar, ela não passa orçamento de tratamento. O valor da consulta de avaliação, esse sim, é informado pelo WhatsApp ao agendar.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/valores",
+      "fontes": "Site: src/app/(site)/valores/page.tsx; src/lib/content.ts",
+      "afirmacoes_a_confirmar": "Nenhuma afirmação nova: o texto reaproveita fatos já publicados no site"
+    }
+  },
+  {
+    "id": "FAQ-008",
+    "hash": "fd76d52488fa5a5627530263f3ff0c84092b87723899b8a312765c7614c791bd",
+    "cluster": "descoberta_municipal",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Dentista em São Paulo atende no mesmo dia?",
+      "resposta_direta": "Depende da agenda de cada profissional. Para consultas de rotina, o mais comum é agendar com antecedência. Em caso de urgência, a Dra. Ana atende conforme a agenda, e o WhatsApp não é canal de emergência.",
+      "resposta_completa": "Depende da agenda de cada profissional. Para consultas de rotina, o mais comum é agendar com antecedência. Em caso de urgência, a Dra. Ana atende conforme a agenda, e o WhatsApp não é canal de emergência.\n\nSe você sente dor forte, escreva pelo WhatsApp contando o que está acontecendo. Em caso de dificuldade para respirar ou engolir, inchaço que se espalha rápido ou trauma com sangramento que não para, procure um pronto-socorro ou ligue 192.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/urgencia-odontologica",
+      "fontes": "Site: src/app/(site)/urgencia-odontologica/page.tsx; src/lib/content.ts | Externa: fonte a definir na revisão",
+      "afirmacoes_a_confirmar": "Triagem de urgência, sinais de alerta e primeiros cuidados (D-07, D-06, J-05)"
+    }
+  },
+  {
+    "id": "FAQ-010",
+    "hash": "4d39cdba5ed8a5a15158a8d26999eb500402db5357777bbd0aab96f578269a00",
+    "cluster": "descoberta_municipal",
+    "requer_revisao_clinica": false,
+    "revisao_clinica": null,
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Preciso de encaminhamento para ir a um dentista particular?",
+      "resposta_direta": "O site da Dra. Ana não menciona exigência de encaminhamento: a avaliação é agendada diretamente pelo WhatsApp ou pelo formulário. Se você tiver radiografias ou exames recentes, vale levar.",
+      "resposta_completa": "O site da Dra. Ana não menciona exigência de encaminhamento: a avaliação é agendada diretamente pelo WhatsApp ou pelo formulário. Se você tiver radiografias ou exames recentes, vale levar.\n\nEm caso de dúvida sobre o seu caso, pergunte ao agendar. Outros consultórios podem ter regras próprias, então confirme com cada um. Se o seu médico ou outro dentista já pediu algum exame ou deu uma indicação, leve o documento: ele ajuda o diagnóstico, mas não é uma exigência divulgada.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/primeira-consulta",
+      "fontes": "Site: src/app/(site)/primeira-consulta/page.tsx; src/lib/content.ts",
+      "afirmacoes_a_confirmar": "Prática ou fato operacional que o site não informa (D-13); a resposta orienta perguntar ao consultório"
+    }
+  },
+  {
+    "id": "FAQ-013",
+    "hash": "639a05a9f7b880975034b52e2da18aaca94d533a0cee5e21b9c307588629ed1e",
+    "cluster": "descoberta_municipal",
+    "requer_revisao_clinica": false,
+    "revisao_clinica": null,
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Existe dentista que atende sem pressa?",
+      "resposta_direta": "É uma boa pergunta para fazer antes de agendar. A Dra. Ana descreve a avaliação como uma consulta com tempo para exame, diagnóstico e conversa, e diz que você decide o orçamento no seu tempo.",
+      "resposta_completa": "É uma boa pergunta para fazer antes de agendar. A Dra. Ana descreve a avaliação como uma consulta com tempo para exame, diagnóstico e conversa, e diz que você decide o orçamento no seu tempo.\n\nPressa também pode aparecer na hora de decidir. Você pode levar o plano para casa e responder quando se sentir seguro. A sensação de pressa também aparece na hora de decidir o tratamento, e vale observar se você é respeitado nisso.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/primeira-consulta",
+      "fontes": "Site: src/app/(site)/primeira-consulta/page.tsx; src/lib/content.ts",
+      "afirmacoes_a_confirmar": "Duração da consulta (40 a 60 minutos, em média) e/ou duração e número de sessões de tratamento (D-01, D-02) ainda não confirmados pela Dra. Ana"
+    }
+  },
+  {
+    "id": "FAQ-015",
+    "hash": "cf7432f8f0140b6f5e77e565b6dc9f3c893a42b0626b3afbcda4d3801111e67d",
+    "cluster": "descoberta_municipal",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "De quanto em quanto tempo devo ir ao dentista de rotina?",
+      "resposta_direta": "Muitas orientações falam em consultas regulares, mas o intervalo ideal é individual e definido pelo dentista, conforme a sua saúde bucal e os seus hábitos. O site da Dra. Ana cita, em geral, a cada seis meses, a confirmar.",
+      "resposta_completa": "Muitas orientações falam em consultas regulares, mas o intervalo ideal é individual e definido pelo dentista, conforme a sua saúde bucal e os seus hábitos. O site da Dra. Ana cita, em geral, a cada seis meses, a confirmar.\n\nO Ministério da Saúde recomenda, entre os cuidados de saúde bucal, ir ao dentista regularmente. Quem tem gengiva que sangra, dor ou muitos tratamentos pode precisar voltar com mais frequência.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/tratamentos/prevencao",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-bucal ; https://www.gov.br/saude/pt-br/assuntos/noticias/2022/outubro/escovacao-correta-evita-mau-halito-e-formacao-de-placas-nos-dentes | Demais afirmações clínicas: fonte a definir na revisão",
+      "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente; Intervalo 'a cada seis meses' (D-03)"
+    }
+  },
+  {
+    "id": "FAQ-016",
+    "hash": "40f9c198ebab091d43e04e65f818a1c8b7f272aa4e90b16ff054668ae8f07c77",
+    "cluster": "descoberta_municipal",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Fiquei muito tempo sem ir ao dentista: por onde começo?",
+      "resposta_direta": "Comece por uma avaliação completa, sem culpa. É a partir do exame que o dentista entende a situação e organiza as prioridades. Falar que faz tempo que você não vai ajuda o profissional a conduzir com cuidado.",
+      "resposta_completa": "Comece por uma avaliação completa, sem culpa. É a partir do exame que o dentista entende a situação e organiza as prioridades. Falar que faz tempo que você não vai ajuda o profissional a conduzir com cuidado.\n\nNo consultório da Dra. Ana, a avaliação serve exatamente para isso: conversa, exame, diagnóstico explicado e plano de cuidado, sem julgamento. Não é preciso chegar sabendo qual tratamento precisa.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/primeira-consulta",
+      "fontes": "Site: src/app/(site)/primeira-consulta/page.tsx; src/lib/content.ts | Externa: fonte a definir na revisão",
+      "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
+    }
+  },
+  {
+    "id": "FAQ-021",
+    "hash": "b0ec2f8a5fd2eee948b0cde4317a631669696af7a421dfbb0ead7fce48398bb4",
+    "cluster": "descoberta_municipal",
+    "requer_revisao_clinica": false,
+    "revisao_clinica": null,
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Dentista atende criança a partir de que idade?",
+      "resposta_direta": "Varia de consultório para consultório. No da Dra. Ana, o site informa que o atendimento é para crianças a partir de 7 anos de idade.",
+      "resposta_completa": "Varia de consultório para consultório. No da Dra. Ana, o site informa que o atendimento é para crianças a partir de 7 anos de idade.\n\nPara crianças menores, procure um profissional que atenda essa faixa. A política de idade ainda está em confirmação com a Dra. Ana. Se o seu filho for menor de 7 anos, vale perguntar ao consultório por indicações de profissionais que atendam essa faixa etária.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/primeira-consulta",
+      "fontes": "Site: src/app/(site)/primeira-consulta/page.tsx; src/lib/content.ts",
+      "afirmacoes_a_confirmar": "Atendimento a crianças a partir de 7 anos (D-08)"
+    }
+  },
+  {
+    "id": "FAQ-022",
+    "hash": "ad0a9b92c08ba233c60c7ea9e337fa3ea0bdbf24f93fdf344f61a7c66f00aef9",
+    "cluster": "descoberta_municipal",
+    "requer_revisao_clinica": false,
+    "revisao_clinica": null,
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Como funciona o atendimento odontológico particular na prática?",
+      "resposta_direta": "Você agenda, passa pela avaliação, recebe o diagnóstico e o plano de cuidado e, só então, decide sobre o orçamento e as etapas. Nada precisa ser decidido no dia da consulta.",
+      "resposta_completa": "Você agenda, passa pela avaliação, recebe o diagnóstico e o plano de cuidado e, só então, decide sobre o orçamento e as etapas. Nada precisa ser decidido no dia da consulta.\n\nNo consultório da Dra. Ana, o caminho tem quatro passos: escolher o canal (WhatsApp ou formulário), contar o que você precisa, agendar a avaliação e receber o plano. O atendimento é particular, sem convênio.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/valores",
+      "fontes": "Site: src/app/(site)/valores/page.tsx; src/lib/content.ts",
+      "afirmacoes_a_confirmar": "Nenhuma afirmação nova: o texto reaproveita fatos já publicados no site"
+    }
+  },
+  {
+    "id": "FAQ-029",
+    "hash": "0096784b1520169ed344b07ca75d0f8f3384af2c9e4910746c1f6d5a740f7c0d",
+    "cluster": "descoberta_municipal",
+    "requer_revisao_clinica": false,
+    "revisao_clinica": null,
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Posso levar um acompanhante à consulta?",
+      "resposta_direta": "O site não traz regra sobre acompanhantes. Pergunte pelo WhatsApp ao agendar, principalmente se for ir com criança, idoso ou se estiver com muito receio.",
+      "resposta_completa": "O site não traz regra sobre acompanhantes. Pergunte pelo WhatsApp ao agendar, principalmente se for ir com criança, idoso ou se estiver com muito receio.\n\nEm alguns procedimentos mais longos, como cirurgias, o site diz que pode ser recomendado ir acompanhado. A orientação do seu caso vem antes da data. Se o procedimento for mais longo ou você estiver ansioso, ir acompanhado costuma ajudar. Combine com o consultório antes.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/primeira-consulta",
+      "fontes": "Site: src/app/(site)/primeira-consulta/page.tsx; src/lib/content.ts",
+      "afirmacoes_a_confirmar": "Horário de atendimento, disponibilidade e prazo de agendamento (D-09) não divulgados"
+    }
+  },
+  {
+    "id": "FAQ-031",
+    "hash": "74a02f25db0ac740ad85d69206b61f97441a33625a9cb89881e317f64a9bc7b8",
+    "cluster": "descoberta_municipal",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Preciso levar radiografia na primeira consulta com dentista?",
+      "resposta_direta": "Se você tiver radiografias ou exames recentes, leve: eles ajudam no diagnóstico. Se não tiver, o dentista pede o que for necessário na própria consulta.",
+      "resposta_completa": "Se você tiver radiografias ou exames recentes, leve: eles ajudam no diagnóstico. Se não tiver, o dentista pede o que for necessário na própria consulta.\n\nIsso vale para exames feitos em outro consultório. O importante é não deixar de ir por não ter exame nenhum. Se você já fez exames de imagem recentes em outro lugar, leve também: o dentista decide se eles bastam ou se é preciso pedir outros.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/primeira-consulta",
+      "fontes": "Site: src/app/(site)/primeira-consulta/page.tsx; src/lib/content.ts | Externa: fonte a definir na revisão",
+      "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
+    }
+  },
+  {
+    "id": "FAQ-033",
+    "hash": "59d8841d1468e65c0551ed7ae0f71a86ac4bf61361816467f8360b88ed178e9a",
+    "cluster": "descoberta_municipal",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Dentista particular na Zona Norte atende urgência?",
+      "resposta_direta": "Na Vila Bruna, a Dra. Ana atende urgência odontológica conforme a agenda. O WhatsApp serve para descrever o que está acontecendo e receber orientação, mas não é canal de emergência.",
+      "resposta_completa": "Na Vila Bruna, a Dra. Ana atende urgência odontológica conforme a agenda. O WhatsApp serve para descrever o que está acontecendo e receber orientação, mas não é canal de emergência.\n\nSinais como dificuldade para respirar ou engolir, inchaço que cresce rápido no rosto ou no pescoço ou trauma com sangramento que não para pedem pronto-socorro ou o 192.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/urgencia-odontologica",
+      "fontes": "Site: src/app/(site)/urgencia-odontologica/page.tsx; src/lib/content.ts | Externa (aberta e confirmada): https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/samu-192 | Demais afirmações clínicas: fonte a definir na revisão",
+      "afirmacoes_a_confirmar": "Triagem de urgência, sinais de alerta e primeiros cuidados (D-07, D-06, J-05)"
+    }
+  },
+  {
+    "id": "FAQ-035",
+    "hash": "57b5a78469ce7e8a760e5478537ca84dfe911bb3291d67dbf3bc44bcb8231a88",
+    "cluster": "descoberta_municipal",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "O que é profilaxia e posso agendar só uma limpeza?",
+      "resposta_direta": "Profilaxia é a limpeza profissional dos dentes, que remove placa e tártaro e termina com polimento. Em geral é possível agendar, mas o dentista examina antes para saber se a limpeza é o que você precisa.",
+      "resposta_completa": "Profilaxia é a limpeza profissional dos dentes, que remove placa e tártaro e termina com polimento. Em geral é possível agendar, mas o dentista examina antes para saber se a limpeza é o que você precisa.\n\nNa Dra. Ana, a limpeza começa pela avaliação da gengiva. O orçamento depende da quantidade de tártaro e do estado das gengivas, vistos na consulta.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/tratamentos/limpeza-dental",
+      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
+    }
+  },
+  {
+    "id": "FAQ-099",
+    "hash": "6e2176b69865c1b53a9fdfef881ff01bf882028587b4664ddaaf03313d854330",
+    "cluster": "tratamento",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "A avaliação odontológica ajuda a planejar um clareamento?",
+      "resposta_direta": "Sim, e é um passo prévio. Antes de clarear, o dentista confirma que a boca está pronta: sem cárie ativa, sem gengiva inflamada e sem sensibilidade acentuada.",
+      "resposta_completa": "Sim, e é um passo prévio. Antes de clarear, o dentista confirma que a boca está pronta: sem cárie ativa, sem gengiva inflamada e sem sensibilidade acentuada.\n\nTambém é na avaliação que se escolhe a técnica e se discute o que o clareamento não faz, como alterar a cor de restaurações. No consultório da Dra. Ana, o clareamento só é feito depois dessa avaliação.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/tratamentos/avaliacao-odontologica",
+      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
+    }
+  },
+  {
+    "id": "FAQ-100",
+    "hash": "33f18b09b6f88d1961602874f1a9a554c5e0b85f87156d222dd659d8d1fabf71",
+    "cluster": "tratamento",
+    "requer_revisao_clinica": false,
+    "revisao_clinica": null,
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Para que o dentista tira fotos dos meus dentes?",
+      "resposta_direta": "Fotografias ajudam a registrar o estado da boca e a mostrar a você o que foi encontrado. O site da Dra. Ana menciona registro fotográfico quando indicado.",
+      "resposta_completa": "Fotografias ajudam a registrar o estado da boca e a mostrar a você o que foi encontrado. O site da Dra. Ana menciona registro fotográfico quando indicado.\n\nA prática ainda será confirmada pela Dra. Ana, e o uso de imagens de pacientes exige consentimento e cuidado com dados pessoais. Você pode perguntar para que a foto será usada e pedir que ela não seja guardada ou compartilhada, se preferir.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/tratamentos/avaliacao-odontologica",
+      "fontes": "Site: src/lib/treatments.ts",
+      "afirmacoes_a_confirmar": "Práticas operacionais: retorno incluído no plano, remarcação, registro fotográfico, resposta pelo WhatsApp (D-13, J-02)"
+    }
+  },
+  {
+    "id": "FAQ-101",
+    "hash": "26433506ddef14490ab030e4157119ec12508eea3f75258902b86cb4eecb3938",
+    "cluster": "tratamento",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Posso levar o plano de tratamento para outro dentista avaliar?",
+      "resposta_direta": "Pode. O plano e as imagens são informações sobre a sua saúde, e você tem o direito de levá-los para outra opinião antes de decidir.",
+      "resposta_completa": "Pode. O plano e as imagens são informações sobre a sua saúde, e você tem o direito de levá-los para outra opinião antes de decidir.\n\nNo consultório da Dra. Ana, o orçamento é apresentado sem pressão e a decisão é sua. Peça o plano por escrito e as imagens para mostrar ao outro profissional. Peça também as imagens em formato que você consiga levar e guarde tudo em um mesmo lugar. Assim, o novo profissional entende o caso com mais rapidez. Isso ajuda a evitar surpresas e a escolher com mais segurança.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/tratamentos/avaliacao-odontologica",
+      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
+    }
+  },
+  {
+    "id": "FAQ-112",
+    "hash": "62bf3af5a5a339d659a1a17f18e562b3cf89dea21069b447d02a4f3c44911d21",
+    "cluster": "tratamento",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Quem tem restauração ou faceta pode fazer limpeza dental?",
+      "resposta_direta": "Sim. A limpeza é de rotina e o dentista cuida das restaurações e facetas com atenção, usando técnica adequada ao material.",
+      "resposta_completa": "Sim. A limpeza é de rotina e o dentista cuida das restaurações e facetas com atenção, usando técnica adequada ao material.\n\nAvise ao dentista quais tratamentos você já fez. A limpeza ajuda a manter a região ao redor das restaurações livre de placa, o que contribui para a durabilidade do conjunto. Em alguns casos, o dentista usa instrumentos diferentes perto de restaurações e facetas, para evitar danos ao material. Avise o que você já fez, mesmo que tenha sido há muito tempo.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/tratamentos/limpeza-dental",
+      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
+    }
+  },
+  {
+    "id": "FAQ-113",
+    "hash": "6996a4ca7144b3b834c28478be1de4bc7528b02d703d24a2873474218fbb9c88",
+    "cluster": "tratamento",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Preciso escovar os dentes antes de ir à limpeza dental?",
+      "resposta_direta": "Sim, faça a sua higiene normal antes da consulta. Isso deixa o exame mais confortável. Não é preciso escovar de forma diferente nem raspar o tártaro.",
+      "resposta_completa": "Sim, faça a sua higiene normal antes da consulta. Isso deixa o exame mais confortável. Não é preciso escovar de forma diferente nem raspar o tártaro.\n\nLeve os cuidados de rotina e avise se houver sensibilidade, sangramento ou dor. O dentista examina antes de começar, e a limpeza é conduzida conforme o que ele encontrar. Se tiver sensibilidade, avise.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/tratamentos/limpeza-dental",
+      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
+    }
+  },
+  {
+    "id": "FAQ-123",
+    "hash": "9e6a01d84f8290daf1ec77c028ff273cf6c6aa936048d4785002820ebcb66b2c",
+    "cluster": "tratamento",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Prevenção inclui aplicação de flúor no consultório?",
+      "resposta_direta": "O site da Dra. Ana não cita aplicação de flúor entre os cuidados de prevenção. Se você tem interesse, pergunte pelo WhatsApp ou na avaliação, quando o dentista examina o seu caso.",
+      "resposta_completa": "O site da Dra. Ana não cita aplicação de flúor entre os cuidados de prevenção. Se você tem interesse, pergunte pelo WhatsApp ou na avaliação, quando o dentista examina o seu caso.\n\nEm casa, o Ministério da Saúde recomenda creme dental com flúor na escovação diária. A indicação de outros usos de flúor depende de exame e é decisão do dentista.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/tratamentos/prevencao",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-bucal ; https://www.gov.br/saude/pt-br/assuntos/noticias/2022/outubro/escovacao-correta-evita-mau-halito-e-formacao-de-placas-nos-dentes | Demais afirmações clínicas: fonte a definir na revisão",
+      "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente; Prática ou fato operacional que o site não informa (D-13); a resposta orienta perguntar ao consultório"
+    }
+  },
+  {
+    "id": "FAQ-124",
+    "hash": "1a679076e9ed00b71c8f64589fdd38a4afe009945c69e88a69169d0e7819c52d",
+    "cluster": "tratamento",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Como funciona o retorno periódico e quem define o intervalo?",
+      "resposta_direta": "O dentista define o intervalo depois do exame, conforme a sua saúde bucal e os seus hábitos. O site da Dra. Ana cita, em geral, a cada seis meses, a confirmar.",
+      "resposta_completa": "O dentista define o intervalo depois do exame, conforme a sua saúde bucal e os seus hábitos. O site da Dra. Ana cita, em geral, a cada seis meses, a confirmar.\n\nNo fim da consulta, combine com o consultório como será o lembrete do retorno. O intervalo pode mudar ao longo do tempo, para mais ou para menos, conforme o seu caso.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/tratamentos/prevencao",
+      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente; Intervalo 'a cada seis meses' (D-03)"
+    }
+  },
+  {
+    "id": "FAQ-135",
+    "hash": "39a26c5413f7746005df923a13abeb4b8109df07b9b95b32cc0f358f7f22ce60",
+    "cluster": "tratamento",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Roer unhas ou mastigar gelo estraga as restaurações?",
+      "resposta_direta": "Pode favorecer trincas e desgaste, em restaurações e nos próprios dentes. O site da Dra. Ana cita esses hábitos entre os que podem comprometer o reparo.",
+      "resposta_completa": "Pode favorecer trincas e desgaste, em restaurações e nos próprios dentes. O site da Dra. Ana cita esses hábitos entre os que podem comprometer o reparo.\n\nEvitar esses hábitos protege o seu tratamento. Se for difícil largar, converse com o dentista, que pode orientar. O acompanhamento periódico permite identificar e ajustar cedo. Se for difícil abandonar esses hábitos, converse com o dentista, que pode orientar estratégias e acompanhar o desgaste nas consultas de rotina.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/tratamentos/restauracoes",
+      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
+    }
+  },
+  {
+    "id": "FAQ-136",
+    "hash": "c32e0aa584a9344e7934335948288b5af43c79118355bcceb3382db40811d981",
+    "cluster": "tratamento",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Restauração em resina é a única opção?",
+      "resposta_direta": "O site da Dra. Ana descreve restaurações com resina. Outros materiais existem, mas o site não os divulga, e a escolha depende do dente e do seu caso.",
+      "resposta_completa": "O site da Dra. Ana descreve restaurações com resina. Outros materiais existem, mas o site não os divulga, e a escolha depende do dente e do seu caso.\n\nPergunte na avaliação qual material será usado e por quê. A decisão sai do exame, e as opções, com vantagens e limites, devem ser explicadas a você antes de começar.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/tratamentos/restauracoes",
+      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente; Prática ou fato operacional que o site não informa (D-13); a resposta orienta perguntar ao consultório"
+    }
+  },
+  {
+    "id": "FAQ-148",
+    "hash": "7dbb69f5ada91784cbdd3194c7d977f8d60499e81629299fdb7fe7a3b3761381",
+    "cluster": "tratamento",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "A limpeza vem antes do clareamento?",
+      "resposta_direta": "Em geral sim. A limpeza prepara a base e remove manchas superficiais. O dentista confirma a ordem na avaliação.",
+      "resposta_completa": "Em geral sim. A limpeza prepara a base e remove manchas superficiais. O dentista confirma a ordem na avaliação.\n\nO site da Dra. Ana descreve a limpeza como preparo para quem vai iniciar um tratamento estético. A sequência exata é definida no exame. Em alguns casos, o dentista pode indicar tratar cáries ou a gengiva primeiro, antes mesmo da limpeza. Tudo isso é definido na avaliação, que é o passo inicial de qualquer clareamento.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/tratamentos/clareamento-dental",
+      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
+    }
+  },
+  {
+    "id": "FAQ-149",
+    "hash": "c0dc0c756bcc33382951ba8eab293fc574f4f0c09bf3850ea9ba3b2b23039059",
+    "cluster": "tratamento",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Adolescente pode fazer clareamento?",
+      "resposta_direta": "O site da Dra. Ana lista adolescentes com a dentição ainda em formação entre os casos que podem precisar de cuidados ou adiar o clareamento.",
+      "resposta_completa": "O site da Dra. Ana lista adolescentes com a dentição ainda em formação entre os casos que podem precisar de cuidados ou adiar o clareamento.\n\nA indicação depende do exame e da fase de desenvolvimento dos dentes. Peça uma avaliação para o dentista dizer se é o momento. Se a pessoa for adolescente, o responsável deve participar da conversa e da decisão. A avaliação ajuda a entender se é o momento e se há outras opções.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/tratamentos/clareamento-dental",
+      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente; Atendimento a crianças a partir de 7 anos (D-08)"
+    }
+  },
+  {
+    "id": "FAQ-150",
+    "hash": "03d764dc413a9773de535027b19e08d491e250c1ec0514987873955c407d3a49",
+    "cluster": "tratamento",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Grávida pode fazer clareamento?",
+      "resposta_direta": "O site da Dra. Ana lista gestantes e lactantes entre os casos em que o clareamento pode ser adiado. A orientação do seu caso vem da avaliação.",
+      "resposta_completa": "O site da Dra. Ana lista gestantes e lactantes entre os casos em que o clareamento pode ser adiado. A orientação do seu caso vem da avaliação.\n\nAvise ao agendar que está grávida ou amamentando. Cuidados com a gengiva e a limpeza podem continuar, conforme o dentista indicar. Se estiver grávida, o foco costuma ser manter a saúde da gengiva e adiar procedimentos estéticos. O dentista conversa com você e indica o que é seguro no seu momento.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/tratamentos/clareamento-dental",
+      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
+    }
+  },
+  {
+    "id": "FAQ-162",
+    "hash": "02445b3d48a3cb72ca2c7c4fc94afc1a24b8043ee0a33e546a57f92e8a1cb35c",
+    "cluster": "tratamento",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Dá para extrair mais de um dente na mesma consulta?",
+      "resposta_direta": "Depende de quantos dentes, de onde estão e da sua saúde. O dentista decide no planejamento se a extração é feita numa sessão ou em etapas.",
+      "resposta_completa": "Depende de quantos dentes, de onde estão e da sua saúde. O dentista decide no planejamento se a extração é feita numa sessão ou em etapas.\n\nO site da Dra. Ana diz que o procedimento costuma ser em uma sessão, com retorno, mas o número de dentes por sessão é decisão clínica e ainda depende de confirmação do escopo. Pergunte na avaliação.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/tratamentos/cirurgia-oral",
+      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente; Escopo de cirurgia oral e de dentes inclusos; local, abordagem e cuidados pós-operatórios (D-05, D-06); Duração da consulta (40 a 60 minutos, em média) e/ou duração e número de sessões de tratamento (D-01, D-02) ainda não confirmados pela Dra. Ana"
+    }
+  },
+  {
+    "id": "FAQ-163",
+    "hash": "f07488de930c54958a0c9e7e4c680a350062ada77f5ad503331f80d1ba9bbce3",
+    "cluster": "tratamento",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Preciso tomar antibiótico antes ou depois da extração?",
+      "resposta_direta": "Não existe regra única, e quem decide é o dentista, conforme o seu caso. Não tome nem pare medicamentos por conta própria; conte ao dentista os remédios que você usa.",
+      "resposta_completa": "Não existe regra única, e quem decide é o dentista, conforme o seu caso. Não tome nem pare medicamentos por conta própria; conte ao dentista os remédios que você usa.\n\nA medicação é prescrita depois do exame e deve ser tomada como orientado. O site da Dra. Ana fala em medicação conforme prescrito. Esta resposta não indica remédios nem doses.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/tratamentos/cirurgia-oral",
+      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente; Escopo de cirurgia oral e de dentes inclusos; local, abordagem e cuidados pós-operatórios (D-05, D-06)"
+    }
+  },
+  {
+    "id": "FAQ-164",
+    "hash": "30d4dae8a37cceada98997af816f4e405f8846737b197a09b8b219fb9dcc1415",
+    "cluster": "tratamento",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Preciso de acompanhante para extrair o siso?",
+      "resposta_direta": "O site da Dra. Ana diz que, em alguns casos, é recomendado ir acompanhado. Se o seu caso pede isso, a orientação vem antes da data.",
+      "resposta_completa": "O site da Dra. Ana diz que, em alguns casos, é recomendado ir acompanhado. Se o seu caso pede isso, a orientação vem antes da data.\n\nPergunte ao agendar e combine o dia com antecedência. Ir acompanhado costuma ser útil em procedimentos mais longos ou quando há receio. Se for sozinho, combine com o consultório o que fazer em caso de tontura. Evite dirigir se o dentista orientar. Ter alguém por perto nas primeiras horas costuma dar mais segurança.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/tratamentos/cirurgia-oral",
+      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente; Escopo de cirurgia oral e de dentes inclusos; local, abordagem e cuidados pós-operatórios (D-05, D-06)"
+    }
+  },
+  {
+    "id": "FAQ-173",
+    "hash": "4e3faa534f35a6b249ba3caf1978bd1ff9ee48ab3631ae5d4669e6b1158139e3",
+    "cluster": "tratamento",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Qual a diferença entre implante e prótese removível?",
+      "resposta_direta": "A prótese removível é retirada da boca para higienizar, e o implante fica fixo, apoiado no osso, com uma coroa sobre ele. Cada uma tem vantagens e limites.",
+      "resposta_completa": "A prótese removível é retirada da boca para higienizar, e o implante fica fixo, apoiado no osso, com uma coroa sobre ele. Cada uma tem vantagens e limites.\n\nQuem usa prótese removível e busca uma solução mais estável pode avaliar o implante, como cita o site da Dra. Ana. A escolha depende de osso, saúde geral e expectativas, e é decidida depois de exame e conversa.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/tratamentos/implante",
+      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente; Escopo do implante: o que é feito no consultório e o que é encaminhado (D-04)"
+    }
+  },
+  {
+    "id": "FAQ-174",
+    "hash": "6a3ce42ca14ea34a93a911b630cf649e9559ea7f4461a8c3e8c24b5811e33654",
+    "cluster": "tratamento",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Implante é uma cirurgia grande?",
+      "resposta_direta": "É um procedimento cirúrgico feito, segundo o site da Dra. Ana, sob anestesia local, com foco no conforto. A complexidade varia conforme o caso e é explicada antes de decidir.",
+      "resposta_completa": "É um procedimento cirúrgico feito, segundo o site da Dra. Ana, sob anestesia local, com foco no conforto. A complexidade varia conforme o caso e é explicada antes de decidir.\n\nComo em qualquer cirurgia, há riscos, e eles e as alternativas são explicados na avaliação. Se você tem medo, conte logo no início. O escopo exato do que é feito no consultório ainda está em confirmação.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/tratamentos/implante",
+      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente; Escopo do implante: o que é feito no consultório e o que é encaminhado (D-04); Anestesia, pausas e conforto; ausência de sedação divulgada (D-17)"
+    }
+  },
+  {
+    "id": "FAQ-175",
+    "hash": "b77f5c1eb2d8675b92cc2bc364cb76fe823aa351e0993742f272e0a0d6678b0a",
+    "cluster": "tratamento",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "O consultório instala o implante ou só faz a avaliação?",
+      "resposta_direta": "O site descreve a avaliação e o planejamento do implante, mas o escopo exato do que é instalado no consultório e do que é encaminhado ainda depende de confirmação da Dra. Ana.",
+      "resposta_completa": "O site descreve a avaliação e o planejamento do implante, mas o escopo exato do que é instalado no consultório e do que é encaminhado ainda depende de confirmação da Dra. Ana.\n\nPergunte pelo WhatsApp antes de agendar, para saber o que é feito no consultório. Qualquer anúncio de procedimento só deve ser aceito depois que o escopo estiver claro e confirmado.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/tratamentos/implante",
+      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "afirmacoes_a_confirmar": "Escopo do implante: o que é feito no consultório e o que é encaminhado (D-04); Prática ou fato operacional que o site não informa (D-13); a resposta orienta perguntar ao consultório"
+    }
+  },
+  {
+    "id": "FAQ-184",
+    "hash": "1c5c140c04c2d82406c0abc5c15f25f8b044e752fff8112b78961df2f55ee38c",
+    "cluster": "tratamento",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Quem pode indicar a remoção de um dente incluso?",
+      "resposta_direta": "O dentista que examina você e lê a imagem. A indicação depende da posição do dente, dos sintomas e do risco para os vizinhos. Você pode pedir segunda opinião.",
+      "resposta_completa": "O dentista que examina você e lê a imagem. A indicação depende da posição do dente, dos sintomas e do risco para os vizinhos. Você pode pedir segunda opinião.\n\nNo consultório da Dra. Ana, a indicação sai da leitura da imagem e da conversa sobre opções e riscos. Quem recebeu uma indicação e tem dúvidas pode levar a imagem para avaliação.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/tratamentos/cirurgia-buco-maxilo-facial",
+      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente; Escopo de cirurgia oral e de dentes inclusos; local, abordagem e cuidados pós-operatórios (D-05, D-06)"
+    }
+  },
+  {
+    "id": "FAQ-185",
+    "hash": "f4a5341a55d137aa3e1bc4163ad015984deb31e61e511f1f22bb839a3b53e89c",
+    "cluster": "tratamento",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Posso levar a radiografia de outro consultório?",
+      "resposta_direta": "Sim. Leve a radiografia ou a tomografia que já tiver, mesmo de outro consultório. O dentista vê se a imagem basta ou se algum exame complementar é necessário.",
+      "resposta_completa": "Sim. Leve a radiografia ou a tomografia que já tiver, mesmo de outro consultório. O dentista vê se a imagem basta ou se algum exame complementar é necessário.\n\nIsso evita exames repetidos. O site da Dra. Ana pede que você traga a imagem que já tiver para a leitura na avaliação. Se a imagem for antiga ou estiver em um formato difícil de abrir, o dentista pode pedir uma nova. Leve também o nome do consultório de origem.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/tratamentos/cirurgia-buco-maxilo-facial",
+      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
+    }
+  },
+  {
+    "id": "FAQ-186",
+    "hash": "e3d2532157bccbd442d23e71981e86d88185866b180c520271557faa7e8cafdb",
+    "cluster": "tratamento",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Dente retido e dente incluso são a mesma coisa?",
+      "resposta_direta": "Os termos são usados de forma parecida: dente que não conseguiu nascer por completo e ficou coberto, em parte ou totalmente, por gengiva ou osso. O dentista explica o seu caso.",
+      "resposta_completa": "Os termos são usados de forma parecida: dente que não conseguiu nascer por completo e ficou coberto, em parte ou totalmente, por gengiva ou osso. O dentista explica o seu caso.\n\nO site da Dra. Ana usa as duas palavras, incluso e retido, para o mesmo tipo de situação. Peça ao profissional que mostre na imagem onde está o seu dente.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/tratamentos/cirurgia-buco-maxilo-facial",
+      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
+    }
+  },
+  {
+    "id": "FAQ-205",
+    "hash": "82bdf8756401128b02f26f3204667d87bfc47be0025058f0366828ddf615e3b0",
+    "cluster": "primeira_consulta",
+    "requer_revisao_clinica": false,
+    "revisao_clinica": null,
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Quanto tempo leva para conseguir marcar a primeira consulta?",
+      "resposta_direta": "Depende da agenda do momento. O consultório confirma o melhor dia e horário pelo WhatsApp. O site não informa prazo de espera.",
+      "resposta_completa": "Depende da agenda do momento. O consultório confirma o melhor dia e horário pelo WhatsApp. O site não informa prazo de espera.\n\nEscreva contando o que você precisa e a sua disponibilidade. Se houver dor, conte também, para o consultório avaliar a prioridade. Se você tem preferência por dia ou período, informe logo no primeiro contato. O consultório responde com as opções disponíveis.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/primeira-consulta",
+      "fontes": "Site: src/app/(site)/primeira-consulta/page.tsx; src/lib/content.ts",
+      "afirmacoes_a_confirmar": "Horário de atendimento, disponibilidade e prazo de agendamento (D-09) não divulgados"
+    }
+  },
+  {
+    "id": "FAQ-206",
+    "hash": "bf78fc1901dc8db584fe458c1dfcd55ee0f2bb1933185e657962ad16015e75ba",
+    "cluster": "primeira_consulta",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Preciso de exames de sangue antes da primeira consulta?",
+      "resposta_direta": "O site não pede exames de sangue para a avaliação. Se algum exame for necessário, o dentista pede na consulta.",
+      "resposta_completa": "O site não pede exames de sangue para a avaliação. Se algum exame for necessário, o dentista pede na consulta.\n\nLeve radiografias ou exames recentes que já tiver. Se o seu médico pediu cuidados especiais, conte na consulta. Se você tem uma doença que exige acompanhamento, leve os últimos exames. Isso ajuda, mas não é uma exigência divulgada. O dentista decide o que é necessário depois de examinar.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/primeira-consulta",
+      "fontes": "Site: src/app/(site)/primeira-consulta/page.tsx; src/lib/content.ts | Externa: fonte a definir na revisão",
+      "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
+    }
+  },
+  {
+    "id": "FAQ-207",
+    "hash": "bf4de85b51073f5dbebb4d1771b1b098d28d8c57985c43b1812c28eb70214e6c",
+    "cluster": "primeira_consulta",
+    "requer_revisao_clinica": false,
+    "revisao_clinica": null,
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Preciso levar documento com foto na primeira consulta?",
+      "resposta_direta": "O site pede um documento na primeira consulta, sem especificar o tipo. Confirme pelo WhatsApp ao agendar.",
+      "resposta_completa": "O site pede um documento na primeira consulta, sem especificar o tipo. Confirme pelo WhatsApp ao agendar.\n\nLeve também radiografias ou exames recentes, se tiver. A necessidade do documento ainda será confirmada pela Dra. Ana. Se tiver dúvida sobre qual documento levar, pergunte ao agendar, para evitar contratempos no dia. Se você mora com dificuldades de documentação, avise ao agendar, para o consultório orientar.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/primeira-consulta",
+      "fontes": "Site: src/app/(site)/primeira-consulta/page.tsx; src/lib/content.ts",
+      "afirmacoes_a_confirmar": "Prática ou fato operacional que o site não informa (D-13); a resposta orienta perguntar ao consultório"
+    }
+  },
+  {
+    "id": "FAQ-208",
+    "hash": "5ec83c553722a321243b1326fd3462434934e96f8cf40077354731ff4609b991",
+    "cluster": "primeira_consulta",
+    "requer_revisao_clinica": false,
+    "revisao_clinica": null,
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Posso levar meu filho na primeira consulta?",
+      "resposta_direta": "O site informa que o atendimento é para crianças a partir de 7 anos de idade. Combine o horário pelo WhatsApp e conte a idade da criança.",
+      "resposta_completa": "O site informa que o atendimento é para crianças a partir de 7 anos de idade. Combine o horário pelo WhatsApp e conte a idade da criança.\n\nSe a criança tiver medo, avise antes. A política de idade ainda será confirmada pela Dra. Ana, e para crianças menores é preciso procurar outro profissional. Se a criança estiver nervosa, vale conversar com ela antes sobre como será: uma conversa e um exame, com tudo explicado. Avise o consultório do receio dela. Leve também a carteirinha de vacinação, se desejar, embora isso não seja uma exigência divulgada.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/primeira-consulta",
+      "fontes": "Site: src/app/(site)/primeira-consulta/page.tsx; src/lib/content.ts",
+      "afirmacoes_a_confirmar": "Atendimento a crianças a partir de 7 anos (D-08)"
+    }
+  },
+  {
+    "id": "FAQ-209",
+    "hash": "669a4531c40beba6b4c8789efd0c7bc98d0d802fc318080c41c547b41a9d6335",
+    "cluster": "primeira_consulta",
+    "requer_revisao_clinica": false,
+    "revisao_clinica": null,
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "O plano de tratamento é entregue por escrito?",
+      "resposta_direta": "O site fala em plano de tratamento e orçamento apresentados depois da avaliação, mas não diz se há documento escrito. Pergunte na consulta.",
+      "resposta_completa": "O site fala em plano de tratamento e orçamento apresentados depois da avaliação, mas não diz se há documento escrito. Pergunte na consulta.\n\nPeça o plano por escrito se quiser levar para casa ou mostrar a outro profissional. Como o consultório faz isso precisa ser confirmado pela Dra. Ana. Se o consultório entregar o plano impresso ou digital, guarde bem. Se não entregar, anote as etapas e peça que o dentista confirme o que você registrou.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/primeira-consulta",
+      "fontes": "Site: src/app/(site)/primeira-consulta/page.tsx; src/lib/content.ts",
+      "afirmacoes_a_confirmar": "Prática ou fato operacional que o site não informa (D-13); a resposta orienta perguntar ao consultório"
+    }
+  },
+  {
+    "id": "FAQ-210",
+    "hash": "d6d5ee026d44a3ce435d8b20ef4c0b68511476699e905b4dd16ddc533a12448f",
+    "cluster": "primeira_consulta",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "A primeira consulta é a mesma para quem está com urgência?",
+      "resposta_direta": "Não necessariamente. Em urgência, o foco inicial é entender e aliviar o problema, e a avaliação completa pode ser organizada depois. Depende do caso e da agenda.",
+      "resposta_completa": "Não necessariamente. Em urgência, o foco inicial é entender e aliviar o problema, e a avaliação completa pode ser organizada depois. Depende do caso e da agenda.\n\nDescreva o que sente pelo WhatsApp, que não é canal de emergência. Sinais como dificuldade para respirar ou engolir pedem pronto-socorro ou o 192. Em urgência, o primeiro passo é aliviar o desconforto. Depois, quando você estiver melhor, a avaliação completa organiza o resto do cuidado, sem pressa.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/primeira-consulta",
+      "fontes": "Site: src/app/(site)/primeira-consulta/page.tsx; src/lib/content.ts | Externa (aberta e confirmada): https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/samu-192 | Demais afirmações clínicas: fonte a definir na revisão",
+      "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente; Triagem de urgência, sinais de alerta e primeiros cuidados (D-07, D-06, J-05)"
+    }
+  },
+  {
+    "id": "FAQ-211",
+    "hash": "98959f04843a3ef4df0ce1542fd7d49f5951e562261c21c39a677d8db997eb50",
+    "cluster": "primeira_consulta",
+    "requer_revisao_clinica": false,
+    "revisao_clinica": null,
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "O que acontece se eu me atrasar para a consulta?",
+      "resposta_direta": "O site não traz regras sobre atrasos. Avise pelo WhatsApp assim que souber, para o consultório decidir como proceder.",
+      "resposta_completa": "O site não traz regras sobre atrasos. Avise pelo WhatsApp assim que souber, para o consultório decidir como proceder.\n\nComo a consulta pode levar de 40 a 60 minutos, em média, um atraso grande pode exigir remarcar. A política precisa ser confirmada pela Dra. Ana. Se chegar atrasado, o tempo da consulta pode ser reduzido para respeitar o próximo horário. Se isso acontecer com frequência, converse com o consultório sobre horários melhores.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/primeira-consulta",
+      "fontes": "Site: src/app/(site)/primeira-consulta/page.tsx; src/lib/content.ts",
+      "afirmacoes_a_confirmar": "Duração da consulta (40 a 60 minutos, em média) e/ou duração e número de sessões de tratamento (D-01, D-02) ainda não confirmados pela Dra. Ana; Horário de atendimento, disponibilidade e prazo de agendamento (D-09) não divulgados"
+    }
+  },
+  {
+    "id": "FAQ-212",
+    "hash": "90ff09c86fcf854bb11563942792f7b39ad6059d1c71ee197ec689aacfe25408",
+    "cluster": "primeira_consulta",
+    "requer_revisao_clinica": false,
+    "revisao_clinica": null,
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Como falo com o consultório depois da consulta?",
+      "resposta_direta": "O site diz que o WhatsApp da Dra. Ana serve para dúvidas, agendamentos e retornos. Em urgência, o WhatsApp não é canal de emergência.",
+      "resposta_completa": "O site diz que o WhatsApp da Dra. Ana serve para dúvidas, agendamentos e retornos. Em urgência, o WhatsApp não é canal de emergência.\n\nA orientação por mensagem não substitui o exame, e a prática de resposta ainda depende de confirmação da Dra. Ana, inclusive o tempo de resposta. Guarde a conversa com o consultório, para consultar orientações depois. Em caso de sintomas novos depois de um procedimento, avise logo e descreva o que sente.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/primeira-consulta",
+      "fontes": "Site: src/app/(site)/primeira-consulta/page.tsx; src/lib/content.ts",
+      "afirmacoes_a_confirmar": "Práticas operacionais: retorno incluído no plano, remarcação, registro fotográfico, resposta pelo WhatsApp (D-13, J-02)"
+    }
+  },
+  {
+    "id": "FAQ-213",
+    "hash": "f71122aa20970d3009bfa3f7935c8c52ca7e558afb3c19cc0172dc4cad855818",
+    "cluster": "primeira_consulta",
+    "requer_revisao_clinica": false,
+    "revisao_clinica": null,
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Quanto tempo antes devo chegar ao consultório?",
+      "resposta_direta": "O site não informa. Pergunte pelo WhatsApp, e chegue com tempo para se localizar, principalmente se for a primeira vez.",
+      "resposta_completa": "O site não informa. Pergunte pelo WhatsApp, e chegue com tempo para se localizar, principalmente se for a primeira vez.\n\nSe você precisa preencher informações de saúde, um tempo a mais ajuda. A orientação definitiva vem do consultório. Se for a primeira vez, chegue um pouco mais cedo para se localizar e se acalmar. O endereço e a rota estão na página de contato.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/primeira-consulta",
+      "fontes": "Site: src/app/(site)/primeira-consulta/page.tsx; src/lib/content.ts",
+      "afirmacoes_a_confirmar": "Horário de atendimento, disponibilidade e prazo de agendamento (D-09) não divulgados"
+    }
+  },
+  {
+    "id": "FAQ-214",
+    "hash": "416cdd01e565fea578b069ffcb7d729b3ef4afaf781944fc8ac197af53d4e8c4",
+    "cluster": "primeira_consulta",
+    "requer_revisao_clinica": false,
+    "revisao_clinica": null,
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Posso agendar a primeira consulta para outra pessoa?",
+      "resposta_direta": "Você pode entrar em contato em nome de outra pessoa, mas é importante informar nome, idade e o motivo. Quem será examinado precisa estar presente.",
+      "resposta_completa": "Você pode entrar em contato em nome de outra pessoa, mas é importante informar nome, idade e o motivo. Quem será examinado precisa estar presente.\n\nSe for um responsável marcando para uma criança, informe a idade. O atendimento é para crianças a partir de 7 anos. Se for para um idoso ou alguém dependente, informe o que for importante sobre a saúde dele. Quem for examinado precisa dar o consentimento para o atendimento.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/primeira-consulta",
+      "fontes": "Site: src/app/(site)/primeira-consulta/page.tsx; src/lib/content.ts",
+      "afirmacoes_a_confirmar": "Atendimento a crianças a partir de 7 anos (D-08)"
+    }
+  },
+  {
+    "id": "FAQ-215",
+    "hash": "27854246620d206960a2554c3cb8b56d699b2db71f430de981a8a506a1de60b4",
+    "cluster": "primeira_consulta",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "A primeira consulta é presencial ou posso fazer online?",
+      "resposta_direta": "A avaliação é presencial, porque depende de exame clínico. O WhatsApp serve para tirar dúvidas e agendar, mas a orientação por mensagem não substitui o exame.",
+      "resposta_completa": "A avaliação é presencial, porque depende de exame clínico. O WhatsApp serve para tirar dúvidas e agendar, mas a orientação por mensagem não substitui o exame.\n\nO site não divulga atendimento por vídeo. Se você tem interesse, pergunte ao consultório. Para a avaliação, o consultório da Vila Bruna recebe você pessoalmente. Pelo WhatsApp, você pode agendar e tirar dúvidas antes. Se tiver alguma limitação para ir ao consultório, comente ao agendar.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/primeira-consulta",
+      "fontes": "Site: src/app/(site)/primeira-consulta/page.tsx; src/lib/content.ts | Externa: fonte a definir na revisão",
+      "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
+    }
+  },
+  {
+    "id": "FAQ-216",
+    "hash": "7499840970d821aa1ec1f3a9b41a8b20a84909907150e0b3fae0222477f69c10",
+    "cluster": "primeira_consulta",
+    "requer_revisao_clinica": false,
+    "revisao_clinica": null,
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Como confirmo a consulta e qual canal devo usar?",
+      "resposta_direta": "Você pode agendar e confirmar pelo WhatsApp (11) 93922-2289 ou pelo formulário do site. Escolha o canal que for mais confortável para você.",
+      "resposta_completa": "Você pode agendar e confirmar pelo WhatsApp (11) 93922-2289 ou pelo formulário do site. Escolha o canal que for mais confortável para você.\n\nA Dra. Ana confirma o melhor dia e horário para o seu primeiro encontro. Se precisar mudar, avise com antecedência. Se precisar de ajuda para se localizar, peça orientações no momento da confirmação. É mais prático resolver essas dúvidas antes do dia.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/primeira-consulta",
+      "fontes": "Site: src/app/(site)/primeira-consulta/page.tsx; src/lib/content.ts",
+      "afirmacoes_a_confirmar": "Horário de atendimento, disponibilidade e prazo de agendamento (D-09) não divulgados"
+    }
+  },
+  {
+    "id": "FAQ-232",
+    "hash": "f2578597068a219d299585295aaad031e1f7a66e43e5c18e35b2aaab3c5f3e5f",
+    "cluster": "medo",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Posso mudar de ideia no meio da consulta?",
+      "resposta_direta": "Pode. Você pode pedir para parar ou adiar qualquer etapa. O site da Dra. Ana diz que nada é feito sem a sua autorização.",
+      "resposta_completa": "Pode. Você pode pedir para parar ou adiar qualquer etapa. O site da Dra. Ana diz que nada é feito sem a sua autorização.\n\nSe ficar desconfortável, diga. O dentista explica o que acontece se for interrompido e combina o que fazer em seguida. Mudar de ideia é um direito. O dentista explica as consequências de interromper e combina com você como seguir depois, sem constrangimento.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/medo-de-dentista",
+      "fontes": "Site: src/app/(site)/medo-de-dentista/page.tsx | Externa: fonte a definir na revisão",
+      "afirmacoes_a_confirmar": "Anestesia, pausas e conforto; ausência de sedação divulgada (D-17)"
+    }
+  },
+  {
+    "id": "FAQ-233",
+    "hash": "1ad6923a656fddbf6f8f9efcc8f4e7b8b74f81287df7e2d602f17bb189df25ce",
+    "cluster": "medo",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "O consultório oferece sedação para quem tem muito medo?",
+      "resposta_direta": "O site não informa que o consultório ofereça sedação. Se isso é importante para você, pergunte pelo WhatsApp antes de agendar.",
+      "resposta_completa": "O site não informa que o consultório ofereça sedação. Se isso é importante para você, pergunte pelo WhatsApp antes de agendar.\n\nA Dra. Ana precisa confirmar se oferece sedação, e esta resposta será atualizada. O que o site descreve é anestesia local, pausas combinadas e acolhimento. Se a sedação for importante para você, procure um profissional que a ofereça e que tenha habilitação para isso, e pergunte como funciona. Para quem tem medo intenso, outras estratégias, como pausas e conversa, também ajudam.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/medo-de-dentista",
+      "fontes": "Site: src/app/(site)/medo-de-dentista/page.tsx | Externa: fonte a definir na revisão",
+      "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente; Anestesia, pausas e conforto; ausência de sedação divulgada (D-17); Prática ou fato operacional que o site não informa (D-13); a resposta orienta perguntar ao consultório"
+    }
+  },
+  {
+    "id": "FAQ-234",
+    "hash": "725ab024ae5167c751a59d83356a3312e9f07472721bbcebea42ab6e83fa7197",
+    "cluster": "medo",
+    "requer_revisao_clinica": false,
+    "revisao_clinica": null,
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Posso ouvir música ou usar fones durante o atendimento?",
+      "resposta_direta": "O site não informa. Pergunte ao consultório antes de agendar, pois pode depender do procedimento e das condições de segurança.",
+      "resposta_completa": "O site não informa. Pergunte ao consultório antes de agendar, pois pode depender do procedimento e das condições de segurança.\n\nSe a música ajuda você a relaxar, peça. O que o site afirma é que as pausas e os sinais de conforto são combinados com você. O uso de fones depende de a comunicação com o dentista continuar possível durante o procedimento. Combine sinais de pausa que não dependam de ouvir.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/medo-de-dentista",
+      "fontes": "Site: src/app/(site)/medo-de-dentista/page.tsx",
+      "afirmacoes_a_confirmar": "Prática ou fato operacional que o site não informa (D-13); a resposta orienta perguntar ao consultório"
+    }
+  },
+  {
+    "id": "FAQ-235",
+    "hash": "b34c1a16a067db74f051160611987f000a9f06db0e26623e8588fe96eadfd49e",
+    "cluster": "medo",
+    "requer_revisao_clinica": false,
+    "revisao_clinica": null,
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "O dentista explica tudo antes de começar o procedimento?",
+      "resposta_direta": "No consultório da Dra. Ana, o site diz que cada passo é explicado antes, em linguagem simples, para você ter clareza e controle.",
+      "resposta_completa": "No consultório da Dra. Ana, o site diz que cada passo é explicado antes, em linguagem simples, para você ter clareza e controle.\n\nSe algo não ficar claro, peça para repetir. Saber o que vai acontecer diminui a ansiedade. Se algum termo não for compreensível, peça para o dentista reformular. Saber o que vai acontecer é uma das formas mais eficazes de diminuir a ansiedade.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/medo-de-dentista",
+      "fontes": "Site: src/app/(site)/medo-de-dentista/page.tsx",
+      "afirmacoes_a_confirmar": "Nenhuma afirmação nova: o texto reaproveita fatos já publicados no site"
+    }
+  },
+  {
+    "id": "FAQ-236",
+    "hash": "eb5e6176af56e5cde5ee7011a14ad210bf9530a774a6c143f013e6efa4e32a09",
+    "cluster": "medo",
+    "requer_revisao_clinica": false,
+    "revisao_clinica": null,
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Posso ver os instrumentos antes do procedimento?",
+      "resposta_direta": "O site não informa. Você pode pedir ao dentista que mostre e explique o que vai usar, e ele decide como atender ao seu pedido.",
+      "resposta_completa": "O site não informa. Você pode pedir ao dentista que mostre e explique o que vai usar, e ele decide como atender ao seu pedido.\n\nPedir para ver e entender os instrumentos costuma ajudar quem tem receio. Combine isso na primeira conversa. Perguntar não atrapalha: a curiosidade é parte da confiança. Se algum instrumento assustar, diga e peça uma explicação simples sobre para que serve.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/medo-de-dentista",
+      "fontes": "Site: src/app/(site)/medo-de-dentista/page.tsx",
+      "afirmacoes_a_confirmar": "Prática ou fato operacional que o site não informa (D-13); a resposta orienta perguntar ao consultório"
+    }
+  },
+  {
+    "id": "FAQ-237",
+    "hash": "8409191b6d6b479c956321ef60a38b4b4d487b00c2397d99580aeb4b802e3ef3",
+    "cluster": "medo",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "A anestesia é sempre necessária no tratamento?",
+      "resposta_direta": "Não necessariamente. Depende do procedimento e da sua sensibilidade. O dentista explica antes se será usada e por quê.",
+      "resposta_completa": "Não necessariamente. Depende do procedimento e da sua sensibilidade. O dentista explica antes se será usada e por quê.\n\nAlguns procedimentos, como cirurgias, são feitos com anestesia local, segundo o site da Dra. Ana. Pergunte no seu caso e conte se tem medo. Alguns procedimentos rápidos e superficiais podem dispensar anestesia, e outros, como cirurgias, a exigem. O dentista explica no seu caso, e você pode pedir para ser anestesiado se tiver medo de sentir incômodo.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/medo-de-dentista",
+      "fontes": "Site: src/app/(site)/medo-de-dentista/page.tsx | Externa: fonte a definir na revisão",
+      "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente; Anestesia, pausas e conforto; ausência de sedação divulgada (D-17)"
+    }
+  },
+  {
+    "id": "FAQ-238",
+    "hash": "35caae646c89b2f5269d9e1d833d01cf44d6b52e2d811c71fe4091c55121a8a1",
+    "cluster": "medo",
+    "requer_revisao_clinica": false,
+    "revisao_clinica": null,
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Vale marcar uma consulta só para conhecer o consultório?",
+      "resposta_direta": "Pode valer, se isso ajudar a diminuir o medo. Pergunte pelo WhatsApp se é possível uma visita ou conversa antes. A primeira consulta também pode ser apenas conversa e avaliação.",
+      "resposta_completa": "Pode valer, se isso ajudar a diminuir o medo. Pergunte pelo WhatsApp se é possível uma visita ou conversa antes. A primeira consulta também pode ser apenas conversa e avaliação.\n\nO site não informa se há visita sem consulta, então confirme. A primeira consulta pode ser o seu primeiro passo, sem pressa. Mesmo uma visita curta, para conhecer o espaço e a equipe, pode ajudar. Se isso não for possível, a primeira consulta de conversa cumpre papel parecido, e você escolhe o ritmo.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/medo-de-dentista",
+      "fontes": "Site: src/app/(site)/medo-de-dentista/page.tsx",
+      "afirmacoes_a_confirmar": "Prática ou fato operacional que o site não informa (D-13); a resposta orienta perguntar ao consultório"
+    }
+  },
+  {
+    "id": "FAQ-239",
+    "hash": "8d53c918b80158e3af4ef0503f1a0b9c0c2ad39988f4b44dbb3d89ea6f890680",
+    "cluster": "medo",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Devo avisar ao agendar que tenho pânico de dentista?",
+      "resposta_direta": "Sim. Avisar ao agendar permite ao consultório se preparar e conduzir a consulta com mais cuidado. Pelo WhatsApp você pode contar o que mais assusta.",
+      "resposta_completa": "Sim. Avisar ao agendar permite ao consultório se preparar e conduzir a consulta com mais cuidado. Pelo WhatsApp você pode contar o que mais assusta.\n\nO site recomenda contar o medo logo no início. Quem avisa antes costuma se sentir mais seguro no dia. Não é necessário usar a palavra pânico: descreva o que sente e o que costuma acontecer, para o consultório se organizar. Pedir um horário com mais calma também é legítimo.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/medo-de-dentista",
+      "fontes": "Site: src/app/(site)/medo-de-dentista/page.tsx | Externa: fonte a definir na revisão",
+      "afirmacoes_a_confirmar": "Anestesia, pausas e conforto; ausência de sedação divulgada (D-17)"
+    }
+  },
+  {
+    "id": "FAQ-240",
+    "hash": "e5d21c35fdf326374b7800151b361a68a9b22dff57a8eb1c21886e90436eed88",
+    "cluster": "medo",
+    "requer_revisao_clinica": false,
+    "revisao_clinica": null,
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "O medo de dentista é comum?",
+      "resposta_direta": "Sim, muito. Muita gente sente receio da dor, de agulhas, de barulhos ou de ser julgada. Falar sobre isso ajuda o dentista a cuidar de você.",
+      "resposta_completa": "Sim, muito. Muita gente sente receio da dor, de agulhas, de barulhos ou de ser julgada. Falar sobre isso ajuda o dentista a cuidar de você.\n\nO site da Dra. Ana trata o medo como um receio comum e reconhece vergonha, experiências ruins e ansiedade como situações frequentes. Quem sente medo não está sozinho, e dividir o que sente ajuda o dentista a atender melhor. Muita gente volta a cuidar da boca depois de encontrar um atendimento com paciência e explicações. Esse receio não diz nada sobre você: é uma reação comum.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/medo-de-dentista",
+      "fontes": "Site: src/app/(site)/medo-de-dentista/page.tsx",
+      "afirmacoes_a_confirmar": "Nenhuma afirmação nova: o texto reaproveita fatos já publicados no site"
+    }
+  },
+  {
+    "id": "FAQ-241",
+    "hash": "0e022872a8a7bc566db0195024c903b9c6cc28879810d9c04b0be1ca90e3787e",
+    "cluster": "medo",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "O que fazer se eu sentir desconforto durante o procedimento?",
+      "resposta_direta": "Faça o sinal combinado e avise. O dentista pausa, avalia o que está acontecendo e pode reforçar a anestesia ou ajustar a técnica.",
+      "resposta_completa": "Faça o sinal combinado e avise. O dentista pausa, avalia o que está acontecendo e pode reforçar a anestesia ou ajustar a técnica.\n\nNão aguente em silêncio. Pausar faz parte do atendimento. O site da Dra. Ana diz que as pausas são combinadas com você e que a anestesia é aplicada com cuidado. Depois do procedimento, converse sobre o que incomodou, para o próximo atendimento ser melhor. Não é preciso suportar para não atrapalhar: o conforto faz parte da qualidade do atendimento.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/medo-de-dentista",
+      "fontes": "Site: src/app/(site)/medo-de-dentista/page.tsx | Externa: fonte a definir na revisão",
+      "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente; Anestesia, pausas e conforto; ausência de sedação divulgada (D-17)"
+    }
+  },
+  {
+    "id": "FAQ-250",
+    "hash": "4b1659442429bbe23cfd2dcd8c2024690d60b714e851c93fc0088e50950ba089",
+    "cluster": "urgencia",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Dentista particular atende urgência aos domingos e feriados?",
+      "resposta_direta": "Depende de cada consultório. O horário da Dra. Ana não está divulgado, e a urgência é atendida conforme a agenda. O site não informa atendimento aos domingos e feriados.",
+      "resposta_completa": "Depende de cada consultório. O horário da Dra. Ana não está divulgado, e a urgência é atendida conforme a agenda. O site não informa atendimento aos domingos e feriados.\n\nSe você precisa de atendimento nesses dias, procure um serviço que informe esse horário. Em sinais de alerta, vá ao pronto-socorro ou ligue 192. Se o consultório não tiver horário, procure um serviço de pronto atendimento e leve a lista de medicamentos que você usa.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/urgencia-odontologica",
+      "fontes": "Site: src/app/(site)/urgencia-odontologica/page.tsx; src/lib/content.ts | Externa (aberta e confirmada): https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/samu-192 | Demais afirmações clínicas: fonte a definir na revisão",
+      "afirmacoes_a_confirmar": "Triagem de urgência, sinais de alerta e primeiros cuidados (D-07, D-06, J-05); Horário de atendimento, disponibilidade e prazo de agendamento (D-09) não divulgados"
+    }
+  },
+  {
+    "id": "FAQ-251",
+    "hash": "f262692562ad95b7242196b79a8bdacff92adec1f2b958528efeab3f57bbcc99",
+    "cluster": "urgencia",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "O WhatsApp serve para emergência odontológica?",
+      "resposta_direta": "Não. O WhatsApp serve para descrever o caso, receber orientação inicial e agendar, mas não é canal de emergência e não substitui o exame.",
+      "resposta_completa": "Não. O WhatsApp serve para descrever o caso, receber orientação inicial e agendar, mas não é canal de emergência e não substitui o exame.\n\nEm emergência, ligue 192 ou vá a um pronto-socorro. Escrever para o consultório não garante resposta imediata. Use o WhatsApp para descrever o caso e agendar. Se o problema piorar muito rápido, não aguarde resposta: ligue 192 ou vá a um pronto-socorro.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/urgencia-odontologica",
+      "fontes": "Site: src/app/(site)/urgencia-odontologica/page.tsx; src/lib/content.ts | Externa (aberta e confirmada): https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/samu-192 | Demais afirmações clínicas: fonte a definir na revisão",
+      "afirmacoes_a_confirmar": "Triagem de urgência, sinais de alerta e primeiros cuidados (D-07, D-06, J-05)"
+    }
+  },
+  {
+    "id": "FAQ-252",
+    "hash": "359d393c58730da6ac1cd13a156189c00294d202a58efbb660fd326c4b5d56a2",
+    "cluster": "urgencia",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Posso ir direto ao consultório sem avisar quando estou com dor?",
+      "resposta_direta": "É melhor avisar antes, pelo WhatsApp, porque o atendimento de urgência depende da agenda. Sem aviso, pode não haver horário.",
+      "resposta_completa": "É melhor avisar antes, pelo WhatsApp, porque o atendimento de urgência depende da agenda. Sem aviso, pode não haver horário.\n\nConte o que sente e peça orientação sobre o melhor momento. Se houver sinais de alerta, procure pronto-socorro. Ao escrever, descreva o que sente e desde quando. Se houver horário, o consultório orienta como proceder. Evite sair de casa sem confirmar para não se deslocar à toa.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/urgencia-odontologica",
+      "fontes": "Site: src/app/(site)/urgencia-odontologica/page.tsx; src/lib/content.ts | Externa (aberta e confirmada): https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/samu-192 | Demais afirmações clínicas: fonte a definir na revisão",
+      "afirmacoes_a_confirmar": "Triagem de urgência, sinais de alerta e primeiros cuidados (D-07, D-06, J-05); Horário de atendimento, disponibilidade e prazo de agendamento (D-09) não divulgados"
+    }
+  },
+  {
+    "id": "FAQ-253",
+    "hash": "5ba014f7c753700829e07ef39e5efab7bc59340a570bb0561540ffdf68e6d132",
+    "cluster": "urgencia",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Siso inflamado é urgência?",
+      "resposta_direta": "Pode ser. O site cita siso inflamado ou dolorido entre os casos de consultório. Se houver febre, inchaço que se espalha ou dificuldade para abrir a boca, engolir ou respirar, procure atendimento rápido.",
+      "resposta_completa": "Pode ser. O site cita siso inflamado ou dolorido entre os casos de consultório. Se houver febre, inchaço que se espalha ou dificuldade para abrir a boca, engolir ou respirar, procure atendimento rápido.\n\nA Dra. Ana atende urgência conforme a agenda. O WhatsApp não é canal de emergência. Se o siso estiver inflamado, evite mastigar do lado e mantenha a higiene suave. O dentista examina e decide se é preciso tratar a inflamação antes de qualquer remoção.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/urgencia-odontologica",
+      "fontes": "Site: src/app/(site)/urgencia-odontologica/page.tsx; src/lib/content.ts | Externa (aberta e confirmada): https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/samu-192 | Demais afirmações clínicas: fonte a definir na revisão",
+      "afirmacoes_a_confirmar": "Triagem de urgência, sinais de alerta e primeiros cuidados (D-07, D-06, J-05); Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente; Escopo de cirurgia oral e de dentes inclusos; local, abordagem e cuidados pós-operatórios (D-05, D-06)"
+    }
+  },
+  {
+    "id": "FAQ-254",
+    "hash": "8e6d2f39166b14d651c797aecc2087266b6d61e66af7695df0e623f216e8e57e",
+    "cluster": "urgencia",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Quanto custa um atendimento de urgência odontológica?",
+      "resposta_direta": "O site não informa valor. O atendimento é particular, e o valor da consulta é informado pelo WhatsApp. Depois do exame, os próximos passos e o orçamento são explicados.",
+      "resposta_completa": "O site não informa valor. O atendimento é particular, e o valor da consulta é informado pelo WhatsApp. Depois do exame, os próximos passos e o orçamento são explicados.\n\nO foco inicial é aliviar o desconforto e estabilizar a situação, sem compromisso de fechar tratamento na hora. Pergunte o valor ao descrever o caso. O orçamento de qualquer tratamento depois do atendimento é apresentado sem pressão e só depois do exame.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/urgencia-odontologica",
+      "fontes": "Site: src/app/(site)/urgencia-odontologica/page.tsx; src/lib/content.ts | Externa: fonte a definir na revisão",
+      "afirmacoes_a_confirmar": "Triagem de urgência, sinais de alerta e primeiros cuidados (D-07, D-06, J-05); Redação sobre valor, orçamento e pagamento (J-01, J-02, J-06) a ser lida pelo jurídico; sem valores nem modalidade"
+    }
+  },
+  {
+    "id": "FAQ-255",
+    "hash": "f66baaf06f4b8b415fd4a3814476de7a9e9753e156c1b37342d4ea9cf1e7d3df",
+    "cluster": "urgencia",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "O atendimento de urgência também é particular?",
+      "resposta_direta": "Sim. O atendimento é particular, sem convênio, também em urgência. Depois do atendimento inicial, a Dra. Ana explica os próximos passos e o orçamento.",
+      "resposta_completa": "Sim. O atendimento é particular, sem convênio, também em urgência. Depois do atendimento inicial, a Dra. Ana explica os próximos passos e o orçamento.\n\nO site diz que não há compromisso de fechar tratamento na hora. O valor da consulta é informado pelo WhatsApp. Peça informações sobre o valor da consulta e sobre como funciona o pagamento ao agendar. As condições são informadas no atendimento, pelo WhatsApp.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/urgencia-odontologica",
+      "fontes": "Site: src/app/(site)/urgencia-odontologica/page.tsx; src/lib/content.ts | Externa: fonte a definir na revisão",
+      "afirmacoes_a_confirmar": "Triagem de urgência, sinais de alerta e primeiros cuidados (D-07, D-06, J-05); Redação sobre valor, orçamento e pagamento (J-01, J-02, J-06) a ser lida pelo jurídico; sem valores nem modalidade"
+    }
+  },
+  {
+    "id": "FAQ-256",
+    "hash": "4333269354d11c629d8a3a9f68eb2677d526ce6a1138625e5e2f1b388f33eac5",
+    "cluster": "urgencia",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Trauma na boca com sangramento: quando ir ao pronto-socorro?",
+      "resposta_direta": "Quando o sangramento não para com compressão firme, houve batida na cabeça, desmaio, dificuldade para respirar ou engolir ou o inchaço cresce rápido. Nesses casos, vá ao pronto-socorro ou ligue 192.",
+      "resposta_completa": "Quando o sangramento não para com compressão firme, houve batida na cabeça, desmaio, dificuldade para respirar ou engolir ou o inchaço cresce rápido. Nesses casos, vá ao pronto-socorro ou ligue 192.\n\nPara trauma que não envolve esses sinais, procure o dentista. A Dra. Ana atende urgência conforme a agenda, e o WhatsApp não é canal de emergência.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/urgencia-odontologica",
+      "fontes": "Site: src/app/(site)/urgencia-odontologica/page.tsx; src/lib/content.ts | Externa (aberta e confirmada): https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/samu-192 | Demais afirmações clínicas: fonte a definir na revisão",
+      "afirmacoes_a_confirmar": "Triagem de urgência, sinais de alerta e primeiros cuidados (D-07, D-06, J-05); Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
+    }
+  },
+  {
+    "id": "FAQ-271",
+    "hash": "3010e4f23a6acc122bd95a0eb1fd076785da522c29423681c31c5af76ec5fae3",
+    "cluster": "confianca",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "As informações do site substituem uma consulta?",
+      "resposta_direta": "Não. O site é informativo e as respostas são gerais. Diagnóstico e tratamento dependem de exame feito por um dentista.",
+      "resposta_completa": "Não. O site é informativo e as respostas são gerais. Diagnóstico e tratamento dependem de exame feito por um dentista.\n\nA orientação por WhatsApp também não substitui o exame. Em dúvida sobre o seu caso, agende uma avaliação. Leia os textos como orientação geral e procure o dentista para qualquer sintoma. Em sinais de alerta, busque um serviço de urgência.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/primeira-consulta",
+      "fontes": "Site: src/app/(site)/primeira-consulta/page.tsx; src/lib/content.ts | Externa: fonte a definir na revisão",
+      "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
+    }
+  },
+  {
+    "id": "FAQ-278",
+    "hash": "5d6744ae4a70afbc0ec219d92ef2f4d5468615f0dd8aabfa445d54ebaf0147bd",
+    "cluster": "particular_pagamento",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "A consulta de avaliação é paga?",
+      "resposta_direta": "A avaliação é particular. O valor da consulta é informado pelo WhatsApp ao agendar. O orçamento do tratamento só vem depois do exame.",
+      "resposta_completa": "A avaliação é particular. O valor da consulta é informado pelo WhatsApp ao agendar. O orçamento do tratamento só vem depois do exame.\n\nPergunte o valor antes de marcar. O site não divulga valores. Esse valor é informado antes de você ir, para que você decida se quer marcar. Já o orçamento de qualquer tratamento só vem depois de a avaliação mostrar o que é necessário.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/valores",
+      "fontes": "Site: src/app/(site)/valores/page.tsx; src/lib/content.ts",
+      "afirmacoes_a_confirmar": "Redação sobre valor, orçamento e pagamento (J-01, J-02, J-06) a ser lida pelo jurídico; sem valores nem modalidade"
+    }
+  },
+  {
+    "id": "FAQ-279",
+    "hash": "7dbd9ce663bcb858366cd6f48fd24f165f6192a07e7f7cde36c95dd3f06af29d",
+    "cluster": "particular_pagamento",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Posso saber o valor da consulta antes de agendar?",
+      "resposta_direta": "Sim. O valor da consulta de avaliação é informado pelo WhatsApp, ao agendar. Escreva pedindo essa informação e depois decida.",
+      "resposta_completa": "Sim. O valor da consulta de avaliação é informado pelo WhatsApp, ao agendar. Escreva pedindo essa informação e depois decida.\n\nO orçamento de tratamentos, por outro lado, só sai depois do exame. Peça o valor ao escrever e pergunte o que está incluído na consulta. Só então confirme o horário, se decidir seguir. Esse valor é só o da consulta, e o orçamento de tratamento é outro assunto.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/valores",
+      "fontes": "Site: src/app/(site)/valores/page.tsx; src/lib/content.ts",
+      "afirmacoes_a_confirmar": "Redação sobre valor, orçamento e pagamento (J-01, J-02, J-06) a ser lida pelo jurídico; sem valores nem modalidade"
+    }
+  },
+  {
+    "id": "FAQ-280",
+    "hash": "28d0df004bb03e9f5885972c4e51b5798e467623012391163ced4cc4ae5fae58",
+    "cluster": "particular_pagamento",
+    "requer_revisao_clinica": false,
+    "revisao_clinica": null,
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Consultório particular aceita convênio ou plano de saúde?",
+      "resposta_direta": "No consultório da Dra. Ana, não. O atendimento é particular, sem convênios ou planos de saúde.",
+      "resposta_completa": "No consultório da Dra. Ana, não. O atendimento é particular, sem convênios ou planos de saúde.\n\nQuem tem plano pode consultar particular, mas a política de reembolso depende do seu plano e deve ser perguntada a ele. Se você tem plano e quer usar o consultório, pergunte ao seu plano sobre reembolso. A decisão de atender só de forma particular é do consultório.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/valores",
+      "fontes": "Site: src/app/(site)/valores/page.tsx; src/lib/content.ts",
+      "afirmacoes_a_confirmar": "Nenhuma afirmação nova: o texto reaproveita fatos já publicados no site"
+    }
+  },
+  {
+    "id": "FAQ-281",
+    "hash": "1a83c48ef779922099f62e646e35ff3c5c69bce45490e3ad9d1ea19943a7de23",
+    "cluster": "particular_pagamento",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Quais são as formas de pagamento do consultório?",
+      "resposta_direta": "As formas de pagamento são informadas no atendimento, pelo WhatsApp. O site não as divulga.",
+      "resposta_completa": "As formas de pagamento são informadas no atendimento, pelo WhatsApp. O site não as divulga.\n\nPergunte ao agendar. A forma como o site apresenta esse assunto ainda depende de revisão jurídica. Se você tem preferência por alguma condição, pergunte ao agendar. Essa informação é dada diretamente no atendimento pelo WhatsApp, e não no site. Pergunte o que precisar ao agendar.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/valores",
+      "fontes": "Site: src/app/(site)/valores/page.tsx; src/lib/content.ts",
+      "afirmacoes_a_confirmar": "Redação sobre valor, orçamento e pagamento (J-01, J-02, J-06) a ser lida pelo jurídico; sem valores nem modalidade"
+    }
+  },
+  {
+    "id": "FAQ-282",
+    "hash": "8a4c372504236fdc72ecd775445eb2774411d7691e2fc23d0e4fde9ad0a62038",
+    "cluster": "particular_pagamento",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "O retorno depois da avaliação é cobrado?",
+      "resposta_direta": "O site diz que os retornos de acompanhamento fazem parte do plano de tratamento, e a Dra. Ana explica quais retornos estão previstos depois da avaliação. Como isso é cobrado deve ser confirmado.",
+      "resposta_completa": "O site diz que os retornos de acompanhamento fazem parte do plano de tratamento, e a Dra. Ana explica quais retornos estão previstos depois da avaliação. Como isso é cobrado deve ser confirmado.\n\nPergunte, ao receber o plano, o que está incluído e o que é cobrado à parte. Essa redação precisa de revisão jurídica. Peça a resposta por escrito.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/valores",
+      "fontes": "Site: src/app/(site)/valores/page.tsx; src/lib/content.ts",
+      "afirmacoes_a_confirmar": "Práticas operacionais: retorno incluído no plano, remarcação, registro fotográfico, resposta pelo WhatsApp (D-13, J-02); Redação sobre valor, orçamento e pagamento (J-01, J-02, J-06) a ser lida pelo jurídico; sem valores nem modalidade"
+    }
+  },
+  {
+    "id": "FAQ-283",
+    "hash": "c1e3d49b6ef45cbf3eb2c4d0c5fdffeb1899188aaae6aa0269011ae987f6c9d8",
+    "cluster": "particular_pagamento",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "O consultório fornece recibo para declarar no imposto de renda?",
+      "resposta_direta": "O site não informa. Pergunte ao consultório antes de contratar, para saber como o documento é emitido.",
+      "resposta_completa": "O site não informa. Pergunte ao consultório antes de contratar, para saber como o documento é emitido.\n\nRegras de dedução dependem da legislação vigente, e o contador pode orientar. Esta resposta não faz orientação tributária. Guarde sempre os documentos que receber. Para dúvidas fiscais, converse com o seu contador ou consulte as regras da Receita Federal. Pergunte antes de iniciar.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/valores",
+      "fontes": "Site: src/app/(site)/valores/page.tsx; src/lib/content.ts",
+      "afirmacoes_a_confirmar": "Prática ou fato operacional que o site não informa (D-13); a resposta orienta perguntar ao consultório; Redação sobre valor, orçamento e pagamento (J-01, J-02, J-06) a ser lida pelo jurídico; sem valores nem modalidade"
+    }
+  },
+  {
+    "id": "FAQ-284",
+    "hash": "41b59f1bf990feb1a8cf61846e249b28a3942458cf0c851c0f271972d3d8ba45",
+    "cluster": "particular_pagamento",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Posso pedir reembolso ao meu plano com um atendimento particular?",
+      "resposta_direta": "Depende do contrato do seu plano. Pergunte ao plano quais documentos ele exige e ao consultório se emite o necessário.",
+      "resposta_completa": "Depende do contrato do seu plano. Pergunte ao plano quais documentos ele exige e ao consultório se emite o necessário.\n\nO site da Dra. Ana não trata de reembolso. O atendimento é particular, sem convênios. Cada plano tem regras de reembolso próprias, e o documento exigido varia. Antes de agendar, pergunte ao plano para evitar frustração depois.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/valores",
+      "fontes": "Site: src/app/(site)/valores/page.tsx; src/lib/content.ts",
+      "afirmacoes_a_confirmar": "Prática ou fato operacional que o site não informa (D-13); a resposta orienta perguntar ao consultório; Redação sobre valor, orçamento e pagamento (J-01, J-02, J-06) a ser lida pelo jurídico; sem valores nem modalidade"
+    }
+  },
+  {
+    "id": "FAQ-285",
+    "hash": "39bf70e1ec998fee661e5adf6712c5c24814a31b21ae2950961e357f78a1f690",
+    "cluster": "particular_pagamento",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Há cobrança se eu desistir do tratamento depois do orçamento?",
+      "resposta_direta": "O site não informa. O que ele diz é que não há pressão para fechar na hora e que você decide no seu tempo. A política de cobrança deve ser confirmada com o consultório.",
+      "resposta_completa": "O site não informa. O que ele diz é que não há pressão para fechar na hora e que você decide no seu tempo. A política de cobrança deve ser confirmada com o consultório.\n\nO valor da consulta de avaliação é informado ao agendar. Pergunte antes de iniciar qualquer etapa o que está incluído. Peça essa informação antes de iniciar etapas do tratamento. Depois, guarde a resposta por escrito, para evitar mal-entendidos.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/valores",
+      "fontes": "Site: src/app/(site)/valores/page.tsx; src/lib/content.ts",
+      "afirmacoes_a_confirmar": "Prática ou fato operacional que o site não informa (D-13); a resposta orienta perguntar ao consultório; Redação sobre valor, orçamento e pagamento (J-01, J-02, J-06) a ser lida pelo jurídico; sem valores nem modalidade"
+    }
+  },
+  {
+    "id": "FAQ-286",
+    "hash": "033b54a28f8e44ab0e46c401a7b032cd0000bb4d4ba6f349bdd82facb4c8fe9d",
+    "cluster": "particular_pagamento",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "É possível receber orçamento de tratamento pelo WhatsApp?",
+      "resposta_direta": "Não. O orçamento do tratamento depende do exame clínico e é apresentado depois da avaliação. Pelo WhatsApp você agenda e tira dúvidas.",
+      "resposta_completa": "Não. O orçamento do tratamento depende do exame clínico e é apresentado depois da avaliação. Pelo WhatsApp você agenda e tira dúvidas.\n\nUm valor dado sem examinar poderia criar expectativas incorretas. Só o valor da consulta de avaliação é informado ao agendar. Se você precisa de uma ideia antes de ir, o mais honesto é agendar a avaliação, que é o que permite um orçamento correto. Enquanto isso, o WhatsApp pode ajudar a entender como funciona o processo.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/valores",
+      "fontes": "Site: src/app/(site)/valores/page.tsx; src/lib/content.ts",
+      "afirmacoes_a_confirmar": "Redação sobre valor, orçamento e pagamento (J-01, J-02, J-06) a ser lida pelo jurídico; sem valores nem modalidade"
+    }
+  },
+  {
+    "id": "FAQ-312",
+    "hash": "b4c57305ebff9b61dc43ae3f9abe5e154e5f408c6198e6669da16b8556262849",
+    "cluster": "habitos",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Palito de dente pode machucar a gengiva?",
+      "resposta_direta": "Pode, se usado com força ou de forma incorreta. O fio dental é mais indicado para limpar entre os dentes. Se o espaço entre os dentes é grande, pergunte ao dentista o acessório certo.",
+      "resposta_completa": "Pode, se usado com força ou de forma incorreta. O fio dental é mais indicado para limpar entre os dentes. Se o espaço entre os dentes é grande, pergunte ao dentista o acessório certo.\n\nO Ministério da Saúde orienta o fio dental entre todos os dentes, com leveza. Sangramento persistente pede avaliação. Se o espaço entre os dentes for grande e o fio não for suficiente, o dentista indica um acessório adequado e mostra como usar sem machucar.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/tratamentos/prevencao",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-bucal ; https://www.gov.br/saude/pt-br/assuntos/noticias/2022/outubro/escovacao-correta-evita-mau-halito-e-formacao-de-placas-nos-dentes | Demais afirmações clínicas: fonte a definir na revisão",
+      "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
+    }
+  },
+  {
+    "id": "FAQ-313",
+    "hash": "22e1e125dcf3bd85e58d1138ce5f676230eb0953b7f8b49dc9dff62eb1a84a33",
+    "cluster": "habitos",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Escova elétrica ou manual: faz diferença?",
+      "resposta_direta": "O mais importante é a técnica e a regularidade. Uma boa escovação com escova manual funciona; a elétrica pode ajudar algumas pessoas. Pergunte ao dentista o que combina com você.",
+      "resposta_completa": "O mais importante é a técnica e a regularidade. Uma boa escovação com escova manual funciona; a elétrica pode ajudar algumas pessoas. Pergunte ao dentista o que combina com você.\n\nA orientação oficial fala em escova de tamanho adequado, cerdas macias e creme com flúor, sem exigir um tipo. Cada caso é individual. O que muda de uma pessoa para outra é a facilidade de uso, e o dentista pode avaliar a sua técnica e sugerir o que combina com você, sem obrigação de trocar.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/tratamentos/prevencao",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-bucal ; https://www.gov.br/saude/pt-br/assuntos/noticias/2022/outubro/escovacao-correta-evita-mau-halito-e-formacao-de-placas-nos-dentes | Demais afirmações clínicas: fonte a definir na revisão",
+      "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
+    }
+  },
+  {
+    "id": "FAQ-314",
+    "hash": "7c20b49b856828ba7c0a14682aded1492322be64dc55561b4f9b04f888b9fc6d",
+    "cluster": "habitos",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Boca seca é sinal de problema?",
+      "resposta_direta": "Pode ter várias causas, como medicamentos, desidratação e doenças, e aumenta o risco de cárie e de mau hálito. Se for frequente, converse com o dentista e com o médico.",
+      "resposta_completa": "Pode ter várias causas, como medicamentos, desidratação e doenças, e aumenta o risco de cárie e de mau hálito. Se for frequente, converse com o dentista e com o médico.\n\nBeber água ajuda, mas não resolve todas as causas. Leve ao dentista a lista de remédios que usa. A avaliação identifica a causa. Pergunte ao dentista como aliviar o desconforto sem produtos que possam irritar, e beba água ao longo do dia. A causa é investigada no exame.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/tratamentos/prevencao",
+      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
+    }
+  },
+  {
+    "id": "FAQ-315",
+    "hash": "8d6780b8df9c5bb3497756765694db62bc3d9b3f832b06fccb0f3f8eed533464",
+    "cluster": "habitos",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "O fio dental faz a gengiva sangrar: devo parar de usar?",
+      "resposta_direta": "Em geral, não. O sangramento costuma indicar gengiva inflamada, e a limpeza regular e suave tende a melhorar com o tempo. Se persistir por vários dias, procure o dentista.",
+      "resposta_completa": "Em geral, não. O sangramento costuma indicar gengiva inflamada, e a limpeza regular e suave tende a melhorar com o tempo. Se persistir por vários dias, procure o dentista.\n\nUse o fio com leveza, sem forçar. O site da Dra. Ana cita sangramento persistente entre os sinais para voltar ao consultório. Esta resposta é geral. Se você usa fio dental com frequência e a gengiva continua sangrando, procure o dentista. O sangramento persistente pode indicar inflamação que precisa de limpeza profissional e orientação específica.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/tratamentos/limpeza-dental",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-bucal ; https://www.gov.br/saude/pt-br/assuntos/noticias/2022/outubro/escovacao-correta-evita-mau-halito-e-formacao-de-placas-nos-dentes | Demais afirmações clínicas: fonte a definir na revisão",
+      "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
+    }
+  },
+  {
+    "id": "FAQ-316",
+    "hash": "bedfee9e44969d75ede77441abc21d05ccff0dcb67fb3145f0c3e2c4ce363e34",
+    "cluster": "habitos",
+    "requer_revisao_clinica": true,
+    "revisao_clinica": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "revisao_editorial": {
+      "nome": "Dra. Ana Beatriz Lemos Souza",
+      "registro": "CRO-SP 177801",
+      "data": "2026-12-12"
+    },
+    "conteudo": {
+      "pergunta": "Como saber se estou escovando direito?",
+      "resposta_direta": "Peça ao dentista que observe a sua escovação e mostre o que ajustar. Sinais de que algo pode melhorar incluem gengiva que sangra, tártaro e manchas na linha da gengiva.",
+      "resposta_completa": "Peça ao dentista que observe a sua escovação e mostre o que ajustar. Sinais de que algo pode melhorar incluem gengiva que sangra, tártaro e manchas na linha da gengiva.\n\nO Ministério da Saúde descreve a escovação com cerdas macias, creme com flúor e fio dental. Na limpeza, a Dra. Ana orienta higiene para a sua rotina. Se tiver dúvida sobre a técnica, peça uma demonstração. Observar a sua escovação em frente ao dentista é a forma mais clara de corrigir pequenos erros que passam despercebidos.",
+      "title_seo": "",
+      "meta_description": "",
+      "slug": "",
+      "destino_url": "/tratamentos/prevencao",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-bucal ; https://www.gov.br/saude/pt-br/assuntos/noticias/2022/outubro/escovacao-correta-evita-mau-halito-e-formacao-de-placas-nos-dentes | Demais afirmações clínicas: fonte a definir na revisão",
+      "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
+    }
+  }
+]

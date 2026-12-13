@@ -109,9 +109,13 @@ create trigger trg_editorial_comments_ro before update or delete on public.edito
 
 -- Grava uma transição numa transação: confere a versão esperada (concorrência otimista), cria a
 -- versão nova (se houver), atualiza os marcadores e registra o evento.
+-- Assinatura antiga (sem updated_at), caso o arquivo tenha sido rodado antes desta versão.
+drop function if exists public.editorial_commit(uuid, int, jsonb, jsonb, jsonb);
+
 create or replace function public.editorial_commit(
   p_item_id uuid,
   p_expected_version int,
+  p_expected_updated_at timestamptz,
   p_patch jsonb,
   p_version jsonb,
   p_event jsonb
@@ -119,12 +123,15 @@ create or replace function public.editorial_commit(
 language plpgsql security definer set search_path = public as $$
 declare
   cur int;
+  atualizado timestamptz;
 begin
-  select current_version into cur from public.editorial_items where id = p_item_id for update;
+  select current_version, updated_at into cur, atualizado
+    from public.editorial_items where id = p_item_id for update;
   if cur is null then
     raise exception 'editorial_not_found' using errcode = 'P0002';
   end if;
-  if cur <> p_expected_version then
+  -- Versão e updated_at: qualquer gravação de outra pessoa depois da leitura vira conflito.
+  if cur <> p_expected_version or atualizado <> p_expected_updated_at then
     raise exception 'editorial_conflict' using errcode = '40001';
   end if;
 
@@ -242,9 +249,9 @@ alter table public.editorial_versions enable row level security;
 alter table public.editorial_events   enable row level security;
 alter table public.editorial_comments enable row level security;
 
-revoke all on function public.editorial_commit(uuid, int, jsonb, jsonb, jsonb) from public, anon, authenticated;
+revoke all on function public.editorial_commit(uuid, int, timestamptz, jsonb, jsonb, jsonb) from public, anon, authenticated;
 revoke all on function public.editorial_comment(uuid, int, text, text, text, text, text) from public, anon, authenticated;
 revoke all on function public.editorial_import(jsonb) from public, anon, authenticated;
-grant execute on function public.editorial_commit(uuid, int, jsonb, jsonb, jsonb) to service_role;
+grant execute on function public.editorial_commit(uuid, int, timestamptz, jsonb, jsonb, jsonb) to service_role;
 grant execute on function public.editorial_comment(uuid, int, text, text, text, text, text) to service_role;
 grant execute on function public.editorial_import(jsonb) to service_role;

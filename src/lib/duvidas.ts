@@ -43,7 +43,7 @@ const ROTAS_FIXAS: Record<string, string> = {
 /** Nome da página de destino ("saiba mais"), ou null se a rota não existe no site. */
 export function destinoLabel(destino: string): string | null {
   const rota = destino.split("#")[0];
-  if (rota in ROTAS_FIXAS) return ROTAS_FIXAS[rota];
+  if (Object.hasOwn(ROTAS_FIXAS, rota)) return ROTAS_FIXAS[rota];
   const m = /^\/tratamentos\/([a-z0-9-]+)$/.exec(rota);
   if (m && treatmentSlugs.includes(m[1])) return treatments.find((t) => t.slug === m[1])!.name;
   return null;
@@ -155,4 +155,51 @@ export function fontesPublicas(texto: string): { label: string; href: string }[]
     const caminho = new URL(href).pathname.split("/").filter(Boolean).at(-1)?.replace(/[-_]/g, " ");
     return { href, label: caminho ? `${nome}: ${caminho}` : nome };
   });
+}
+
+/** Âncora estável de um grupo do índice /duvidas ("Tratamentos: Clareamento dental" → "tratamentos-clareamento-dental"). */
+export function grupoId(nome: string): string {
+  return nome
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+/** Grupo da dúvida no índice: tratamentos ficam separados por tratamento (listas curtas). */
+export function grupoDe(d: DuvidaPublicada): string {
+  const t =
+    d.cluster === "tratamento" && d.tratamento
+      ? treatments.find((x) => x.slug === d.tratamento)
+      : undefined;
+  return t ? `Tratamentos: ${t.name}` : clusterLabel(d.cluster);
+}
+
+export interface LinksDuvidas {
+  titulo: string;
+  itens: { pergunta: string; slug: string }[];
+  verTodas: string;
+}
+
+/**
+ * Dúvidas publicadas para ligar a partir de uma página (links internos): por tratamento ou por
+ * grupos de assunto, até `n`. Sem nenhuma publicada, devolve undefined (a página não mostra nada).
+ */
+export function linksDuvidas(
+  filtro: { tratamento?: string; clusters?: string[] },
+  titulo: string,
+  n = 6,
+): LinksDuvidas | undefined {
+  const lista = duvidas.filter((d) =>
+    filtro.tratamento
+      ? d.tratamento === filtro.tratamento && d.cluster === "tratamento"
+      : (filtro.clusters ?? []).includes(d.cluster ?? ""),
+  );
+  if (!lista.length) return undefined;
+  return {
+    titulo,
+    itens: lista.slice(0, n).map((d) => ({ pergunta: d.conteudo.pergunta, slug: d.conteudo.slug })),
+    verTodas: `${DUVIDAS_PATH}#${grupoId(grupoDe(lista[0]))}`,
+  };
 }

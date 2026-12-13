@@ -31,3 +31,20 @@ Gerador do JSON deste lote: `scripts/visibilidade/publicar-duvidas-csv.mjs`. Daq
 ## Daqui em diante
 
 Qualquer mudança em um desses textos cria uma versão nova na central e exige nova aprovação da Dra. Ana, com a senha dela. A página publicada continua com a última versão aprovada até lá.
+
+## Complemento: rascunhos institucionais (publicados em 12 e 13/12/2026)
+
+Os 4 rascunhos de `conteudos_gerados/` entraram na mesma aprovação ("tudo"). Foram publicados sem as notas de revisão e sem as afirmações que dependiam de confirmação. Nenhuma afirmação nova foi acrescentada:
+
+| Rascunho                                  | Publicado como                                                                          | Registro                                     |
+| ----------------------------------------- | --------------------------------------------------------------------------------------- | -------------------------------------------- |
+| Atendimento particular                    | `/duvidas/como-funciona-o-atendimento-particular` (FAQ-317; não compete com `/valores`) | CSV + `duvidas-publicadas.json` (hash)       |
+| Pacientes de toda São Paulo               | `/duvidas/moro-em-outra-regiao-de-sao-paulo` (FAQ-318)                                  | CSV + JSON (hash)                            |
+| Como se preparar para a primeira consulta | `/duvidas/como-se-preparar-para-a-primeira-consulta` (FAQ-319)                          | CSV + JSON (hash)                            |
+| Política editorial                        | `/politica-editorial` (página própria, linkada no rodapé e no `llms.txt`)               | `src/app/(site)/politica-editorial/page.tsx` |
+
+Retirado por depender de confirmação: a origem dos temas ("dúvidas que chegam ao consultório"), o prazo de resposta a correções e o tipo de documento a levar.
+
+Também foram colocadas nas páginas de tratamento, de primeira consulta, de valores, de urgência e de medo de dentista algumas das 166 respostas aprovadas sem página própria, no máximo 4 por página. Elas não repetem pergunta que a página já tem nem pergunta que já virou página de dúvida (`src/content/faqs-aprovadas.json`, com hash; seleção em `src/lib/faqs-aprovadas.ts`).
+
+Os 16 artigos (`conteudos_gerados/artigos/`) e as sugestões de posts (`sugestoes_gbp_redes.md`) foram escritos **depois** da aprovação. Por isso continuam em rascunho e precisam de revisão própria.
