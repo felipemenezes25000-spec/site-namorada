@@ -58,6 +58,9 @@ export const metadata: Metadata = {
     images: [ogImageUrl()],
   },
   robots: { index: true, follow: true },
+  // Verificação do Bing Webmaster Tools (conta da equipe). O Search Console usa o arquivo
+  // public/google7d65f87c58370bd9.html. Não remover: a verificação cai sem a tag ou o arquivo.
+  verification: { other: { "msvalidate.01": "93F53EB564BF8E17D97ECA1472B54883" } },
 };
 
 export const viewport: Viewport = {
