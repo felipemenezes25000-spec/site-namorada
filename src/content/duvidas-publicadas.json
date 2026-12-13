@@ -26,20 +26,20 @@
   },
   {
     "id": "FAQ-003",
-    "versao": 1,
-    "hash": "7874e068cf80c9f79be7a1b2bfaaebba8ff7250907c84c7907094b64072d78ef",
+    "versao": 2,
+    "hash": "7bbdbd48a549e5e3234b1e830c53323673af1ccf891e21d9577cf51858605692",
     "cluster": "descoberta_municipal",
     "tratamento": "avaliacao-odontologica",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "O que uma avaliação odontológica completa deve incluir?",
@@ -49,7 +49,7 @@
       "meta_description": "Conversa, exame clínico, diagnóstico explicado e plano de cuidado: veja o que uma avaliação odontológica completa costuma reunir e como ela termina.",
       "slug": "o-que-uma-avaliacao-odontologica-completa-deve-incluir",
       "destino_url": "/tratamentos/avaliacao-odontologica",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://bvsms.saude.gov.br/bvs/publicacoes/abcad17.pdf",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
     }
   },
@@ -80,20 +80,20 @@
   },
   {
     "id": "FAQ-017",
-    "versao": 1,
-    "hash": "ec5596631881fc38c88e1f256e6c484880c6f6c2866cd7d201556168a6015085",
+    "versao": 2,
+    "hash": "0979a928e67bf3c87ea831f9f3a70e7da26cde9130811fa85e2513c4c38efcba",
     "cluster": "descoberta_municipal",
     "tratamento": "avaliacao-odontologica",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "Posso pedir uma segunda opinião odontológica?",
@@ -103,7 +103,7 @@
       "meta_description": "Entenda quando vale buscar outra opinião, o que levar para o novo profissional e como comparar planos diferentes sem decidir por impulso.",
       "slug": "posso-pedir-uma-segunda-opiniao-odontologica",
       "destino_url": "/tratamentos/avaliacao-odontologica",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://website.cfo.org.br/wp-content/uploads/2018/03/codigo_etica.pdf",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
     }
   },
@@ -134,20 +134,20 @@
   },
   {
     "id": "FAQ-019",
-    "versao": 1,
-    "hash": "938ba4b7de377c8f94cb3160ecc44d8561b441674f08cc595b7c14119ae5b4ce",
+    "versao": 2,
+    "hash": "fca2a40c3e80a4306755b6cfc5071119b5c2fd47f4e78d546863d58e8477ec6e",
     "cluster": "descoberta_municipal",
     "tratamento": "prevencao",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "Preciso ter algum problema para marcar uma avaliação?",
@@ -157,26 +157,26 @@
       "meta_description": "Não é preciso ter dor para fazer uma avaliação. Veja por que o acompanhamento de rotina ajuda e o que levar em conta antes de marcar.",
       "slug": "preciso-ter-algum-problema-para-marcar-uma-avaliacao",
       "destino_url": "/tratamentos/prevencao",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://www.gov.br/saude/pt-br/assuntos/noticias/2026/julho/saude-bucal-julho-neon-incentiva-prevencao-e-cuidado-ao-longo-da-vida ; https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-bucal",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
     }
   },
   {
     "id": "FAQ-024",
-    "versao": 1,
-    "hash": "274e87aed26a988671d0e9eba0e89eec20f09f77a2b49eb8c675f84989ad0a49",
+    "versao": 2,
+    "hash": "2a2270e06c9213c3ca14d4db5ea0ca05940fd85a7d759a5e530d947899435fd9",
     "cluster": "descoberta_municipal",
     "tratamento": null,
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "O que perguntar ao dentista na primeira consulta?",
@@ -186,7 +186,7 @@
       "meta_description": "Perguntas sobre diagnóstico, plano, riscos, retornos e orçamento ajudam a decidir com segurança. Veja um roteiro simples para a primeira consulta.",
       "slug": "o-que-perguntar-ao-dentista-na-primeira-consulta",
       "destino_url": "/primeira-consulta",
-      "fontes": "Site: src/app/(site)/primeira-consulta/page.tsx; src/lib/content.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/app/(site)/primeira-consulta/page.tsx; src/lib/content.ts | Externa (aberta e confirmada): https://website.cfo.org.br/wp-content/uploads/2018/03/codigo_etica.pdf",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
     }
   },
@@ -221,20 +221,20 @@
   },
   {
     "id": "FAQ-091",
-    "versao": 1,
-    "hash": "975540f4399841f1625d676a158e757b6c58427a456e518f447a3d7ee4ec3a7e",
+    "versao": 2,
+    "hash": "86445fe29501bede20f17320a9c5b278a31ffc20ec493674dad1eceae03671b0",
     "cluster": "tratamento",
     "tratamento": "avaliacao-odontologica",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "Para que serve a radiografia na avaliação odontológica?",
@@ -244,26 +244,26 @@
       "meta_description": "A radiografia revela o que o exame visual não alcança. Veja o que ela mostra, quando é pedida e como encarar o exame como ferramenta de planejamento.",
       "slug": "para-que-serve-a-radiografia-na-avaliacao-odontologica",
       "destino_url": "/tratamentos/avaliacao-odontologica",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://bvsms.saude.gov.br/bvs/publicacoes/abcad17.pdf",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
     }
   },
   {
     "id": "FAQ-092",
-    "versao": 1,
-    "hash": "a9596cee9c845a06ab6187fc8aa10553f3552e2700e1986b1d08b88c3397d161",
+    "versao": 2,
+    "hash": "8b2054b656c080d77f069f5dc27c7aaa10c6b04b2b94b5fdeed8ebb2e6bbee11",
     "cluster": "tratamento",
     "tratamento": "avaliacao-odontologica",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "O que o dentista observa na boca durante o exame clínico?",
@@ -273,26 +273,26 @@
       "meta_description": "O exame cobre dentes, gengivas, mordida, língua, bochechas e céu da boca, além de queixas e hábitos. Veja o que o dentista procura em cada área.",
       "slug": "o-que-o-dentista-observa-na-boca-durante-o-exame-clinico",
       "destino_url": "/tratamentos/avaliacao-odontologica",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://bvsms.saude.gov.br/bvs/publicacoes/abcad17.pdf",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
     }
   },
   {
     "id": "FAQ-093",
-    "versao": 1,
-    "hash": "86071bf99411a3b2e9ccfcbf8f09baf20d44c8f1a58d07cd2ca50e6890d61e3d",
+    "versao": 2,
+    "hash": "81eb6c0b60a28df80956d2af481bafd961552467ba40322ddc5d16a640553d42",
     "cluster": "tratamento",
     "tratamento": "avaliacao-odontologica",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "O exame clínico odontológico machuca?",
@@ -302,26 +302,26 @@
       "meta_description": "O exame clínico costuma ser de observação e toque leve. Veja quando pode haver desconforto, como pedir pausa e o que fazer se algo incomodar.",
       "slug": "o-exame-clinico-odontologico-machuca",
       "destino_url": "/tratamentos/avaliacao-odontologica",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://website.cfo.org.br/wp-content/uploads/2018/03/codigo_etica.pdf",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente; Anestesia, pausas e conforto; ausência de sedação divulgada (D-17)"
     }
   },
   {
     "id": "FAQ-094",
-    "versao": 1,
-    "hash": "e80dd927ee7ddca58d0bc25a386b9e01e6cba66ec0ae83575d9804dbda530dca",
+    "versao": 2,
+    "hash": "50aec0921b213f22995307a53566d2fdbd742a11607c1967c7cafb5559586ee8",
     "cluster": "tratamento",
     "tratamento": "avaliacao-odontologica",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "Posso fazer a avaliação odontológica estando grávida?",
@@ -331,26 +331,26 @@
       "meta_description": "Grávidas podem fazer a avaliação, avisando sobre a gestação. Entenda o que muda no exame, nas imagens e nos procedimentos eletivos durante esse período.",
       "slug": "posso-fazer-a-avaliacao-odontologica-estando-gravida",
       "destino_url": "/tratamentos/avaliacao-odontologica",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://bvsms.saude.gov.br/bvs/publicacoes/abcad17.pdf",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
     }
   },
   {
     "id": "FAQ-095",
-    "versao": 1,
-    "hash": "f61160b8b804f95d677eed14b78bd4183ce84c2995cf8e4f806d45c42937e6be",
+    "versao": 2,
+    "hash": "1a5cc2ecd748735817f5a0ae5df30e328228c4d1afc31eaa7605201f6e9d009d",
     "cluster": "tratamento",
     "tratamento": "avaliacao-odontologica",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "O que é um plano de tratamento odontológico?",
@@ -360,26 +360,26 @@
       "meta_description": "O plano reúne diagnóstico, prioridades, etapas e orçamento. Veja para que ele serve, como é organizado e por que pode mudar ao longo do tratamento.",
       "slug": "o-que-e-um-plano-de-tratamento-odontologico",
       "destino_url": "/tratamentos/avaliacao-odontologica",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://website.cfo.org.br/wp-content/uploads/2018/03/codigo_etica.pdf",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente; Práticas operacionais: retorno incluído no plano, remarcação, registro fotográfico, resposta pelo WhatsApp (D-13, J-02)"
     }
   },
   {
     "id": "FAQ-096",
-    "versao": 1,
-    "hash": "a6b97a65c41a846444e51943ec1b60863413bc53c91da5d3cd8c36ac5fc0326a",
+    "versao": 2,
+    "hash": "7d409c56722fc147f3a9447cb040d30d59600505744174007d904e3be52bbfaa",
     "cluster": "tratamento",
     "tratamento": "avaliacao-odontologica",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "Como entender o diagnóstico que o dentista me explicou?",
@@ -389,26 +389,26 @@
       "meta_description": "Pedir imagens, traduzir termos técnicos e perguntar o que muda se esperar ajudam a entender um diagnóstico. Veja como conduzir essa conversa.",
       "slug": "como-entender-o-diagnostico-que-o-dentista-me-explicou",
       "destino_url": "/tratamentos/avaliacao-odontologica",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://website.cfo.org.br/wp-content/uploads/2018/03/codigo_etica.pdf",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
     }
   },
   {
     "id": "FAQ-097",
-    "versao": 1,
-    "hash": "d7c3477fe354d3b3b43ec9fd257ac262ece9379ec3620ab0a9220671c019fb9e",
+    "versao": 2,
+    "hash": "76940b6faa79e33f630757f7b73e5d88ebe8238f75b98827b2e34b43d233f75e",
     "cluster": "tratamento",
     "tratamento": "avaliacao-odontologica",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "Remédios que tomo importam na avaliação odontológica?",
@@ -418,26 +418,26 @@
       "meta_description": "Remédios, suplementos e alergias influenciam exame e procedimentos. Veja o que informar ao dentista e por que a lista completa traz mais segurança.",
       "slug": "remedios-que-tomo-importam-na-avaliacao-odontologica",
       "destino_url": "/tratamentos/avaliacao-odontologica",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://bvsms.saude.gov.br/bvs/publicacoes/abcad17.pdf",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
     }
   },
   {
     "id": "FAQ-098",
-    "versao": 1,
-    "hash": "acf00cac04629a116f13743363b6ee650936a15cb98aeeb559279db9c7a973f8",
+    "versao": 2,
+    "hash": "72e1acac50afa0148b613163e4ac0fd8a15dd2516bc6938d0525273cb481db72",
     "cluster": "tratamento",
     "tratamento": "avaliacao-odontologica",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "Pressão alta ou diabetes mudam a avaliação odontológica?",
@@ -447,26 +447,26 @@
       "meta_description": "Doenças como diabetes e pressão alta mudam o cuidado, e não a possibilidade da avaliação. Veja o que informar e por que isso importa na boca.",
       "slug": "pressao-alta-ou-diabetes-mudam-a-avaliacao-odontologica",
       "destino_url": "/tratamentos/avaliacao-odontologica",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://bvsms.saude.gov.br/bvs/publicacoes/abcad17.pdf",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
     }
   },
   {
     "id": "FAQ-102",
-    "versao": 1,
-    "hash": "f8c7f29b25acba90e8be720198b118977e4e6c2d206edf7f546f35943e7a5e7a",
+    "versao": 2,
+    "hash": "93c9cd776f21dd2a0608ecbdf7911f867d9029afbc2804c503d9429c9b6d4cf3",
     "cluster": "tratamento",
     "tratamento": "limpeza-dental",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "Quem tem muito tártaro precisa de mais de uma limpeza?",
@@ -476,26 +476,26 @@
       "meta_description": "A quantidade de tártaro e o estado da gengiva definem se uma sessão basta. Veja de que depende o número de limpezas e por que não raspar em casa.",
       "slug": "quem-tem-muito-tartaro-precisa-de-mais-de-uma-limpeza",
       "destino_url": "/tratamentos/limpeza-dental",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://bvsms.saude.gov.br/bvs/publicacoes/abcad17.pdf",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
     }
   },
   {
     "id": "FAQ-103",
-    "versao": 1,
-    "hash": "9c7751cfc5562bbd20d98b5d6fa5eca9f9b152d53d017f42de7e84600f3fc360",
+    "versao": 2,
+    "hash": "9058fe45895afa3913012dc46698b267210fa1a1214174af48a3fa190ed3cb3e",
     "cluster": "tratamento",
     "tratamento": "limpeza-dental",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "A limpeza dental desgasta o esmalte?",
@@ -505,7 +505,7 @@
       "meta_description": "Feita por profissional, a limpeza remove placa e tártaro sem foco no esmalte. Veja o que realmente desgasta o dente e como o polimento ajuda.",
       "slug": "a-limpeza-dental-desgasta-o-esmalte",
       "destino_url": "/tratamentos/limpeza-dental",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://bvsms.saude.gov.br/bvs/publicacoes/abcad17.pdf",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
     }
   },
@@ -540,20 +540,20 @@
   },
   {
     "id": "FAQ-105",
-    "versao": 1,
-    "hash": "8b6b84c81d6e4c67d0783c7828203f9315811909931e5befac7bcf2665327778",
+    "versao": 2,
+    "hash": "b6ba167e3c304a662a30a95c7cba0d590106b658e617405e784937e3c8f31a3f",
     "cluster": "tratamento",
     "tratamento": "limpeza-dental",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "Posso fazer limpeza dental com a gengiva inflamada?",
@@ -563,7 +563,7 @@
       "meta_description": "Limpeza e gengiva inflamada andam juntas: o dentista examina, adapta a técnica e orienta a higiene. Veja o que esperar e quando reavaliar o caso.",
       "slug": "posso-fazer-limpeza-dental-com-a-gengiva-inflamada",
       "destino_url": "/tratamentos/limpeza-dental",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://bvsms.saude.gov.br/bvs/publicacoes/abcad17.pdf",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
     }
   },
@@ -627,20 +627,20 @@
   },
   {
     "id": "FAQ-108",
-    "versao": 1,
-    "hash": "ab81e42683a862778b6feb3cd1eee9d8b950667646757fe1254007f4e78d78c9",
+    "versao": 2,
+    "hash": "35f4ec3edebe6dfe551d4c6aac397d14f154c4d4fd30eca799b79fa1d4b1b46f",
     "cluster": "tratamento",
     "tratamento": "limpeza-dental",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "A limpeza dental incomoda em dente sensível?",
@@ -650,7 +650,7 @@
       "meta_description": "Dentes sensíveis podem reagir durante a limpeza, mas o desconforto costuma ser leve. Veja como combinar pausas e o que ajuda nos dias seguintes.",
       "slug": "a-limpeza-dental-incomoda-em-dente-sensivel",
       "destino_url": "/tratamentos/limpeza-dental",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://www.scielo.br/j/rousp/a/GHv3CBmYBkXQK3k7szftzmn/?format=html&lang=pt",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente; Anestesia, pausas e conforto; ausência de sedação divulgada (D-17)"
     }
   },
@@ -714,20 +714,20 @@
   },
   {
     "id": "FAQ-111",
-    "versao": 1,
-    "hash": "7e16cd1b7d8fb6f3b2b3513826ad887df40ac9c639988a218b7604d1b3ee9688",
+    "versao": 2,
+    "hash": "3ee533d6893152cd83f0d65b42d45aa6e1cb25f2122aeee48d8ac3cbcc4ca389",
     "cluster": "tratamento",
     "tratamento": "limpeza-dental",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "Grávida pode fazer limpeza dental?",
@@ -737,26 +737,26 @@
       "meta_description": "Na gravidez a gengiva fica mais sensível, e a limpeza costuma ser bem-vinda. Veja o que informar ao dentista e como o atendimento é adaptado.",
       "slug": "gravida-pode-fazer-limpeza-dental",
       "destino_url": "/tratamentos/limpeza-dental",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://bvsms.saude.gov.br/bvs/publicacoes/abcad17.pdf",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
     }
   },
   {
     "id": "FAQ-114",
-    "versao": 1,
-    "hash": "5f47682927e015c4e89d97bc30e78da2bbf13e12c41e4b369024cedf5d40d802",
+    "versao": 2,
+    "hash": "d613ab29618eec2d710916db63ecb0bd386433ab0b70107836715b35f8cd15bd",
     "cluster": "tratamento",
     "tratamento": "prevencao",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "O que acontece numa consulta de prevenção odontológica?",
@@ -766,7 +766,7 @@
       "meta_description": "Exame, limpeza e orientação de higiene compõem a consulta de prevenção. Veja o que acontece, o que o dentista procura e como definir o retorno.",
       "slug": "o-que-acontece-numa-consulta-de-prevencao-odontologica",
       "destino_url": "/tratamentos/prevencao",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://www.gov.br/saude/pt-br/assuntos/noticias/2026/julho/saude-bucal-julho-neon-incentiva-prevencao-e-cuidado-ao-longo-da-vida ; https://bvsms.saude.gov.br/bvs/publicacoes/abcad17.pdf",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
     }
   },
@@ -801,20 +801,20 @@
   },
   {
     "id": "FAQ-116",
-    "versao": 1,
-    "hash": "e337f31256d2239e4edd0281b246f9e30fb2772d650b368edce5db3be286bf77",
+    "versao": 2,
+    "hash": "772eb78b417dc65b3986f07e6a4424a0ec87b5c9ea35968f46863aef5242e3be",
     "cluster": "tratamento",
     "tratamento": "prevencao",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "A prevenção odontológica serve para toda a família?",
@@ -824,7 +824,7 @@
       "meta_description": "O acompanhamento preventivo vale para adultos, idosos e crianças a partir de 7 anos. Veja como cada fase muda o cuidado e a frequência dos retornos.",
       "slug": "a-prevencao-odontologica-serve-para-toda-a-familia",
       "destino_url": "/tratamentos/prevencao",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://www.gov.br/saude/pt-br/assuntos/noticias/2026/julho/saude-bucal-julho-neon-incentiva-prevencao-e-cuidado-ao-longo-da-vida ; https://bvsms.saude.gov.br/bvs/publicacoes/abcad17.pdf",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente; Atendimento a crianças a partir de 7 anos (D-08)"
     }
   },
@@ -859,20 +859,20 @@
   },
   {
     "id": "FAQ-118",
-    "versao": 1,
-    "hash": "e5887ebc7b85aa0cc97232710db340e4e04ead5578f795078ff488712ecdb5d6",
+    "versao": 2,
+    "hash": "9bfcf7243fd91ea9a4c70a500c4f0535feb51a60bbecb0baf1b7d038b1bff30f",
     "cluster": "tratamento",
     "tratamento": "prevencao",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "Por que a gengiva sangra mesmo eu escovando bem?",
@@ -882,26 +882,26 @@
       "meta_description": "Gengiva que sangra pode ter placa escondida, escova inadequada ou outras causas. Veja o que fazer, o que evitar e quando a avaliação é necessária.",
       "slug": "por-que-a-gengiva-sangra-mesmo-eu-escovando-bem",
       "destino_url": "/tratamentos/prevencao",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://bvsms.saude.gov.br/bvs/publicacoes/abcad17.pdf ; https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-bucal",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
     }
   },
   {
     "id": "FAQ-120",
-    "versao": 1,
-    "hash": "6791974f835a879d7bdf5f91c4b2619dd44296357e9d9ba3eddf3c6bf79ed4f9",
+    "versao": 2,
+    "hash": "924a6a0b052d4cdf9d18597aa6091aa01555f4fbb1316752da6aaec95d26ea4a",
     "cluster": "tratamento",
     "tratamento": "prevencao",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "O desgaste dos dentes pode ser sinal de bruxismo?",
@@ -911,26 +911,26 @@
       "meta_description": "Desgaste dos dentes, dor na mandíbula e cansaço ao acordar podem indicar bruxismo. Veja como é investigado e por que só o exame confirma.",
       "slug": "o-desgaste-dos-dentes-pode-ser-sinal-de-bruxismo",
       "destino_url": "/tratamentos/prevencao",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://www.scielo.br/j/rounesp/a/ryNvmVcFCx3yHKLfBLdtTNJ/?format=html&lang=pt",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
     }
   },
   {
     "id": "FAQ-121",
-    "versao": 1,
-    "hash": "00a886412c9ccc398345423507859eff90c049103f35c831719976e900fd6d20",
+    "versao": 2,
+    "hash": "6444ecce8f186c37940bae8dc30703de0f21721a9f1f84e8474cde38f49f893e",
     "cluster": "tratamento",
     "tratamento": "prevencao",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "Idosos precisam de acompanhamento odontológico regular?",
@@ -940,26 +940,26 @@
       "meta_description": "Com a idade, gengiva, próteses e saliva pedem atenção. Veja por que o acompanhamento odontológico continua importante e como adaptar o cuidado.",
       "slug": "idosos-precisam-de-acompanhamento-odontologico-regular",
       "destino_url": "/tratamentos/prevencao",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://bvsms.saude.gov.br/bvs/publicacoes/abcad17.pdf ; https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-bucal",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente; Acessibilidade física, estacionamento e transporte (D-10) não informados"
     }
   },
   {
     "id": "FAQ-122",
-    "versao": 1,
-    "hash": "aaaa2a35f3ef4fa7d9bf0977a9d620d8b423d069dc2281f94b072862368e9628",
+    "versao": 2,
+    "hash": "d21beff73d1edd7dc430af44eebb747bc42c1cefc648d8b053cf7a81ae04b222",
     "cluster": "tratamento",
     "tratamento": "prevencao",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "A prevenção ajuda a evitar a perda de dentes?",
@@ -969,26 +969,26 @@
       "meta_description": "A prevenção encontra problemas cedo, quando o tratamento costuma ser mais simples, mas não elimina qualquer necessidade de tratar. Veja seus limites.",
       "slug": "a-prevencao-ajuda-a-evitar-a-perda-de-dentes",
       "destino_url": "/tratamentos/prevencao",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://bvsms.saude.gov.br/bvs/publicacoes/abcad17.pdf ; https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-bucal",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
     }
   },
   {
     "id": "FAQ-125",
-    "versao": 1,
-    "hash": "e6375431a8a5040642f59e963408762856e802c45be9560ac5aeda673e1f66f0",
+    "versao": 2,
+    "hash": "d3d067a6085bbe6cd83e27a4e1d771ac9532346c762badb2d1d737854d5e7699",
     "cluster": "tratamento",
     "tratamento": "restauracoes",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "Como o dentista decide entre restaurar e extrair um dente?",
@@ -998,7 +998,7 @@
       "meta_description": "Estrutura do dente, raiz e osso orientam a escolha entre restaurar e extrair. Veja como o dentista decide e quais perguntas fazer antes.",
       "slug": "como-o-dentista-decide-entre-restaurar-e-extrair-um-dente",
       "destino_url": "/tratamentos/restauracoes",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://bvsms.saude.gov.br/bvs/publicacoes/abcad17.pdf",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
     }
   },
@@ -1033,20 +1033,20 @@
   },
   {
     "id": "FAQ-127",
-    "versao": 1,
-    "hash": "507a4c923a3f47152ecc4fa35feafa65e6cb4e2b73e375eefd4c68f59ef48b36",
+    "versao": 2,
+    "hash": "0b7ad41e8703a3facd603dc5988c18dd650742f0d793c1fb6d68546e0d90b223",
     "cluster": "tratamento",
     "tratamento": "restauracoes",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "Dá para ter cárie e não sentir nada?",
@@ -1056,26 +1056,26 @@
       "meta_description": "A cárie inicial costuma ser silenciosa e só dói quando avança. Veja onde ela se esconde, como é encontrada e por que o exame de rotina importa.",
       "slug": "da-para-ter-carie-e-nao-sentir-nada",
       "destino_url": "/tratamentos/restauracoes",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-bucal ; https://bvsms.saude.gov.br/bvs/publicacoes/abcad17.pdf",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
     }
   },
   {
     "id": "FAQ-128",
-    "versao": 1,
-    "hash": "dc26db538cabe56485f92d400a9860a6a36242cff7d0778e636f89b84af23a56",
+    "versao": 2,
+    "hash": "15b576ae1e1a5c7a60bb1918ffbbfc94f8688ef2ddc15c39a3765a6e36135210",
     "cluster": "tratamento",
     "tratamento": "restauracoes",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "A restauração de resina escurece com o tempo?",
@@ -1085,26 +1085,26 @@
       "meta_description": "Café, chá, cigarro e desgaste podem mudar a cor da resina com o tempo. Veja como acompanhar, quando ajustar e por que o clareamento não age nela.",
       "slug": "a-restauracao-de-resina-escurece-com-o-tempo",
       "destino_url": "/tratamentos/restauracoes",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://www.scielo.br/j/rounesp/a/bSJDCkSkdHGhsg8NtgmXLck/?lang=pt",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
     }
   },
   {
     "id": "FAQ-129",
-    "versao": 1,
-    "hash": "025565fe2422508bdf5bd07520f3654d09774850acea1bbe6187346a24fe1315",
+    "versao": 2,
+    "hash": "d4fa5e57a4db93577149c56dfc203d46858efdf3fb52c90476afd001be716288",
     "cluster": "tratamento",
     "tratamento": "restauracoes",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "Quando uma restauração antiga precisa ser trocada?",
@@ -1114,7 +1114,7 @@
       "meta_description": "Fratura, infiltração, desgaste e cárie nas bordas indicam troca; nem toda restauração antiga precisa ser refeita. Veja como o dentista avalia.",
       "slug": "quando-uma-restauracao-antiga-precisa-ser-trocada",
       "destino_url": "/tratamentos/restauracoes",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://revista.aborj.org.br/index.php/rbo/article/download/733/535",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
     }
   },
@@ -1178,20 +1178,20 @@
   },
   {
     "id": "FAQ-132",
-    "versao": 1,
-    "hash": "23c227d6cf07cdf5c39e41e452587abc53c38863bbad263e8362d25bcfd9e179",
+    "versao": 2,
+    "hash": "fcae093ff599094ee16cf3d34d6308e890f1ff9c4ae1e6b113918f2e2556ee02",
     "cluster": "tratamento",
     "tratamento": "restauracoes",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "Toda cárie inicial precisa de restauração?",
@@ -1201,26 +1201,26 @@
       "meta_description": "Lesões muito iniciais podem ser acompanhadas, e cavidades formadas costumam pedir restauração. Veja como o dentista decide e o papel do acompanhamento.",
       "slug": "toda-carie-inicial-precisa-de-restauracao",
       "destino_url": "/tratamentos/restauracoes",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://bvsms.saude.gov.br/bvs/publicacoes/abcad17.pdf",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
     }
   },
   {
     "id": "FAQ-133",
-    "versao": 1,
-    "hash": "240efeea587716ef5e7a3a97467f4709c1f70b4e1a845677fb8a5d5ee8506140",
+    "versao": 2,
+    "hash": "c7c2ec047cd28a3e5821907df1fe6b4804fb0007b9296952d8560026a7070149",
     "cluster": "tratamento",
     "tratamento": "restauracoes",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "Dente quebrado pode ser restaurado?",
@@ -1230,7 +1230,7 @@
       "meta_description": "Fraturas pequenas costumam ser reconstruídas com resina, e as maiores pedem outras soluções. Veja o que fazer logo depois da quebra e como é a avaliação.",
       "slug": "dente-quebrado-pode-ser-restaurado",
       "destino_url": "/tratamentos/restauracoes",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://bvsms.saude.gov.br/bvs/publicacoes/abcad17.pdf",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente; Triagem de urgência, sinais de alerta e primeiros cuidados (D-07, D-06, J-05)"
     }
   },
@@ -1265,20 +1265,20 @@
   },
   {
     "id": "FAQ-137",
-    "versao": 1,
-    "hash": "cf0fabf277605248d0375b21acfad07928bfa805b2fac899fa0dcdef7661409c",
+    "versao": 2,
+    "hash": "f5847b2618f7f16a1e3b47daa0e5c8e398e98b677d57514c9801c1ee351e2abe",
     "cluster": "tratamento",
     "tratamento": "clareamento-dental",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "O clareamento deixa os dentes sensíveis?",
@@ -1288,26 +1288,26 @@
       "meta_description": "A sensibilidade durante o clareamento costuma ser leve e passageira. Veja por que acontece, como o protocolo é ajustado e quando é preciso reavaliar.",
       "slug": "o-clareamento-deixa-os-dentes-sensiveis",
       "destino_url": "/tratamentos/clareamento-dental",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://periodicos.uff.br/ijosd/article/download/60832/36383/219315 ; https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/oferta-de-tratamentos-odontologicos-caseiros-na-internet-pode-esconder-perigos-para-a-saude-bucal",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente; Anestesia, pausas e conforto; ausência de sedação divulgada (D-17)"
     }
   },
   {
     "id": "FAQ-138",
-    "versao": 1,
-    "hash": "a9ae862118760f0bf9309ffb7a9401c3ca4d3f7d00daa33d3dc6667d69e9e54f",
+    "versao": 2,
+    "hash": "968ffc3e797175bb25fd264e257baf3377d8bc73349bd67d2ebaa653da7e9842",
     "cluster": "tratamento",
     "tratamento": "clareamento-dental",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "O clareamento dental estraga o esmalte?",
@@ -1317,26 +1317,26 @@
       "meta_description": "Com orientação profissional e protocolo adequado, o clareamento não é considerado prejudicial ao esmalte. Veja onde está o risco e o que evitar.",
       "slug": "o-clareamento-dental-estraga-o-esmalte",
       "destino_url": "/tratamentos/clareamento-dental",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://periodicos.uff.br/ijosd/article/download/60832/36383/219315 ; https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/oferta-de-tratamentos-odontologicos-caseiros-na-internet-pode-esconder-perigos-para-a-saude-bucal",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
     }
   },
   {
     "id": "FAQ-139",
-    "versao": 1,
-    "hash": "09c2bff1646a51f0cc6b32519b159cb461d7faabf0ef55ebec2379e66b683dde",
+    "versao": 2,
+    "hash": "94d6ae5291d5ac20acea1bd0fb9e736ae2c3998abd656d22552d00b18fced325",
     "cluster": "tratamento",
     "tratamento": "clareamento-dental",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "Dá para clarear dentes manchados de café?",
@@ -1346,26 +1346,26 @@
       "meta_description": "Manchas de café costumam responder à limpeza e ao clareamento, mas cada causa pede uma conduta. Veja por onde começar e quais são os limites.",
       "slug": "da-para-clarear-dentes-manchados-de-cafe",
       "destino_url": "/tratamentos/clareamento-dental",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://odontologia.ufrj.br/wp-content/uploads/2022/06/993_alteracoes_na_coloracao_dentaria.pdf ; https://periodicos.uff.br/ijosd/article/download/60832/36383/219315",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
     }
   },
   {
     "id": "FAQ-140",
-    "versao": 1,
-    "hash": "616538d9fa6b88620b661c54149f1d6a9099c5d202cc0d4b7a5f23431df3edc7",
+    "versao": 2,
+    "hash": "4157933cfff2a489d9ac55de06902ae264a676a2597baef4cc118a45c93f8522",
     "cluster": "tratamento",
     "tratamento": "clareamento-dental",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "O clareamento caseiro com moldeira funciona?",
@@ -1375,26 +1375,26 @@
       "meta_description": "Moldeira sob medida e gel profissional podem clarear no seu ritmo, com acompanhamento. Veja vantagens, limites e o que evitar no uso em casa.",
       "slug": "o-clareamento-caseiro-com-moldeira-funciona",
       "destino_url": "/tratamentos/clareamento-dental",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://periodicos.uff.br/ijosd/article/download/60832/36383/219315 ; https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/oferta-de-tratamentos-odontologicos-caseiros-na-internet-pode-esconder-perigos-para-a-saude-bucal",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
     }
   },
   {
     "id": "FAQ-141",
-    "versao": 1,
-    "hash": "254ef8080f70ce259d503ab0abbe1f3b9b5388d96d730e386993cf5be6629f3b",
+    "versao": 2,
+    "hash": "d7e3a61eeae30e638e42d0cb7a7f97c870981abd68a9a89117f3189163a50921",
     "cluster": "tratamento",
     "tratamento": "clareamento-dental",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "Quem tem gengiva sensível pode clarear os dentes?",
@@ -1404,26 +1404,26 @@
       "meta_description": "Sensibilidade e inflamação na gengiva costumam ser tratadas antes de clarear. Veja por que esperar faz parte do cuidado e como é a reavaliação.",
       "slug": "quem-tem-gengiva-sensivel-pode-clarear-os-dentes",
       "destino_url": "/tratamentos/clareamento-dental",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://periodicos.uff.br/ijosd/article/download/60832/36383/219315 ; https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/oferta-de-tratamentos-odontologicos-caseiros-na-internet-pode-esconder-perigos-para-a-saude-bucal",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
     }
   },
   {
     "id": "FAQ-142",
-    "versao": 1,
-    "hash": "5baa35cb62fde7ac0f9bb1f9d7769018f86439474a7d9f2923cfccad8a72e89f",
+    "versao": 2,
+    "hash": "57dd1f271f187ec337684be25057ed978a57c141adad3db1ccb9e158c4b47317",
     "cluster": "tratamento",
     "tratamento": "clareamento-dental",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "O que posso comer depois do clareamento?",
@@ -1433,7 +1433,7 @@
       "meta_description": "Café, chá, vinho e molhos escuros são os principais vilões do tom depois do clareamento. Veja o que priorizar e por quanto tempo seguir o cuidado.",
       "slug": "o-que-posso-comer-depois-do-clareamento",
       "destino_url": "/tratamentos/clareamento-dental",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://odontologia.ufrj.br/wp-content/uploads/2022/06/993_alteracoes_na_coloracao_dentaria.pdf",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente; Duração da consulta (40 a 60 minutos, em média) e/ou duração e número de sessões de tratamento (D-01, D-02) ainda não confirmados pela Dra. Ana"
     }
   },
@@ -1468,20 +1468,20 @@
   },
   {
     "id": "FAQ-144",
-    "versao": 1,
-    "hash": "e704e607bbfa3ede4c622c30045ae4024fd315b9408cb328f7dd6d72abab4903",
+    "versao": 2,
+    "hash": "de59234e7c2f5f15b1fb41468696f66c81e77a478de096fe5ff0402ac7c70297",
     "cluster": "tratamento",
     "tratamento": "clareamento-dental",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "Clareador de farmácia substitui o clareamento do dentista?",
@@ -1491,26 +1491,26 @@
       "meta_description": "Produtos de venda livre não passam por avaliação da sua boca e podem irritar. Veja as diferenças para o clareamento orientado por dentista.",
       "slug": "clareador-de-farmacia-substitui-o-clareamento-do-dentista",
       "destino_url": "/tratamentos/clareamento-dental",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/oferta-de-tratamentos-odontologicos-caseiros-na-internet-pode-esconder-perigos-para-a-saude-bucal ; https://periodicos.uff.br/ijosd/article/download/60832/36383/219315",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
     }
   },
   {
     "id": "FAQ-145",
-    "versao": 1,
-    "hash": "44b335608ad9290d5b5561dac9a5c10c0a6e01ba4c59cae0c20db17d9520675d",
+    "versao": 2,
+    "hash": "df83190d30292f2686494fc27589db25a9e2eaceb175a36c7e9ac32724649837",
     "cluster": "tratamento",
     "tratamento": "clareamento-dental",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "Por que os dentes escurecem com a idade?",
@@ -1520,26 +1520,26 @@
       "meta_description": "Desgaste do esmalte, dentina mais visível e pigmentos escurecem os dentes com o tempo. Veja as causas e as opções de cuidado.",
       "slug": "por-que-os-dentes-escurecem-com-a-idade",
       "destino_url": "/tratamentos/clareamento-dental",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://odontologia.ufrj.br/wp-content/uploads/2022/06/993_alteracoes_na_coloracao_dentaria.pdf",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
     }
   },
   {
     "id": "FAQ-146",
-    "versao": 1,
-    "hash": "88bbe7aa46e2eb55bb0ec7ec6f5d81cf08c9c2b8db4f24fecd3171ca752208b2",
+    "versao": 2,
+    "hash": "f261942ea99204a67a61186dbce0b8a13494f0be7fb187f6753b695f28a9e097",
     "cluster": "tratamento",
     "tratamento": "clareamento-dental",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "Manchas brancas nos dentes podem ser clareadas?",
@@ -1549,7 +1549,7 @@
       "meta_description": "Manchas brancas têm origens diferentes, e nem todas respondem ao clareamento. Veja como o dentista identifica a causa e o que esperar do acompanhamento.",
       "slug": "manchas-brancas-nos-dentes-podem-ser-clareadas",
       "destino_url": "/tratamentos/clareamento-dental",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://periodicoseletronicos.ufma.br/index.php/revistahuufma/article/download/4242/2273/13284",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
     }
   },
@@ -1642,20 +1642,20 @@
   },
   {
     "id": "FAQ-153",
-    "versao": 1,
-    "hash": "47ed0ee474edd56e5f0916dc64867cb25b02095651dd5e424ddf911235e99940",
+    "versao": 2,
+    "hash": "2adf2ff8e74147a28aed02c3e678a24c32001059d635ce8ad5d2ae9837059bbb",
     "cluster": "tratamento",
     "tratamento": "cirurgia-oral",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "O que a radiografia mostra sobre o siso?",
@@ -1665,26 +1665,26 @@
       "meta_description": "A radiografia mostra posição, raízes e vizinhança do siso, base do planejamento da extração. Veja o que ela revela e quando outros exames entram.",
       "slug": "o-que-a-radiografia-mostra-sobre-o-siso",
       "destino_url": "/tratamentos/cirurgia-oral",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://periodicos.uff.br/ijosd/article/download/63593/38877/239318 ; https://periodicosbrasil.emnuvens.com.br/revista/article/download/1296/1103/2525",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente; Escopo de cirurgia oral e de dentes inclusos; local, abordagem e cuidados pós-operatórios (D-05, D-06)"
     }
   },
   {
     "id": "FAQ-154",
-    "versao": 1,
-    "hash": "64e8d5a39395e974ce1d122db8db6743048e58902865ffc7da44dd04e483bb1a",
+    "versao": 2,
+    "hash": "5ab66314673c71238a84597db06ce315145df418988781075c531606f5af61cc",
     "cluster": "tratamento",
     "tratamento": "cirurgia-oral",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "Como funciona a anestesia local na extração?",
@@ -1694,7 +1694,7 @@
       "meta_description": "Região dormente, paciente acordado e pausas combinadas: veja como a anestesia local funciona na extração, o que se sente e quanto tempo dura a dormência.",
       "slug": "como-funciona-a-anestesia-local-na-extracao",
       "destino_url": "/tratamentos/cirurgia-oral",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://archhealthinvestigation.com.br/ArcHI/article/download/4655/pdf/17577",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente; Anestesia, pausas e conforto; ausência de sedação divulgada (D-17); Escopo de cirurgia oral e de dentes inclusos; local, abordagem e cuidados pós-operatórios (D-05, D-06)"
     }
   },
@@ -1816,20 +1816,20 @@
   },
   {
     "id": "FAQ-159",
-    "versao": 1,
-    "hash": "d6f9b8aa65e32cc55548adee700c88acdb5ca514f114464d3073b9bd2daf5f8e",
+    "versao": 2,
+    "hash": "a929e653ddfdb75efa6664a0864c1b8f16f69dc2d10dd0b20f824b12eace5d2e",
     "cluster": "tratamento",
     "tratamento": "cirurgia-oral",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "O que é alveolite depois de uma extração?",
@@ -1839,7 +1839,7 @@
       "meta_description": "A alveolite é a perda do coágulo depois da extração e causa dor intensa. Veja como reconhecê-la, quando ela aparece e como reduzir o risco.",
       "slug": "o-que-e-alveolite-depois-de-uma-extracao",
       "destino_url": "/tratamentos/cirurgia-oral",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://bjihs.emnuvens.com.br/bjihs/article/view/6451",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente; Escopo de cirurgia oral e de dentes inclusos; local, abordagem e cuidados pós-operatórios (D-05, D-06)"
     }
   },
@@ -1874,20 +1874,20 @@
   },
   {
     "id": "FAQ-176",
-    "versao": 1,
-    "hash": "20027e843adf51469a4005ca332a90eed04fecfe591c4bd884cf66bb91255426",
+    "versao": 2,
+    "hash": "d301e8b529eb30f9f37c322103285f8880104e691f16c96a9445e44c7d8c89b1",
     "cluster": "tratamento",
     "tratamento": "cirurgia-buco-maxilo-facial",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "Um dente incluso sempre dá sintomas?",
@@ -1897,26 +1897,26 @@
       "meta_description": "Muitos dentes inclusos não dão sinais e aparecem em radiografias. Veja por que a imagem é o ponto de partida e quando vale acompanhar ou remover.",
       "slug": "um-dente-incluso-sempre-da-sintomas",
       "destino_url": "/tratamentos/cirurgia-buco-maxilo-facial",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://archhealthinvestigation.com.br/ArcHI/article/download/4695/7049",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente; Escopo de cirurgia oral e de dentes inclusos; local, abordagem e cuidados pós-operatórios (D-05, D-06)"
     }
   },
   {
     "id": "FAQ-177",
-    "versao": 1,
-    "hash": "1fc57735750cc9c56e95d03dd3e870cc2dbe7da4c977fa41296f2e8e190a9ea8",
+    "versao": 2,
+    "hash": "5a44332444be4ed2bb34c7a59602b765e1737247787fdd0e255eac86832b14bd",
     "cluster": "tratamento",
     "tratamento": "cirurgia-buco-maxilo-facial",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "Que problemas um dente incluso pode causar?",
@@ -1926,26 +1926,26 @@
       "meta_description": "Dor, infecção, cárie no vizinho e outros problemas são possíveis, mas não inevitáveis. Veja o que um dente incluso pode causar e como é acompanhado.",
       "slug": "que-problemas-um-dente-incluso-pode-causar",
       "destino_url": "/tratamentos/cirurgia-buco-maxilo-facial",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://archhealthinvestigation.com.br/ArcHI/article/download/4695/7049",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente; Escopo de cirurgia oral e de dentes inclusos; local, abordagem e cuidados pós-operatórios (D-05, D-06)"
     }
   },
   {
     "id": "FAQ-178",
-    "versao": 1,
-    "hash": "4bf90a07c6adf441bdcd2a527582d6ae3dc4caa605982c50e14e64b785276a3e",
+    "versao": 2,
+    "hash": "94ba57457296b2134acce79fe9aff63eedbb7ad824e0c936b0c7408f722866f3",
     "cluster": "tratamento",
     "tratamento": "cirurgia-buco-maxilo-facial",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "O que a tomografia mostra de um dente incluso?",
@@ -1955,26 +1955,26 @@
       "meta_description": "A tomografia mostra o dente incluso em três dimensões e sua distância dos nervos. Veja como ela orienta o plano e quando é solicitada.",
       "slug": "o-que-a-tomografia-mostra-de-um-dente-incluso",
       "destino_url": "/tratamentos/cirurgia-buco-maxilo-facial",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://periodicos.uff.br/ijosd/article/download/63593/38877/239318 ; https://periodicosbrasil.emnuvens.com.br/revista/article/download/1296/1103/2525",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente; Escopo de cirurgia oral e de dentes inclusos; local, abordagem e cuidados pós-operatórios (D-05, D-06)"
     }
   },
   {
     "id": "FAQ-179",
-    "versao": 1,
-    "hash": "4bbf14396165def266276c435e7a391560b7f8301a16e3ac4efbe8fd6cdeb66a",
+    "versao": 2,
+    "hash": "a0428363490b9f9ae528c54d0ee458b5dc926d688bbfa846e427c8a5f17ecfdb",
     "cluster": "tratamento",
     "tratamento": "cirurgia-buco-maxilo-facial",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "Como é feito o acompanhamento de um dente incluso?",
@@ -1984,26 +1984,26 @@
       "meta_description": "Imagens de controle e consultas periódicas acompanham o dente incluso. Veja o que é observado, quando a conduta muda e o que significa cada sinal.",
       "slug": "como-e-feito-o-acompanhamento-de-um-dente-incluso",
       "destino_url": "/tratamentos/cirurgia-buco-maxilo-facial",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://archhealthinvestigation.com.br/ArcHI/article/download/4695/7049",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente; Escopo de cirurgia oral e de dentes inclusos; local, abordagem e cuidados pós-operatórios (D-05, D-06)"
     }
   },
   {
     "id": "FAQ-180",
-    "versao": 1,
-    "hash": "da8d452bbdfee33140a37ac8a85c176df9b778df799a963a351c4628d2717998",
+    "versao": 2,
+    "hash": "ee6e7bea7713243b716ac67f366f2edd36f88eaf55340c18eac515d1b3c021c2",
     "cluster": "tratamento",
     "tratamento": "cirurgia-buco-maxilo-facial",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "Qual a diferença entre siso incluso e siso que nasceu normalmente?",
@@ -2013,26 +2013,26 @@
       "meta_description": "O siso incluso fica retido sob a gengiva ou o osso, e o normal aparece na boca. Veja as diferenças e como o dentista decide entre manter e remover.",
       "slug": "qual-a-diferenca-entre-siso-incluso-e-siso-que-nasceu",
       "destino_url": "/tratamentos/cirurgia-buco-maxilo-facial",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://archhealthinvestigation.com.br/ArcHI/article/download/4695/7049",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente; Escopo de cirurgia oral e de dentes inclusos; local, abordagem e cuidados pós-operatórios (D-05, D-06)"
     }
   },
   {
     "id": "FAQ-181",
-    "versao": 1,
-    "hash": "3ec935cb7eab240ba74c2dd3908e1ec967b9cc043652bbc33d1254de4f68e626",
+    "versao": 2,
+    "hash": "f94dafc780a7c32bdc3a9a9a973f2b9b0592d020e5563a49e3e2ceba6bcaa2e4",
     "cluster": "tratamento",
     "tratamento": "cirurgia-buco-maxilo-facial",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "Por que pode haver dormência depois da remoção de um dente incluso?",
@@ -2042,7 +2042,7 @@
       "meta_description": "A proximidade com nervos pode causar formigamento ou dormência temporária depois da cirurgia. Veja por que acontece e como o planejamento reduz o risco.",
       "slug": "por-que-pode-haver-dormencia-depois-da-remocao-de-um-dente",
       "destino_url": "/tratamentos/cirurgia-buco-maxilo-facial",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://periodicosbrasil.emnuvens.com.br/revista/article/download/1296/1103/2525",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente; Escopo de cirurgia oral e de dentes inclusos; local, abordagem e cuidados pós-operatórios (D-05, D-06)"
     }
   },
@@ -2268,20 +2268,20 @@
   },
   {
     "id": "FAQ-193",
-    "versao": 1,
-    "hash": "5192233accd2c2910d7883522cc6d7182f96a024dca6001955b0013cfc1f6c27",
+    "versao": 2,
+    "hash": "3b4b5f88296d3665c9778308330ae83c6051da88f960a40545c6d5389db0b509",
     "cluster": "primeira_consulta",
     "tratamento": null,
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "Quem decide o tratamento: eu ou o dentista?",
@@ -2291,7 +2291,7 @@
       "meta_description": "O dentista recomenda e você decide. Veja o papel de cada um, como funcionam as decisões compartilhadas e quando o adiamento traz risco.",
       "slug": "quem-decide-o-tratamento-eu-ou-o-dentista",
       "destino_url": "/primeira-consulta",
-      "fontes": "Site: src/app/(site)/primeira-consulta/page.tsx; src/lib/content.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/app/(site)/primeira-consulta/page.tsx; src/lib/content.ts | Externa (aberta e confirmada): https://website.cfo.org.br/wp-content/uploads/2018/03/codigo_etica.pdf",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
     }
   },
@@ -2322,20 +2322,20 @@
   },
   {
     "id": "FAQ-195",
-    "versao": 1,
-    "hash": "69057b3f4f5facce9252fc8f51881e9417643676f4953aba6dc9027ef6187a00",
+    "versao": 2,
+    "hash": "d9075b539608987e7d8daa5d8db65c2c2787f8d4d52f666f46cfa92ec3cc995c",
     "cluster": "primeira_consulta",
     "tratamento": null,
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "O que é anamnese e por que o dentista pergunta tanto?",
@@ -2345,7 +2345,7 @@
       "meta_description": "Anamnese é o histórico de saúde que orienta o atendimento. Veja o que se pergunta, por que importa e como esses dados devem ser tratados.",
       "slug": "o-que-e-anamnese-e-por-que-o-dentista-pergunta-tanto",
       "destino_url": "/primeira-consulta",
-      "fontes": "Site: src/app/(site)/primeira-consulta/page.tsx; src/lib/content.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/app/(site)/primeira-consulta/page.tsx; src/lib/content.ts | Externa (aberta e confirmada): https://website.cfo.org.br/wp-content/uploads/2018/03/codigo_etica.pdf",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente; Prática ou fato operacional que o site não informa (D-13); a resposta orienta perguntar ao consultório"
     }
   },
@@ -2612,20 +2612,20 @@
   },
   {
     "id": "FAQ-217",
-    "versao": 1,
-    "hash": "37e569b03a100fb5c74c66dc74378b025a338776dab8b7e6e147b65187b59cc1",
+    "versao": 2,
+    "hash": "30626f13668d9f038251d6f299d47a554d38c4cbfe834d01dec2326f6a900dc6",
     "cluster": "medo",
     "tratamento": null,
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "Como perder o medo de dentista?",
@@ -2635,26 +2635,26 @@
       "meta_description": "Conversa, explicações antes de cada passo, pausas combinadas e ritmo respeitado ajudam a diminuir o medo. Veja como começar aos poucos.",
       "slug": "como-perder-o-medo-de-dentista",
       "destino_url": "/medo-de-dentista",
-      "fontes": "Site: src/app/(site)/medo-de-dentista/page.tsx | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/app/(site)/medo-de-dentista/page.tsx | Externa (aberta e confirmada): https://seer.ufrgs.br/index.php/RevistadaFaculdadeOdontologia/article/view/101020 ; https://bjihs.emnuvens.com.br/bjihs/article/view/8275",
       "afirmacoes_a_confirmar": "Anestesia, pausas e conforto; ausência de sedação divulgada (D-17)"
     }
   },
   {
     "id": "FAQ-218",
-    "versao": 1,
-    "hash": "907b30961db88e1241842225e6ab3839218ccea7aa51feefb9cf28021f1a5237",
+    "versao": 2,
+    "hash": "8cffe14a4088007c74de55d571873d3200a1411291085e6b11503d80a0113a1a",
     "cluster": "medo",
     "tratamento": null,
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "O que é odontofobia?",
@@ -2664,26 +2664,26 @@
       "meta_description": "Odontofobia é um medo intenso que leva a evitar o dentista. Veja o que a caracteriza, quais são os gatilhos e como lidar com acolhimento e apoio.",
       "slug": "o-que-e-odontofobia",
       "destino_url": "/medo-de-dentista",
-      "fontes": "Site: src/app/(site)/medo-de-dentista/page.tsx | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/app/(site)/medo-de-dentista/page.tsx | Externa (aberta e confirmada): https://seer.ufrgs.br/index.php/RevistadaFaculdadeOdontologia/article/view/101020 ; https://scielo.br/j/rdor/a/Yzr9fQwdmjXxmSyb9PFx6Fx/?lang=en",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
     }
   },
   {
     "id": "FAQ-219",
-    "versao": 1,
-    "hash": "c6e2df48f29b1dc3159dfd6905fb7b553d066fa4c098f462cc49f1a67cc6bb4d",
+    "versao": 2,
+    "hash": "7998749b95a6efeecbc108a49e581bb2fbe95c460b91e36d820394b9dfdbdce1",
     "cluster": "medo",
     "tratamento": null,
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "Tenho medo de agulha: como será a anestesia?",
@@ -2693,7 +2693,7 @@
       "meta_description": "Avisar o medo de agulha, combinar pausas e entender cada etapa ajudam na anestesia. Veja como a aplicação é conduzida e como relaxar.",
       "slug": "tenho-medo-de-agulha-como-sera-a-anestesia",
       "destino_url": "/medo-de-dentista",
-      "fontes": "Site: src/app/(site)/medo-de-dentista/page.tsx | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/app/(site)/medo-de-dentista/page.tsx | Externa (aberta e confirmada): https://scielo.br/j/rdor/a/Yzr9fQwdmjXxmSyb9PFx6Fx/?lang=en ; https://www.scielo.br/j/pe/a/StpJjSrV9SPzJRbZDjGnmLR/?lang=pt",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente; Anestesia, pausas e conforto; ausência de sedação divulgada (D-17)"
     }
   },
@@ -2728,20 +2728,20 @@
   },
   {
     "id": "FAQ-221",
-    "versao": 1,
-    "hash": "558cc934fd8ff0291924381b76fe4deecc95b80ea480f94a8cf76b3c3318f249",
+    "versao": 2,
+    "hash": "1fd7f38c2447cccd91b984b88ada3721c9a155ed5d4883f01fe2d7947128b05a",
     "cluster": "medo",
     "tratamento": null,
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "Respirar fundo ajuda a controlar a ansiedade na cadeira?",
@@ -2751,7 +2751,7 @@
       "meta_description": "Respirar devagar reduz a tensão e ajuda na hora da consulta. Veja uma técnica simples, como praticar antes e quando buscar apoio profissional.",
       "slug": "respirar-fundo-ajuda-a-controlar-a-ansiedade-na-cadeira",
       "destino_url": "/medo-de-dentista",
-      "fontes": "Site: src/app/(site)/medo-de-dentista/page.tsx | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/app/(site)/medo-de-dentista/page.tsx | Externa (aberta e confirmada): https://bjihs.emnuvens.com.br/bjihs/article/view/8275",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
     }
   },
@@ -2807,20 +2807,20 @@
   },
   {
     "id": "FAQ-224",
-    "versao": 1,
-    "hash": "b74adb5d2b5a5134e30eb3427441476f78c1974d5cdb6815ef809989f8a07844",
+    "versao": 2,
+    "hash": "e30468a58199a002ae9d224ea7821f0bfe908f43183e9a6e64148ce4fe2c22a1",
     "cluster": "medo",
     "tratamento": null,
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "O barulho do motor do dentista me assusta: o que fazer?",
@@ -2830,26 +2830,26 @@
       "meta_description": "O som dos instrumentos assusta muita gente. Veja como pedir aviso antes de cada etapa, usar a respiração e entender quando o barulho é mais curto.",
       "slug": "o-barulho-do-motor-do-dentista-me-assusta-o-que-fazer",
       "destino_url": "/medo-de-dentista",
-      "fontes": "Site: src/app/(site)/medo-de-dentista/page.tsx | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/app/(site)/medo-de-dentista/page.tsx | Externa (aberta e confirmada): https://www.scielo.br/j/pe/a/StpJjSrV9SPzJRbZDjGnmLR/?lang=pt",
       "afirmacoes_a_confirmar": "Anestesia, pausas e conforto; ausência de sedação divulgada (D-17)"
     }
   },
   {
     "id": "FAQ-225",
-    "versao": 1,
-    "hash": "f75e95abe4e5bd663b9b6a9ae186c50b1ac08cde057f5f351a2fcc9ebf782eff",
+    "versao": 2,
+    "hash": "67b3cd7c9c8fe5a6bc8f73670628e1706111255eb9802dcbfaf714a05ec058e9",
     "cluster": "medo",
     "tratamento": null,
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "Como ajudar uma criança com medo de dentista?",
@@ -2859,7 +2859,7 @@
       "meta_description": "Linguagem simples, calma e uma primeira consulta de conversa ajudam a criança. Veja o que dizer, o que evitar e como respeitar o ritmo dela.",
       "slug": "como-ajudar-uma-crianca-com-medo-de-dentista",
       "destino_url": "/medo-de-dentista",
-      "fontes": "Site: src/app/(site)/medo-de-dentista/page.tsx | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/app/(site)/medo-de-dentista/page.tsx | Externa (aberta e confirmada): https://pmc.ncbi.nlm.nih.gov/articles/PMC9977341/",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente; Atendimento a crianças a partir de 7 anos (D-08)"
     }
   },
@@ -2981,20 +2981,20 @@
   },
   {
     "id": "FAQ-230",
-    "versao": 1,
-    "hash": "ab6d8336dc726f0e3fda704c9a89de56278313f04799ec206476910bffddefdc",
+    "versao": 2,
+    "hash": "fb29ed9d185867693c9e8ae29b1e3fe2c2bb6ce59d9e0bed6e91e64d5d06447a",
     "cluster": "medo",
     "tratamento": null,
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "Como controlar a ansiedade na véspera da consulta?",
@@ -3004,26 +3004,26 @@
       "meta_description": "Dormir bem, chegar com tempo, treinar a respiração e preparar perguntas ajudam na véspera. Veja como organizar o dia e baixar a ansiedade.",
       "slug": "como-controlar-a-ansiedade-na-vespera-da-consulta",
       "destino_url": "/medo-de-dentista",
-      "fontes": "Site: src/app/(site)/medo-de-dentista/page.tsx | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/app/(site)/medo-de-dentista/page.tsx | Externa (aberta e confirmada): https://bjihs.emnuvens.com.br/bjihs/article/view/8275",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
     }
   },
   {
     "id": "FAQ-231",
-    "versao": 1,
-    "hash": "cf18aa11eb4b7d31aa76838bda452a7b98ac7e4665a429ca4d9d3355d88d7a08",
+    "versao": 2,
+    "hash": "1e4ccace4b382db09ad0396d586f345491eb746cd8504b26f1a3a08ea58232db",
     "cluster": "medo",
     "tratamento": null,
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "Quem tem ânsia de vômito pode ser atendido?",
@@ -3033,7 +3033,7 @@
       "meta_description": "Ânsia de vômito não impede o atendimento. Veja por que o reflexo acontece, quais recursos ajudam e como adaptar o procedimento ao seu caso.",
       "slug": "quem-tem-ansia-de-vomito-pode-ser-atendido",
       "destino_url": "/medo-de-dentista",
-      "fontes": "Site: src/app/(site)/medo-de-dentista/page.tsx | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/app/(site)/medo-de-dentista/page.tsx | Externa (aberta e confirmada): https://www.cochrane.org/pt/CD011116/ORAL_tratamento-do-engasgamento-em-pacientes-de-medicina-dentaria",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente; Anestesia, pausas e conforto; ausência de sedação divulgada (D-17)"
     }
   },
@@ -3350,20 +3350,20 @@
   },
   {
     "id": "FAQ-260",
-    "versao": 1,
-    "hash": "5b79184e602b47e897b4392da00a32b3a66bf0dfddbe368c0190597e3a477b89",
+    "versao": 2,
+    "hash": "29cbe3207e04eda31faab37e0ede300f8fd0a27a809c2d502a04743ecb15d3f4",
     "cluster": "confianca",
     "tratamento": null,
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "O dentista precisa explicar os riscos do tratamento?",
@@ -3373,7 +3373,7 @@
       "meta_description": "Diagnóstico, riscos, alternativas e o que muda se nada for feito fazem parte da explicação devida. Veja o que esperar e como pedir esclarecimentos.",
       "slug": "o-dentista-precisa-explicar-os-riscos-do-tratamento",
       "destino_url": "/primeira-consulta",
-      "fontes": "Site: src/app/(site)/primeira-consulta/page.tsx; src/lib/content.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/app/(site)/primeira-consulta/page.tsx; src/lib/content.ts | Externa (aberta e confirmada): https://website.cfo.org.br/wp-content/uploads/2018/03/codigo_etica.pdf",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente; Prática ou fato operacional que o site não informa (D-13); a resposta orienta perguntar ao consultório"
     }
   },
@@ -3466,20 +3466,20 @@
   },
   {
     "id": "FAQ-274",
-    "versao": 1,
-    "hash": "3ca06b6de17b3e9ebe6558ec683ab3b33a248386cba783e03a5a3cd47fb0afb2",
+    "versao": 2,
+    "hash": "ad0c078eec1f2923ea7fa30909ce0650367a566f977a862ee29d048826787e6a",
     "cluster": "particular_pagamento",
     "tratamento": null,
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "Dá para fazer um tratamento odontológico por etapas?",
@@ -3489,26 +3489,26 @@
       "meta_description": "Tratar por etapas organiza prioridades e permite acompanhar a evolução. Veja como funciona, quando a ordem importa e o que pode esperar.",
       "slug": "da-para-fazer-um-tratamento-odontologico-por-etapas",
       "destino_url": "/valores",
-      "fontes": "Site: src/app/(site)/valores/page.tsx; src/lib/content.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/app/(site)/valores/page.tsx; src/lib/content.ts | Externa (aberta e confirmada): https://website.cfo.org.br/wp-content/uploads/2018/03/codigo_etica.pdf",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente; Redação sobre valor, orçamento e pagamento (J-01, J-02, J-06) a ser lida pelo jurídico; sem valores nem modalidade"
     }
   },
   {
     "id": "FAQ-275",
-    "versao": 1,
-    "hash": "166c579b20caabdfbe040de43f6988f81acef2eca391e590a8705f94adc323cc",
+    "versao": 2,
+    "hash": "f432c14eb828622042c0dde2d3cf8d9fb8df7c1f2d897bdaec5ed95db8e6c4b7",
     "cluster": "particular_pagamento",
     "tratamento": null,
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "Posso priorizar o que é mais urgente quando o orçamento é grande?",
@@ -3518,7 +3518,7 @@
       "meta_description": "Quando o orçamento é grande, o plano pode ser reorganizado por prioridade. Veja o que costuma vir primeiro e como conversar sobre o que pode esperar.",
       "slug": "posso-priorizar-o-que-e-mais-urgente-quando-o-orcamento-e",
       "destino_url": "/valores",
-      "fontes": "Site: src/app/(site)/valores/page.tsx; src/lib/content.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/app/(site)/valores/page.tsx; src/lib/content.ts | Externa (aberta e confirmada): https://website.cfo.org.br/wp-content/uploads/2018/03/codigo_etica.pdf",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente; Redação sobre valor, orçamento e pagamento (J-01, J-02, J-06) a ser lida pelo jurídico; sem valores nem modalidade"
     }
   },
@@ -3752,20 +3752,20 @@
   },
   {
     "id": "FAQ-303",
-    "versao": 1,
-    "hash": "52f02dcdf6ee779f202cf7058566aac4a0c6f886c036c464bdff6b94ee356cc5",
+    "versao": 2,
+    "hash": "83799881349abb3fc3f438bbe9d34262010f80373cad973cec1a3d8c5be09cc2",
     "cluster": "habitos",
     "tratamento": "prevencao",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "Enxaguante bucal substitui a escovação?",
@@ -3775,7 +3775,7 @@
       "meta_description": "O enxaguante complementa, mas não remove a placa como a escova e o fio dental. Veja quando ele é indicado e os cuidados com o uso prolongado.",
       "slug": "enxaguante-bucal-substitui-a-escovacao",
       "destino_url": "/tratamentos/prevencao",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://bvsms.saude.gov.br/bvs/publicacoes/abcad17.pdf ; https://www.gov.br/saude/pt-br/assuntos/noticias/2022/outubro/escovacao-correta-evita-mau-halito-e-formacao-de-placas-nos-dentes",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
     }
   },
@@ -3810,20 +3810,20 @@
   },
   {
     "id": "FAQ-305",
-    "versao": 1,
-    "hash": "fe9aa42bbc7b9ad195b6ea0698ee892226b945167e88a13bbffd95be42483046",
+    "versao": 2,
+    "hash": "f127743351f902935d420283b3846cabfb1d1550bcc89ef76c76a50b9871709b",
     "cluster": "habitos",
     "tratamento": "avaliacao-odontologica",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "O que causa sensibilidade nos dentes?",
@@ -3833,7 +3833,7 @@
       "meta_description": "Desgaste, gengiva retraída, cárie e restaurações com problema estão entre as causas de dentes sensíveis. Veja o que ajuda e quando avaliar.",
       "slug": "o-que-causa-sensibilidade-nos-dentes",
       "destino_url": "/tratamentos/avaliacao-odontologica",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://www.scielo.br/j/rousp/a/GHv3CBmYBkXQK3k7szftzmn/?format=html&lang=pt",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente"
     }
   },
@@ -3984,20 +3984,20 @@
   },
   {
     "id": "FAQ-311",
-    "versao": 1,
-    "hash": "6850b9dfd27df9aa5440aac1d22d36676bcd12d40d828b296568b2fb39d23413",
+    "versao": 2,
+    "hash": "8e4d60645dbf9d229199a99f0ccd926e65ed60da14c54a2658178f4092c453d7",
     "cluster": "habitos",
     "tratamento": "prevencao",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-13"
     },
     "conteudo": {
       "pergunta": "Como ensinar uma criança a escovar os dentes?",
@@ -4007,7 +4007,7 @@
       "meta_description": "Demonstrar, escovar junto e supervisionar ajudam a criança a criar o hábito. Veja como dar autonomia aos poucos e quando consultar o dentista.",
       "slug": "como-ensinar-uma-crianca-a-escovar-os-dentes",
       "destino_url": "/tratamentos/prevencao",
-      "fontes": "Site: src/lib/treatments.ts | Externa: fonte a definir na revisão",
+      "fontes": "Site: src/lib/treatments.ts | Externa (aberta e confirmada): https://bvsms.saude.gov.br/bvs/publicacoes/abcad17.pdf ; https://www.gov.br/saude/pt-br/assuntos/noticias/2022/outubro/escovacao-correta-evita-mau-halito-e-formacao-de-placas-nos-dentes",
       "afirmacoes_a_confirmar": "Informação geral de saúde, sem diagnóstico nem indicação individual; texto e fonte específica a revisar clinicamente; Atendimento a crianças a partir de 7 anos (D-08)"
     }
   },

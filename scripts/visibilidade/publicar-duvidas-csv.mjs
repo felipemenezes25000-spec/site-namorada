@@ -26,7 +26,7 @@ const lista = readCsv(CSV)
     const revisao = revisaoDaLinha(r);
     return {
       id: r.faq_id,
-      versao: 1,
+      versao: Number(limpo(r.versao)) || 1,
       hash: hash(conteudo),
       cluster: limpo(r.cluster) || null,
       tratamento: limpo(r.tratamento) || null,

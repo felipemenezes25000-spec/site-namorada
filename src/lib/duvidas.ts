@@ -5,6 +5,7 @@
  * (quando exigida) ou se o texto não bater com o hash aprovado.
  */
 import publicadas from "@/content/duvidas-publicadas.json";
+import { TITULO_DA_FONTE } from "./fontes-titulos";
 import { treatmentSlugs, treatments } from "./treatments";
 import { contentHash, isValidSlug, type DraftContent } from "./editorial";
 
@@ -153,7 +154,7 @@ export function fontesPublicas(texto: string): { label: string; href: string }[]
     const host = new URL(href).hostname.replace(/^www\./, "");
     const nome = FONTE_NOME.find(([re]) => re.test(host))?.[1] ?? host;
     const caminho = new URL(href).pathname.split("/").filter(Boolean).at(-1)?.replace(/[-_]/g, " ");
-    return { href, label: caminho ? `${nome}: ${caminho}` : nome };
+    return { href, label: TITULO_DA_FONTE[href] ?? (caminho ? `${nome}: ${caminho}` : nome) };
   });
 }
 

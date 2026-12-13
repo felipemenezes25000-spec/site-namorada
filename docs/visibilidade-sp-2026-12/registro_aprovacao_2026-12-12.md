@@ -65,3 +65,12 @@ A Dra. Ana informou em 13/12/2026 que não faz o tratamento completo de implante
 - saíram a página `/tratamentos/implante` (redireciona com 308 para `/tratamentos`), o cartão da galeria, o link do rodapé, o filme e o modelo 3D do implante, a prévia em vídeo da abertura (refeita com o espelho de exame) e a menção na página Sobre;
 - as 8 dúvidas do assunto (FAQ-165 a FAQ-172) saíram de `duvidas-publicadas.json` e redirecionam para `/duvidas`; as 3 respostas sem página própria (FAQ-173 a FAQ-175) saíram de `faqs-aprovadas.json`. No CSV, as 11 linhas ficaram em `NEEDS_FACT_CHECK`, sem os campos de aprovação, até a Dra. Ana decidir o que pode ser dito;
 - FAQ-119 (`/duvidas/fumar-muda-os-cuidados-preventivos-com-a-boca`) e FAQ-161 (`/duvidas/o-que-fazer-com-o-espaco-depois-de-extrair-um-dente`) citavam o implante como algo descrito no site. Saíram do ar (redirecionam para `/tratamentos/prevencao` e `/tratamentos/cirurgia-oral`) e voltaram para revisão (`READY_FOR_REVIEW`, versão 2) sem essa frase. A versão 2 **não** foi aprovada; ao publicá-la, retirar o redirecionamento.
+
+## Aprovação de 13/12/2026: fontes externas de 63 respostas
+
+A Dra. Ana aprovou a lista `fontes_sugeridas_2026-12-13.md` (informado pela equipe na conversa de 13/12/2026: "Ela aprovou todas"). Entraram só as fontes recomendadas, de nível oficial ou científico. As fontes fracas (trabalhos de conclusão de curso, periódico de baixo rigor) e a Portaria SVS/MS 453/1998, que foi revogada, ficaram de fora, como dizia a lista.
+
+- **63 respostas** receberam 83 citações no campo `fontes` do CSV, no lugar de "Externa: fonte a definir na revisão", com `versao` 2, `data_aprovacao` 2026-12-13 e a origem da aprovação. O texto das respostas não mudou.
+- `src/content/duvidas-publicadas.json` foi regenerado com `scripts/visibilidade/publicar-duvidas-csv.mjs`, que agora grava a versão do CSV. Só essas 63 entradas mudaram: o campo de fontes, o hash, a versão e a data de revisão, que passa a aparecer como 13/12/2026.
+- As fontes aparecem em "Fontes de consulta" no fim de cada página e no dado estruturado (`citation`), com o nome do órgão e o título do documento (`src/lib/fontes-titulos.ts`).
+- As outras 22 respostas sem fonte recomendada continuam como estavam.

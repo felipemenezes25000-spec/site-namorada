@@ -1,4 +1,4 @@
-# Fontes sugeridas para aprovação (13/12/2026)
+# Fontes sugeridas para aprovação (13/12/2026) — aprovadas em 13/12/2026
 
 Respostas publicadas sem nenhuma fonte com link: **85**. Com fonte recomendada: **63**. Sem fonte recomendada: **22** (motivo em cada uma).
 

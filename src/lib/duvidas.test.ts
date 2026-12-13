@@ -90,7 +90,7 @@ describe("duvidas-publicadas.json", () => {
     expect(f).toEqual([
       {
         href: "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-bucal",
-        label: "Governo Federal (gov.br): saude bucal",
+        label: "Ministério da Saúde: Saúde Bucal (Saúde de A a Z)",
       },
     ]);
     expect(fontesPublicas("fonte a definir na revisão")).toEqual([]);
@@ -100,5 +100,32 @@ describe("duvidas-publicadas.json", () => {
     expect(destinoLabel("/tratamentos/clareamento-dental")).toBe("Clareamento dental");
     expect(destinoLabel("/contato#como-chegar")).toBe("Contato e localização");
     expect(destinoLabel("/tratamentos/ortodontia")).toBeNull();
+  });
+});
+
+describe("fontes das dúvidas (aprovadas em 13/12/2026)", () => {
+  it("toda fonte externa publicada tem nome legível e endereço https", async () => {
+    const { duvidas: lista, fontesPublicas } = await import("./duvidas");
+    const { TITULO_DA_FONTE } = await import("./fontes-titulos");
+    const urls = lista.flatMap((d) => fontesPublicas(d.conteudo.fontes).map((f) => f.href));
+    expect(urls.length).toBeGreaterThan(100);
+    for (const u of urls) {
+      expect(u.startsWith("https://")).toBe(true);
+      expect(TITULO_DA_FONTE[u], u).toBeTruthy();
+    }
+  });
+
+  it("nenhuma resposta publicada ficou com a fonte pendente quando há fonte aprovada", async () => {
+    const { duvidas: lista } = await import("./duvidas");
+    const comFonte = lista.filter((d) => /https:\/\//.test(d.conteudo.fontes));
+    expect(comFonte.length).toBe(34 + 63);
+    const aplicadas = lista.filter((d) => d.versao === 2);
+    expect(aplicadas).toHaveLength(63);
+    for (const d of aplicadas) {
+      expect(d.conteudo.fontes).not.toContain("Externa: fonte a definir na revisão");
+      expect(d.revisao_editorial.data).toBe("2026-12-13");
+    }
+    // a norma revogada (Portaria SVS/MS 453/1998) não é citada
+    expect(lista.some((d) => /Portaria-SVS-MS|portaria-453/i.test(d.conteudo.fontes))).toBe(false);
   });
 });
