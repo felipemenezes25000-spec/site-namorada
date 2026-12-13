@@ -192,6 +192,23 @@ describe("grafo JSON-LD", () => {
     expect("openingHoursSpecification" in d).toBe(false);
   });
 
+  it("Dentist e Person dizem atendimento particular para toda a cidade, sem inventar unidade", () => {
+    const d = dentistSchema();
+    expect(d.description).toMatch(/particular/);
+    expect(d.description).toMatch(/todas as regiões/);
+    expect(d.isAcceptingNewPatients).toBe(true);
+    const areas = d.areaServed.map((a) => a.name);
+    for (const r of ["Zona Norte", "Zona Sul", "Zona Leste", "Zona Oeste", "Centro"])
+      expect(areas).toContain(`${r}, São Paulo`);
+    expect(areas).toContain("São Paulo - SP");
+    expect(new Set(areas).size).toBe(areas.length);
+    // endereço continua um só (nenhuma "unidade" nova)
+    expect(d.address.streetAddress).toBe("R. Rio Verde, 1029");
+    const p = personSchema();
+    expect(p.description).toMatch(/particular/);
+    expect(p.description).toMatch(/todas as regiões/);
+  });
+
   it("o BreadcrumbList tem @id estável e o FAQPage não leva forma de pagamento", () => {
     const b = breadcrumbSchema([{ name: "Valores", path: "/valores" }]);
     expect(b["@id"]).toMatch(/\/valores#breadcrumb$/);

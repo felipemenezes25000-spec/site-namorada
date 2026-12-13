@@ -1,0 +1,86 @@
+# Auditoria SEO, AEO e GEO — 13/12/2026
+
+Pedido: análise completa de SEO (Google), AEO/EIO (mecanismos de resposta) e GEO (buscadores de IA), mais CTAs e a Dra. Ana citada como dentista com **atendimento particular para toda São Paulo**.
+
+"EIO" foi tratado como otimização para mecanismos de resposta e IA (AEO/AIO), junto com E-E-A-T.
+
+## 1. Diagnóstico do site no ar (antes das mudanças)
+
+Medição feita em 13/12/2026 nas 174 URLs do sitemap de https://www.draanabeatrizodonto.com.br (script local, sem ferramenta paga).
+
+| Item                      | Resultado                                                                                                                                                         |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Status HTTP               | 174/174 com 200; domínio sem www redireciona (308) para www                                                                                                       |
+| Tempo médio do HTML       | 311 ms                                                                                                                                                            |
+| Títulos e descrições      | 0 duplicados, todos dentro do limite                                                                                                                              |
+| Canonical                 | 174/174 corretos                                                                                                                                                  |
+| H1                        | exatamente 1 por página                                                                                                                                           |
+| Imagens sem `alt`         | 0                                                                                                                                                                 |
+| JSON-LD                   | Dentist, Person, WebSite, FAQPage, MedicalWebPage e BreadcrumbList válidos                                                                                        |
+| robots.txt                | libera Google, Bing e os robôs de IA (GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Google-Extended, Applebot-Extended, CCBot) |
+| llms.txt                  | publicado (54 kB), com páginas e 150 dúvidas revisadas                                                                                                            |
+| Lighthouse celular (home) | Acessibilidade 100 · Boas práticas 100 · SEO 100 · Navegação por agentes 100                                                                                      |
+| CTAs por página           | ~10 fixos (cabeçalho, barra do celular, rodapé) + 4,2 no conteúdo, em média                                                                                       |
+
+**Conclusão técnica:** o SEO técnico já está no teto do que dá para medir de fora. O ponto fraco era de **posicionamento**:
+
+- "particular" aparecia no conteúdo de só **29 de 174** páginas;
+- "todas as regiões de São Paulo" aparecia em só **4 de 174**;
+- **nenhum** título citava "São Paulo" e nenhuma página respondia à busca "dentista particular em São Paulo";
+- `/contato` tinha só 252 palavras.
+
+Para uma IA citar a Dra. Ana como "dentista particular que atende toda São Paulo", essa frase precisa aparecer igual, em muitos lugares, no site e fora dele.
+
+## 2. O que foi feito no site
+
+| Mudança                                                                                                                                                                                                                                    | Onde                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------- |
+| Página nova **/dentista-particular-sao-paulo** ("Dentista particular em São Paulo"): abre com a frase-resumo citável, fatos em 6 linhas, as 5 regiões, como funciona o atendimento particular, tratamentos, 7 perguntas (FAQPage) e 9 CTAs | `src/app/(site)/dentista-particular-sao-paulo/page.tsx` |
+| Frase-resumo única (`alcance.resumo`) e lista das regiões (`regioesSP`) na fonte única                                                                                                                                                     | `src/lib/site-config.ts`                                |
+| Rodapé de todas as páginas: "Atendimento particular, sem convênios, em São Paulo… pacientes de todas as regiões da cidade" (agora visível também no celular) + link "Atendimento em toda SP"                                               | `footer.tsx`, `supportNav`                              |
+| Home: título "Dentista particular na Freguesia do Ó, SP", descrição com "todas as regiões da cidade", abertura e bloco de localização com as 5 regiões                                                                                     | `page.tsx`, `home-hero.tsx`, `home-local.tsx`           |
+| 8 páginas de tratamento: "Onde fica" passa a dizer que o atendimento particular recebe pacientes de todas as regiões                                                                                                                       | `tratamento-regiao.tsx`                                 |
+| 153 páginas de dúvidas: convite no fim da leitura (frase + "Agendar pelo WhatsApp") — **+1 CTA por página**                                                                                                                                | `duvida-artigo.tsx`                                     |
+| /contato e /sobre: frase de alcance + link para a página nova                                                                                                                                                                              | `contato-mapa.tsx`, `sobre-consultorio.tsx`             |
+| JSON-LD: descrição do Dentist e da Person com "particular" e "todas as regiões"; `areaServed` com as 5 regiões; `isAcceptingNewPatients`                                                                                                   | `src/lib/seo.ts`                                        |
+| llms.txt: "Resumo para citação", perguntas frequentes em texto e a página nova                                                                                                                                                             | `src/app/llms.txt/route.ts`                             |
+| WhatsApp da página nova já chega com "moro em outra região de São Paulo"                                                                                                                                                                   | `src/lib/whatsapp.ts`                                   |
+| Sitemap com a página nova                                                                                                                                                                                                                  | `src/app/sitemap.ts`                                    |
+
+Limites respeitados: nada de "temos unidade em…", nenhuma página por bairro ou zona (seria página de porta e o Google penaliza), nenhum termo vetado pelo Código de Ética Odontológica (preço, promoção, garantia, "especialista", "o melhor"). Atendimento em domicílio ou em outro endereço **não** foi afirmado: continua sem confirmação.
+
+## 3. Pontuação por frente (depois do deploy)
+
+| Frente                                          | Situação                                                                                       | Nota estimada |
+| ----------------------------------------------- | ---------------------------------------------------------------------------------------------- | ------------- |
+| SEO técnico                                     | Completo e medido                                                                              | 10/10         |
+| SEO on-page local                               | Completo; "particular" + "toda SP" em todas as páginas                                         | 9/10          |
+| AEO (respostas diretas, FAQ, dúvidas revisadas) | 150 dúvidas + respostas no topo de cada página                                                 | 9/10          |
+| GEO (IAs) — no site                             | llms.txt, robôs liberados, resumo citável, entidade consistente                                | 9/10          |
+| GEO/SEO — fora do site                          | **É aqui que falta**: sem Perfil da Empresa no Google, sem avaliações, poucas menções externas | 3/10          |
+
+As notas são julgamento técnico, não medição de ranking: posição no Google e citação em IA dependem de sinais externos que nenhum código controla.
+
+## 4. O que mais move o ponteiro agora (fora do código)
+
+Em ordem de impacto:
+
+1. **Perfil da Empresa no Google** (Google Business Profile) com o mesmo nome, endereço e telefone do site, categoria "Dentista", descrição com "atendimento particular… pacientes de todas as regiões de São Paulo" e link para o site. É o fator nº 1 para aparecer no mapa e muito usado pelas IAs. Antes, resolver a pendência D-15 (relação com a JP Clínica no mesmo endereço).
+2. **Avaliações reais de pacientes** no Perfil do Google (pedir depois da consulta, sem oferecer nada em troca). O site não publica depoimentos, por ética; o Google pode.
+3. **Bing Places e Apple Business Connect** com os mesmos dados (o ChatGPT usa o índice do Bing; a Siri usa o da Apple).
+4. **Instagram**: bio com "Cirurgiã-dentista · CRO-SP 177801 · Atendimento particular em São Paulo · Vila Bruna (ZN), pacientes de toda a cidade" e o link do site.
+5. **Diretórios de saúde** (Doctoralia e similares) com o mesmo texto e o link do site.
+6. **Search Console**: acompanhar a indexação da página nova e das 150 dúvidas; pedir indexação da página nova logo depois do deploy.
+7. **Menções externas**: entrevista ou artigo em veículo de bairro, associação, faculdade (Lattes já está ligado).
+
+## 5. Pendências que dependem da Dra. Ana
+
+- Confirmar se há atendimento fora do consultório (domicílio ou outro endereço). Se houver, entra uma seção própria.
+- Horário de atendimento (o site e o JSON-LD não mostram horário até haver confirmação).
+- Ler a página nova antes ou logo depois do deploy (texto institucional, sem afirmação clínica nova).
+
+## 6. Verificação desta rodada
+
+- Formatação, lint, CSS, tipos, **188 testes** (2 novos: JSON-LD com as 5 regiões e "particular"; WhatsApp da página nova), build de produção e `check-site`: **177 páginas, 0 problemas** (título ≤ 60, descrição ≤ 155, termos proibidos, links internos, JSON-LD, sitemap e llms.txt).
+- Navegador, build local de produção: página nova no celular (390 px, sem rolagem lateral) e no computador; rodapé e convite das dúvidas conferidos.
+- Ainda não publicado: as mudanças estão na pasta do projeto, sem commit e sem deploy. Depois do deploy, avisar o IndexNow só dos caminhos alterados e pedir indexação da página nova no Search Console.

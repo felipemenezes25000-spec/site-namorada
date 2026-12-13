@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, locale, alcance, PAGINA_ALCANCE } from "@/lib/site-config";
 import { formatDatePtBR } from "@/lib/content";
 import { waMessages } from "@/lib/whatsapp";
 import { parseCorpo, type DraftContent } from "@/lib/editorial";
@@ -89,6 +89,20 @@ export function DuvidaArtigo({
               Informação geral, para ajudar a entender o assunto. Não substitui a avaliação: só no
               consultório dá para saber o que vale para o seu caso.
             </p>
+
+            {previa ? null : (
+              <div className={styles.convite}>
+                <p className="t-body">
+                  Quer entender o seu caso? A {siteConfig.doctorFirstName} faz atendimento
+                  particular no consultório da {locale.bairro} e{" "}
+                  <Link href={PAGINA_ALCANCE} className="link">
+                    {alcance.frase}
+                  </Link>
+                  .
+                </p>
+                <WhatsAppCTA location="duvida_meio" />
+              </div>
+            )}
 
             {destino ? (
               <p className={styles.saibaMais}>

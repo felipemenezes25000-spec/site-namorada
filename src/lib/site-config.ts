@@ -84,6 +84,15 @@ export const locale = {
   enderecoCompleto: siteConfig.address.full,
 } as const;
 
+/** As cinco regiões da cidade, na forma usada em texto ("Zona Sul", "Centro"). */
+export const regioesSP = ["Zona Norte", "Zona Sul", "Zona Leste", "Zona Oeste", "Centro"] as const;
+
+/** "Zona Norte, Zona Sul, Zona Leste, Zona Oeste e Centro" */
+const regioesTexto = `${regioesSP.slice(0, -1).join(", ")} e ${regioesSP[regioesSP.length - 1]}`;
+
+/** Página que explica o atendimento particular para pacientes de toda a cidade. */
+export const PAGINA_ALCANCE = "/dentista-particular-sao-paulo";
+
 /**
  * Alcance do atendimento (confirmado pela equipe em 12/12/2026): consultório fixo na zona norte,
  * com pacientes de qualquer região da cidade. Não existe outra unidade nem atendimento em outro
@@ -94,6 +103,13 @@ export const alcance = {
   frase: "recebe pacientes de todas as regiões da cidade",
   /** "Pacientes de todas as regiões de São Paulo" (rótulo, llms.txt) */
   rotulo: `Pacientes de todas as regiões de ${siteConfig.address.city}`,
+  /** "Zona Norte, Zona Sul, Zona Leste, Zona Oeste e Centro" */
+  regioes: regioesTexto,
+  /**
+   * Frase-resumo para ser citada (abertura da página de alcance, rodapé, llms.txt e JSON-LD):
+   * quem é, modalidade, alcance e onde fica. Sem afirmar outra unidade nem atendimento fora do consultório.
+   */
+  resumo: `${siteConfig.doctorName} (${siteConfig.cro}) é cirurgiã-dentista com atendimento particular, sem convênios, em ${siteConfig.address.city}. Recebe pacientes de todas as regiões da cidade (${regioesTexto}) no consultório da ${siteConfig.address.neighborhood}, região da ${siteConfig.neighborhood}, zona norte.`,
 } as const;
 
 export type LocaleTexto =
@@ -152,6 +168,7 @@ export const mainNav: readonly {
 
 /** Atalhos fora do menu principal (folha do celular e rodapé). */
 export const supportNav = [
+  { label: "Atendimento em toda SP", href: PAGINA_ALCANCE },
   { label: "Medo de dentista", href: "/medo-de-dentista" },
   { label: "Dúvidas frequentes", href: "/duvidas" },
 ] as const;

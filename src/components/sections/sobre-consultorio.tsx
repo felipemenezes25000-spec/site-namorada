@@ -1,4 +1,5 @@
-import { locale } from "@/lib/site-config";
+import Link from "next/link";
+import { alcance, locale, PAGINA_ALCANCE } from "@/lib/site-config";
 import { Section } from "@/components/ui/section";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
@@ -29,7 +30,11 @@ export function SobreConsultorio({ id = "consultorio" }: { id?: string }) {
               Onde fica o consultório
             </h2>
             <p className={`t-lead ${styles.officeLead}`}>
-              Na {locale.bairro}, na região da {REGIAO}, {locale.zona}.
+              Na {locale.bairro}, na região da {REGIAO}, {locale.zona}. O atendimento é particular e{" "}
+              <Link href={PAGINA_ALCANCE} className="link">
+                {alcance.frase}
+              </Link>
+              .
             </p>
 
             <div className={styles.addr}>

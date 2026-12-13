@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { locale, siteConfig } from "@/lib/site-config";
+import Link from "next/link";
+import { locale, siteConfig, PAGINA_ALCANCE } from "@/lib/site-config";
 import { Section } from "@/components/ui/section";
 import { Container } from "@/components/ui/container";
 import { DisplayHeading } from "@/components/ui/display-heading";
@@ -41,7 +42,12 @@ export function HomeHero() {
 
             <p className={`t-lead ${styles.lead}`}>
               Avaliação completa, explicação simples e plano de tratamento individualizado, com a{" "}
-              {siteConfig.doctorFirstName}, cirurgiã-dentista na {locale.bairro}.
+              {siteConfig.doctorFirstName}, cirurgiã-dentista na {locale.bairro}. Atendimento
+              particular para pacientes de{" "}
+              <Link href={PAGINA_ALCANCE} className="link">
+                todas as regiões de {locale.cidade}
+              </Link>
+              .
             </p>
 
             {/* data-hide-floating: enquanto estes botões estão na tela a barra do celular se recolhe */}
@@ -86,7 +92,7 @@ export function HomeHero() {
               />
             </div>
             <figcaption className={`t-cap ${styles.cap}`}>
-              {siteConfig.doctorName}, cirurgiã-dentista. Atendimento particular.
+              {siteConfig.doctorName}, cirurgiã-dentista. Atendimento particular em {locale.cidade}.
             </figcaption>
           </figure>
         </div>

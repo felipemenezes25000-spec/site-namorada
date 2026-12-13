@@ -1,4 +1,5 @@
-import { alcance, locale } from "@/lib/site-config";
+import Link from "next/link";
+import { alcance, locale, PAGINA_ALCANCE } from "@/lib/site-config";
 import { Section } from "@/components/ui/section";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
@@ -50,8 +51,13 @@ export function ContatoMapa({ id = "como-chegar" }: { id?: string }) {
                 </div>
               </dl>
               <p className={`t-body ${styles.note}`}>
-                Vem de outra região? Toque em “Como chegar” para ver o trajeto de onde você está ou
-                pergunte pelo WhatsApp.
+                Vem de outra região? O atendimento particular recebe pacientes de todas elas:{" "}
+                {alcance.regioes}. Toque em “Como chegar” para ver o trajeto de onde você está,
+                pergunte pelo WhatsApp ou{" "}
+                <Link href={PAGINA_ALCANCE} className="link">
+                  veja como funciona o atendimento para toda a cidade
+                </Link>
+                .
               </p>
             </div>
 

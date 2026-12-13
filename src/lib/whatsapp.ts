@@ -1,4 +1,4 @@
-import { siteConfig } from "./site-config";
+import { PAGINA_ALCANCE, siteConfig } from "./site-config";
 
 /**
  * Constrói um link wa.me com mensagem pré-preenchida.
@@ -59,6 +59,10 @@ export const waMessages = {
 
   /** Localização / como chegar. */
   location: "Olá, Dra. Ana! Vim pelo site e gostaria de confirmar o endereço do consultório.",
+
+  /** Quem mora em outra região de São Paulo (página de alcance). */
+  cityWide:
+    "Olá, Dra. Ana! Vim pelo site, moro em outra região de São Paulo e gostaria de agendar uma consulta odontológica.",
 } as const;
 
 /* ------------------------- intenção do botão ------------------------- */
@@ -130,6 +134,8 @@ export function waContextForPath(
     return { kind: "firstVisit", intent: "agendar", message: waMessages.firstVisit };
   if (path === "/obrigado")
     return { kind: "afterForm", intent: "continuar", message: waMessages.afterForm };
+  if (path === PAGINA_ALCANCE)
+    return { kind: "default", intent: "agendar", message: waMessages.cityWide };
   const m = /^\/tratamentos\/([^/]+)$/.exec(path);
   if (m && Object.prototype.hasOwnProperty.call(treatmentNames, m[1])) {
     const nome = treatmentNames[m[1]];

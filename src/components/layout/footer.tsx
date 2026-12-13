@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { siteConfig, mainNav, supportNav, localeTexto } from "@/lib/site-config";
+import { siteConfig, mainNav, supportNav, localeTexto, PAGINA_ALCANCE } from "@/lib/site-config";
 import { treatments } from "@/lib/treatments";
 import { Monogram } from "@/components/brand/logo";
 import { ManageCookiesButton } from "@/components/seo/manage-cookies-button";
@@ -44,9 +44,13 @@ export function Footer() {
           <div className="ft-brand">
             <p className="t-d3 display ft-nome">{siteConfig.doctorName}</p>
             <p className="t-body mt-3">Cirurgiã-dentista · {siteConfig.cro}</p>
-            <p className="t-body mt-3 hidden max-w-leitura tab:block">
-              Cuidado odontológico com planejamento individual. Atendimento na região da{" "}
-              {siteConfig.neighborhood}, em {siteConfig.city}.
+            <p className="t-body mt-3 max-w-leitura">
+              Atendimento particular, sem convênios, em {siteConfig.city}. Consultório na região da{" "}
+              {siteConfig.neighborhood}, com pacientes de{" "}
+              <Link href={PAGINA_ALCANCE} prefetch={false} className="link">
+                todas as regiões da cidade
+              </Link>
+              .
             </p>
 
             <address className="t-sm mt-6 min-w-0 max-w-leitura not-italic text-fg-2">

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/lib/seo";
+import { PAGINA_ALCANCE } from "@/lib/site-config";
 import { treatmentSlugs } from "@/lib/treatments";
 import { CONTENT_UPDATED, PRIVACY_POLICY_VERSION, TERMS_VERSION } from "@/lib/content";
 import { DUVIDAS_PATH, duvidaRevisadaEm, duvidas } from "@/lib/duvidas";
@@ -36,6 +37,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     { url: absoluteUrl("/termos-de-uso"), lastModified: new Date(TERMS_VERSION) },
     { url: absoluteUrl("/politica-editorial"), lastModified: new Date("2026-12-12") },
+    // a página mostra "Atualizado em 13 de dezembro de 2026" (ATUALIZADA no page.tsx)
+    { url: absoluteUrl(PAGINA_ALCANCE), lastModified: new Date("2026-12-13") },
   ];
 
   const treatmentRoutes: MetadataRoute.Sitemap = treatmentSlugs.map((slug) => ({

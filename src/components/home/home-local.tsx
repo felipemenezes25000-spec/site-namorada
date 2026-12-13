@@ -1,4 +1,5 @@
-import { siteConfig, locale, localeTexto, alcance } from "@/lib/site-config";
+import Link from "next/link";
+import { siteConfig, locale, localeTexto, alcance, PAGINA_ALCANCE } from "@/lib/site-config";
 import { Section } from "@/components/ui/section";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
@@ -30,8 +31,14 @@ export function HomeLocal({ id = "localizacao" }: { id?: string }) {
               <span className="nums">CEP {locale.cep}</span>
             </address>
             <p className={`t-body ${styles.note}`}>
-              Na {localeTexto("regiaoZona")}. O consultório {alcance.frase}: fale com a Dra. Ana
-              para combinar o melhor horário.
+              Na {localeTexto("regiaoZona")}. O atendimento é particular e o consultório{" "}
+              {alcance.frase}: {alcance.regioes}. Fale com a Dra. Ana para combinar o melhor
+              horário.
+            </p>
+            <p className={`t-body ${styles.note}`}>
+              <Link href={PAGINA_ALCANCE} className="link">
+                Mora em outra região de {locale.cidade}? Veja como funciona o atendimento
+              </Link>
             </p>
             {siteConfig.hours ? (
               <p className={`t-body ${styles.note}`}>Horário: {siteConfig.hours}</p>

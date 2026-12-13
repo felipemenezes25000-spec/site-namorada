@@ -6,7 +6,7 @@ import {
   waMessages,
   whatsappLink,
 } from "./whatsapp";
-import { siteConfig } from "./site-config";
+import { PAGINA_ALCANCE, siteConfig } from "./site-config";
 
 describe("whatsappLink", () => {
   it("sem mensagem devolve só o número", () => {
@@ -54,6 +54,13 @@ describe("waContextForPath", () => {
     expect(waContextForPath("/urgencia-odontologica").intent).toBe("urgencia");
     expect(waContextForPath("/medo-de-dentista").intent).toBe("duvidas");
     expect(waContextForPath("/primeira-consulta").intent).toBe("agendar");
+  });
+
+  it("a página de alcance pede para agendar e diz que a pessoa mora em outra região", () => {
+    const c = waContextForPath(PAGINA_ALCANCE);
+    expect(c).toMatchObject({ intent: "agendar", message: waMessages.cityWide });
+    expect(waIntentForMessage(waMessages.cityWide)).toBe("agendar");
+    expect(c.message).toMatch(/outra região de São Paulo/);
   });
 
   it("slug desconhecido, home e caminho vazio usam a mensagem padrão", () => {

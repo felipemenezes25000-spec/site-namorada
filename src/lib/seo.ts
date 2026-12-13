@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { siteConfig, locale, localeTexto } from "./site-config";
+import { siteConfig, locale, localeTexto, regioesSP } from "./site-config";
 import { treatments } from "./treatments";
 import { CONTENT_UPDATED, homeFaqs } from "./content";
 
@@ -168,10 +168,10 @@ export function dentistSchema() {
       ? { geo: { "@type": "GeoCoordinates", latitude: lat, longitude: lng } }
       : {};
 
-  // Localidades que constam no site: o entorno do consultório e a cidade inteira (o consultório
-  // recebe pacientes de todas as regiões; `alcance` em site-config.ts). Não é endereço de unidade.
+  // Localidades que constam no site: o entorno do consultório, as cinco regiões e a cidade inteira (o
+  // consultório recebe pacientes de todas as regiões; `alcance` em site-config.ts). Não é endereço de unidade.
   const areaServed = [
-    ...[locale.bairro, locale.regiao, "Zona Norte"].map((name) => ({
+    ...[locale.bairro, locale.regiao, ...regioesSP].map((name) => ({
       "@type": "AdministrativeArea",
       name: `${name}, ${locale.cidade}`,
     })),
@@ -186,11 +186,12 @@ export function dentistSchema() {
     "@id": ID.dentist,
     name: siteConfig.doctorName,
     description: localize(
-      `${siteConfig.title} com consultório na ${locale.bairro}, ${localeTexto("regiaoZona")}, em atendimento particular. ${FOCO_JSONLD}`,
+      `${siteConfig.title} com atendimento particular, sem convênios, em ${locale.cidade}: consultório na ${locale.bairro}, ${localeTexto("regiaoZona")}, que recebe pacientes de todas as regiões da cidade. ${FOCO_JSONLD}`,
     ),
     url: siteConfig.url,
     image: absoluteUrl(LOGO),
     logo: absoluteUrl(LOGO),
+    isAcceptingNewPatients: true,
     ...(hasPhone ? { telephone: `+${siteConfig.phone}` } : {}),
     ...(isPlaceholder(siteConfig.email) ? {} : { email: siteConfig.email }),
     medicalSpecialty: "https://schema.org/Dentistry",
@@ -368,7 +369,7 @@ export function personSchema(opts?: { sameAs?: string[]; alumniOf?: string[] }) 
     name: siteConfig.doctorName,
     jobTitle: siteConfig.title,
     description: localize(
-      `${siteConfig.title} (${siteConfig.cro}) com consultório na ${locale.bairro}, ${localeTexto("regiaoZona")}.`,
+      `${siteConfig.title} (${siteConfig.cro}) com atendimento particular em ${locale.cidade}, no consultório da ${locale.bairro}, ${localeTexto("regiaoZona")}. Atende pacientes de todas as regiões da cidade.`,
     ),
     image: absoluteUrl(FOTO_DRA),
     url: absoluteUrl("/sobre"),

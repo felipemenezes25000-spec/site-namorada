@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { buildMetadata, faqSchema } from "@/lib/seo";
 import { homeFaqs } from "@/lib/content";
 import { linksDuvidas } from "@/lib/duvidas";
-import { locale, localeTexto } from "@/lib/site-config";
+import { locale } from "@/lib/site-config";
 import { JsonLd } from "@/components/seo/json-ld";
 import { HomeHero } from "@/components/home/home-hero";
 import { HomeServicos } from "@/components/home/home-servicos";
@@ -13,11 +13,12 @@ import { HomeLocal } from "@/components/home/home-local";
 import { FAQSection } from "@/components/sections/faq-section";
 import { CTASection } from "@/components/sections/cta-section";
 
-// Título de 58 caracteres com o bairro; `buildMetadata` reconhece a marca ("Dra. Ana Beatriz")
-// e não a repete. Sem meta keywords (o Google as ignora). Lugar sempre vem de `locale`.
+// Título de 60 caracteres com "particular", o bairro de referência e a cidade; `buildMetadata`
+// reconhece a marca ("Dra. Ana Beatriz") e não a repete. Sem meta keywords (o Google as ignora).
+// Lugar sempre vem de `locale`. A busca "dentista particular em São Paulo" é da página de alcance.
 export const metadata: Metadata = buildMetadata({
-  title: `Dentista na ${locale.regiao} (${locale.bairro}) | Dra. Ana Beatriz`,
-  description: `Dentista particular na ${locale.bairro}, ${localeTexto("regiaoZona")}. Consulta de 40 a 60 minutos, sem pressão. Agende pelo WhatsApp.`,
+  title: `Dentista particular na ${locale.regiao}, SP | Dra. Ana Beatriz`,
+  description: `Dentista particular em ${locale.cidade}, na ${locale.bairro} (zona norte). Atende pacientes de todas as regiões da cidade, sem pressão. Agende pelo WhatsApp.`,
   path: "/",
 });
 

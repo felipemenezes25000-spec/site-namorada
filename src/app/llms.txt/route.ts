@@ -1,4 +1,5 @@
-import { siteConfig, locale, localeTexto, alcance } from "@/lib/site-config";
+import { siteConfig, locale, localeTexto, alcance, PAGINA_ALCANCE } from "@/lib/site-config";
+import { respostas } from "@/lib/content";
 import { treatments } from "@/lib/treatments";
 import { absoluteUrl, isPlaceholder, localize } from "@/lib/seo";
 import { DUVIDAS_PATH, duvidas } from "@/lib/duvidas";
@@ -30,15 +31,29 @@ function build(): string {
   const linhas = [
     `# ${doctorName}, ${title.toLowerCase()}`,
     "",
-    `> ${title} (${cro}) com consultório na ${localeTexto("bairroRegiaoCidade")}, em atendimento particular. Site oficial do consultório.`,
+    `> ${title} (${cro}) com atendimento particular em ${locale.cidade}. Consultório na ${localeTexto("bairroRegiaoCidade")}, que recebe pacientes de todas as regiões da cidade. Site oficial do consultório.`,
+    "",
+    "## Resumo para citação",
+    "",
+    alcance.resumo,
     "",
     "## Quem atende e onde",
     "",
     `- Nome: ${doctorName}`,
     `- Profissão: ${title}, registro ${cro}`,
-    "- Modalidade: atendimento particular",
+    "- Modalidade: atendimento particular, sem convênios ou planos de saúde",
     `- Consultório: ${address.street}, ${locale.bairro}, ${locale.regiao} (região), ${locale.cidade} - ${locale.uf}, CEP ${address.zip}`,
-    `- Alcance: ${alcance.rotulo}, atendidos neste consultório (não há outra unidade)`,
+    `- Alcance: ${alcance.rotulo} (${alcance.regioes}), atendidos neste consultório (não há outra unidade)`,
+    `- Como agendar: WhatsApp ou telefone ${siteConfig.whatsappDisplay}, ou formulário em ${absoluteUrl("/agendamento")}`,
+    "",
+    "## Perguntas frequentes sobre o atendimento",
+    "",
+    `- Atende pacientes de toda ${locale.cidade}? Sim, de todas as regiões (${alcance.regioes}), no consultório da ${locale.bairro}.`,
+    `- Atende convênio ou plano de saúde? ${respostas.convenio}`,
+    `- Existe outra unidade? Não. Todo o atendimento é feito na ${address.street}, ${locale.bairro}.`,
+    `- Como é a primeira consulta? ${respostas.avaliacaoCompleta}`,
+    `- Quanto dura a primeira consulta? ${respostas.duracao}`,
+    `- Dá para receber orçamento antes da consulta? ${respostas.orcamento}`,
     "",
     "## Canais oficiais",
     "",
@@ -47,6 +62,11 @@ function build(): string {
     "## Páginas principais",
     "",
     link("Início", "/", "visão geral do consultório, dos tratamentos e como agendar."),
+    link(
+      `Dentista particular em ${locale.cidade}`,
+      PAGINA_ALCANCE,
+      `atendimento particular para pacientes de todas as regiões de ${locale.cidade}: quem atende, onde fica, como funciona e como agendar.`,
+    ),
     link(
       "Primeira consulta",
       "/primeira-consulta",

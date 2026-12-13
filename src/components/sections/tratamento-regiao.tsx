@@ -1,4 +1,5 @@
-import { siteConfig, locale, localeTexto } from "@/lib/site-config";
+import Link from "next/link";
+import { siteConfig, locale, localeTexto, alcance, PAGINA_ALCANCE } from "@/lib/site-config";
 import { Section, type SectionTone } from "@/components/ui/section";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
@@ -29,7 +30,12 @@ export function TratamentoRegiao({ tone = "papel", texto }: { tone?: SectionTone
               Atendimento na {locale.bairro}
             </h2>
             <p className={`t-body ${styles.p}`}>
-              {texto} O consultório fica na {localeTexto("regiaoZona")}.
+              {texto} O consultório fica na {localeTexto("regiaoZona")}, e o atendimento particular{" "}
+              {alcance.frase} (
+              <Link href={PAGINA_ALCANCE} className="link">
+                {alcance.regioes}
+              </Link>
+              ).
             </p>
           </div>
 
