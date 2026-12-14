@@ -76,7 +76,7 @@ export default function AgendamentoPage() {
               <summary>O que esperar da consulta</summary>
               <p>
                 Na primeira consulta, a Dra. Ana escuta o que trouxe você ao consultório, examina
-                sua boca e explica as opções de cuidado. A visita costuma durar de 40 a 60 minutos.
+                sua boca e explica as opções de cuidado. A visita costuma durar de 30 a 45 minutos.
               </p>
             </details>
           </div>

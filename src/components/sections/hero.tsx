@@ -63,7 +63,7 @@ export function Hero({ children }: { children?: ReactNode }) {
 
           <div className={styles.text}>
             <p className={`t-body ${styles.lead}`}>
-              Consulta de 40 a 60 minutos com avaliação completa, explicação simples e plano de
+              Consulta de 30 a 45 minutos com avaliação completa, explicação simples e plano de
               tratamento individualizado.
               <span className={styles.leadMore}>
                 {" "}

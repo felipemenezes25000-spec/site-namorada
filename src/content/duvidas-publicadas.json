@@ -801,25 +801,25 @@
   },
   {
     "id": "FAQ-116",
-    "versao": 2,
-    "hash": "772eb78b417dc65b3986f07e6a4424a0ec87b5c9ea35968f46863aef5242e3be",
+    "versao": 3,
+    "hash": "887666504277516e6496e3bdd3f19b609435f95de554913c7a5b4f8dc4a18f66",
     "cluster": "tratamento",
     "tratamento": "prevencao",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-13"
+      "data": "2026-12-14"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-13"
+      "data": "2026-12-14"
     },
     "conteudo": {
       "pergunta": "A prevenção odontológica serve para toda a família?",
       "resposta_direta": "Sim, a ideia de acompanhamento regular vale para todas as idades. No consultório da Dra. Ana, o atendimento é para crianças a partir de 7 anos de idade.",
-      "resposta_completa": "Sim, a ideia de acompanhamento regular vale para todas as idades. No consultório da Dra. Ana, o atendimento é para crianças a partir de 7 anos de idade.\n\n## Quem pode: Adultos, idosos e crianças, cada um com suas necessidades. O dentista adapta o cuidado à idade e ao histórico.\n\n## Crianças: O site informa atendimento a partir de 7 anos, política que ainda será confirmada. Para crianças menores, procure um profissional que atenda essa faixa.\n\n## Hábitos em família: Cuidar junto ajuda a criar rotina de higiene. Cada pessoa tem seu ritmo de retorno, definido na consulta. Famílias que buscam acompanhamento de rotina estão entre os públicos descritos na página de prevenção do site. Quando os pais cuidam da própria boca, as crianças tendem a copiar o hábito, e a rotina em família ajuda a manter a regularidade. Idosos podem precisar de apoio na higiene por limitação de movimentos, e adultos com doenças crônicas merecem acompanhamento mais próximo. Cada fase tem suas necessidades e seus riscos. Para os idosos da família, a revisão de próteses e a atenção à boca seca ganham destaque, e para os adultos, o controle de gengiva e de restaurações. A prevenção, portanto, não é a mesma para todos, e o dentista ajusta o conteúdo da consulta conforme a idade.",
+      "resposta_completa": "Sim, a ideia de acompanhamento regular vale para todas as idades. No consultório da Dra. Ana, o atendimento é para crianças a partir de 7 anos de idade.\n\n## Quem pode: Adultos, idosos e crianças, cada um com suas necessidades. O dentista adapta o cuidado à idade e ao histórico.\n\n## Crianças: O site informa atendimento a partir de 7 anos. Para crianças menores, procure um profissional que atenda essa faixa.\n\n## Hábitos em família: Cuidar junto ajuda a criar rotina de higiene. Cada pessoa tem seu ritmo de retorno, definido na consulta. Famílias que buscam acompanhamento de rotina estão entre os públicos descritos na página de prevenção do site. Quando os pais cuidam da própria boca, as crianças tendem a copiar o hábito, e a rotina em família ajuda a manter a regularidade. Idosos podem precisar de apoio na higiene por limitação de movimentos, e adultos com doenças crônicas merecem acompanhamento mais próximo. Cada fase tem suas necessidades e seus riscos. Para os idosos da família, a revisão de próteses e a atenção à boca seca ganham destaque, e para os adultos, o controle de gengiva e de restaurações. A prevenção, portanto, não é a mesma para todos, e o dentista ajusta o conteúdo da consulta conforme a idade.",
       "title_seo": "A prevenção odontológica serve para toda a família?",
       "meta_description": "O acompanhamento preventivo vale para adultos, idosos e crianças a partir de 7 anos. Veja como cada fase muda o cuidado e a frequência dos retornos.",
       "slug": "a-prevencao-odontologica-serve-para-toda-a-familia",
@@ -2156,8 +2156,8 @@
   },
   {
     "id": "FAQ-189",
-    "versao": 1,
-    "hash": "b4a806d144007f7bd4de724d742d3a1dedbade151029a117789e45225e2840cf",
+    "versao": 2,
+    "hash": "acb9377663f2082f14a730a1fcb5219ed7916bb8d5e8f6b880d93cba5e900669",
     "cluster": "primeira_consulta",
     "tratamento": null,
     "requer_revisao_clinica": false,
@@ -2165,12 +2165,12 @@
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "conteudo": {
       "pergunta": "Como me preparar para a primeira consulta odontológica?",
       "resposta_direta": "Faça a higiene normal, leve um documento, as radiografias e exames recentes que tiver e uma lista de medicamentos e alergias. Anote as dúvidas para não esquecer.",
-      "resposta_completa": "Faça a higiene normal, leve um documento, as radiografias e exames recentes que tiver e uma lista de medicamentos e alergias. Anote as dúvidas para não esquecer.\n\n## O que levar: O site da Dra. Ana pede um documento e, se tiver, radiografias ou exames recentes. Se não tiver, o que for necessário é pedido na consulta.\n\n## O que contar: Medicamentos de uso contínuo, alergias, doenças e o que trouxe você, como dor, sensibilidade ou vontade de mudar o sorriso.\n\n## O que sentir: Não precisa chegar sabendo qual tratamento quer. A consulta existe para isso. Se tiver medo, avise logo no início. A duração informada é de 40 a 60 minutos, em média, ainda a confirmar. Planeje o dia para não ter pressa. Na véspera, vale revisar a lista de remédios e conferir se os exames estão à mão. Se você usa óculos ou aparelho auditivo, leve, porque a comunicação clara faz parte do atendimento. Quem tem tendência à ansiedade pode se beneficiar de dormir bem e evitar excesso de cafeína. Esses detalhes simples reduzem a chance de esquecimentos e deixam a consulta mais tranquila.",
+      "resposta_completa": "Faça a higiene normal, leve um documento, as radiografias e exames recentes que tiver e uma lista de medicamentos e alergias. Anote as dúvidas para não esquecer.\n\n## O que levar: O site da Dra. Ana pede um documento e, se tiver, radiografias ou exames recentes. Se não tiver, o que for necessário é pedido na consulta.\n\n## O que contar: Medicamentos de uso contínuo, alergias, doenças e o que trouxe você, como dor, sensibilidade ou vontade de mudar o sorriso.\n\n## O que sentir: Não precisa chegar sabendo qual tratamento quer. A consulta existe para isso. Se tiver medo, avise logo no início. A duração é de 30 a 45 minutos, em média. Planeje o dia para não ter pressa. Na véspera, vale revisar a lista de remédios e conferir se os exames estão à mão. Se você usa óculos ou aparelho auditivo, leve, porque a comunicação clara faz parte do atendimento. Quem tem tendência à ansiedade pode se beneficiar de dormir bem e evitar excesso de cafeína. Esses detalhes simples reduzem a chance de esquecimentos e deixam a consulta mais tranquila.",
       "title_seo": "Como me preparar para a primeira consulta odontológica?",
       "meta_description": "Documento, exames, lista de remédios e dúvidas anotadas ajudam na primeira consulta. Veja o que levar, o que contar e como chegar tranquilo.",
       "slug": "como-me-preparar-para-a-primeira-consulta-odontologica",
@@ -2297,8 +2297,8 @@
   },
   {
     "id": "FAQ-194",
-    "versao": 1,
-    "hash": "fa55f614bd8922ea2fe3206b31f5f0629b2225d702ba78b7a703fd7fa7e423fe",
+    "versao": 2,
+    "hash": "0bb3713cd75cfef327bedcd7517e6ea576c15b13bc975126b03104aeee366118",
     "cluster": "primeira_consulta",
     "tratamento": null,
     "requer_revisao_clinica": false,
@@ -2306,12 +2306,12 @@
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "conteudo": {
       "pergunta": "Posso fazer todas as perguntas que eu quiser durante a consulta?",
       "resposta_direta": "Pode e deve. Perguntar faz parte da consulta: o dentista deve explicar o diagnóstico em linguagem simples e esclarecer suas dúvidas antes de decidir.",
-      "resposta_completa": "Pode e deve. Perguntar faz parte da consulta: o dentista deve explicar o diagnóstico em linguagem simples e esclarecer suas dúvidas antes de decidir.\n\n## Por que perguntar: Entender o que foi encontrado, as opções e os riscos é o que permite uma decisão segura.\n\n## Como organizar: Anote as dúvidas antes e peça para repetir o que não ficou claro. Perguntar sobre o orçamento, os retornos e o que acontece se esperar é legítimo.\n\n## O que esperar: O site da Dra. Ana descreve uma conversa sem pressa e a duração de 40 a 60 minutos, em média, para exame, diagnóstico e conversa sobre o plano. Se faltar tempo para uma pergunta, o WhatsApp permite tirar dúvidas depois, sem substituir o exame. Perguntas como o que acontece se eu não fizer, quanto tempo dura o resultado ou o que pode dar errado são comuns e legítimas. Um bom atendimento acolhe essas dúvidas sem pressa e sem ironia. Se você sentir que uma pergunta foi recebida com impaciência, isso é um dado sobre a qualidade da relação, e não sobre a sua dúvida. Anotar as respostas ajuda a comparar propostas, caso procure outra opinião.",
+      "resposta_completa": "Pode e deve. Perguntar faz parte da consulta: o dentista deve explicar o diagnóstico em linguagem simples e esclarecer suas dúvidas antes de decidir.\n\n## Por que perguntar: Entender o que foi encontrado, as opções e os riscos é o que permite uma decisão segura.\n\n## Como organizar: Anote as dúvidas antes e peça para repetir o que não ficou claro. Perguntar sobre o orçamento, os retornos e o que acontece se esperar é legítimo.\n\n## O que esperar: O site da Dra. Ana descreve uma conversa sem pressa e a duração de 30 a 45 minutos, em média, para exame, diagnóstico e conversa sobre o plano. Se faltar tempo para uma pergunta, o WhatsApp permite tirar dúvidas depois, sem substituir o exame. Perguntas como o que acontece se eu não fizer, quanto tempo dura o resultado ou o que pode dar errado são comuns e legítimas. Um bom atendimento acolhe essas dúvidas sem pressa e sem ironia. Se você sentir que uma pergunta foi recebida com impaciência, isso é um dado sobre a qualidade da relação, e não sobre a sua dúvida. Anotar as respostas ajuda a comparar propostas, caso procure outra opinião.",
       "title_seo": "Posso fazer todas as perguntas durante a consulta?",
       "meta_description": "Perguntas sobre custo, tempo e riscos são esperadas. Veja como organizar suas dúvidas, usar o tempo da consulta e identificar um bom atendimento.",
       "slug": "posso-fazer-todas-as-perguntas-que-eu-quiser-durante-a",
@@ -2438,27 +2438,27 @@
   },
   {
     "id": "FAQ-199",
-    "versao": 1,
-    "hash": "956e0d023776ea9f940146bfc68de14269c0fadfc56c8b288a496d36ef28283f",
+    "versao": 2,
+    "hash": "e3b6c3439ac1c5b6bcfaed154e22cbac279b09fac96c1a7b5b9fb8dcfc57a748",
     "cluster": "primeira_consulta",
     "tratamento": null,
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "conteudo": {
       "pergunta": "O consultório faz radiografia no local?",
-      "resposta_direta": "O site não informa se há equipamento de radiografia no consultório. Pergunte pelo WhatsApp ao agendar, para saber onde os exames de imagem são feitos.",
-      "resposta_completa": "O site não informa se há equipamento de radiografia no consultório. Pergunte pelo WhatsApp ao agendar, para saber onde os exames de imagem são feitos.\n\n## O que o site diz: Radiografias e exames complementares são solicitados quando necessário, e quem já tem imagens pode levá-las. Não diz onde o exame é feito.\n\n## Por que perguntar: Saber se o exame é feito na hora ou em outro lugar ajuda a planejar o seu dia.\n\n## Se já tem exames: Leve-os, mesmo de outro consultório. A leitura da imagem acontece na avaliação. Essa informação é um fato a confirmar com a Dra. Ana. A necessidade de cada exame é decidida por ela depois do exame clínico. A radiografia é um exame de imagem que exige equipamento próprio e registro adequado, e nem todo consultório dispõe dele. Quando o exame é feito em clínica radiológica, o profissional costuma entregar um pedido com as incidências desejadas e depois interpreta as imagens. Saber de antemão como o fluxo funciona evita idas desnecessárias e permite programar o dia da consulta. Se o exame precisar ser feito fora, o tempo de espera do resultado é uma informação que ajuda a organizar a próxima consulta, e vale anotar a data prevista.",
+      "resposta_direta": "Sim, há aparelho de radiografia no consultório. A Dra. Ana pede o exame quando há indicação, definida depois do exame clínico.",
+      "resposta_completa": "Sim, há aparelho de radiografia no consultório. A Dra. Ana pede o exame quando há indicação, definida depois do exame clínico.\n\n## Quando é pedida: Radiografias e exames complementares são solicitados quando necessário.\n\n## Se já tem exames: Leve-os, mesmo de outro consultório. A leitura da imagem acontece na avaliação.",
       "title_seo": "O consultório faz radiografia no local? | Dra. Ana Beatriz",
-      "meta_description": "O site não informa se há radiografia no local. Veja como costuma funcionar o fluxo dos exames de imagem e o que perguntar antes de ir.",
+      "meta_description": "Sim, há radiografia no consultório. Veja quando o exame é pedido e o que fazer se você já tem imagens feitas em outro lugar.",
       "slug": "o-consultorio-faz-radiografia-no-local",
       "destino_url": "/primeira-consulta",
       "fontes": "Site: src/app/(site)/primeira-consulta/page.tsx; src/lib/content.ts | Externa: fonte a definir na revisão",
@@ -2836,25 +2836,25 @@
   },
   {
     "id": "FAQ-225",
-    "versao": 2,
-    "hash": "67b3cd7c9c8fe5a6bc8f73670628e1706111255eb9802dcbfaf714a05ec058e9",
+    "versao": 3,
+    "hash": "6c506a48437517c2d00b105ec46cac92e081e6e4121b1a97f3b33513b3ae25e2",
     "cluster": "medo",
     "tratamento": null,
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-13"
+      "data": "2026-12-14"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-13"
+      "data": "2026-12-14"
     },
     "conteudo": {
       "pergunta": "Como ajudar uma criança com medo de dentista?",
-      "resposta_direta": "Fale com calma, sem ameaças nem promessas de que não vai incomodar, e avise o dentista do receio. O site informa atendimento para crianças a partir de 7 anos, o que ainda será confirmado.",
-      "resposta_completa": "Fale com calma, sem ameaças nem promessas de que não vai incomodar, e avise o dentista do receio. O site informa atendimento para crianças a partir de 7 anos, o que ainda será confirmado.\n\n## Em casa: Converse de forma simples, sem usar o dentista como castigo e sem dizer que não vai sentir nada. Fale que é uma conversa para cuidar dos dentes.\n\n## No consultório: Avise o dentista do medo e combine pausas. Uma primeira consulta de conversa pode ajudar a criança a se sentir segura.\n\n## Idade: O consultório da Dra. Ana atende a partir de 7 anos, política a confirmar. Para menores, busque um profissional que atenda essa faixa. Cada criança tem o seu ritmo. Crianças percebem o clima emocional dos adultos, e a ansiedade dos pais pode passar sem querer. Evite falar de experiências ruins perto dela e use frases neutras sobre o que vai acontecer, como vamos olhar seus dentes e conversar. Chegar sem pressa, permitir que ela faça perguntas e elogiar a participação, em vez de prometer recompensas, reforça a ideia de que cuidar da boca é algo natural. Se a criança se recusa a continuar, interromper e tentar de novo em outro dia costuma funcionar melhor do que forçar.",
+      "resposta_direta": "Fale com calma, sem ameaças nem promessas de que não vai incomodar, e avise o dentista do receio. O site informa atendimento para crianças a partir de 7 anos.",
+      "resposta_completa": "Fale com calma, sem ameaças nem promessas de que não vai incomodar, e avise o dentista do receio. O site informa atendimento para crianças a partir de 7 anos.\n\n## Em casa: Converse de forma simples, sem usar o dentista como castigo e sem dizer que não vai sentir nada. Fale que é uma conversa para cuidar dos dentes.\n\n## No consultório: Avise o dentista do medo e combine pausas. Uma primeira consulta de conversa pode ajudar a criança a se sentir segura.\n\n## Idade: O consultório da Dra. Ana atende a partir de 7 anos. Para menores, busque um profissional que atenda essa faixa. Cada criança tem o seu ritmo. Crianças percebem o clima emocional dos adultos, e a ansiedade dos pais pode passar sem querer. Evite falar de experiências ruins perto dela e use frases neutras sobre o que vai acontecer, como vamos olhar seus dentes e conversar. Chegar sem pressa, permitir que ela faça perguntas e elogiar a participação, em vez de prometer recompensas, reforça a ideia de que cuidar da boca é algo natural. Se a criança se recusa a continuar, interromper e tentar de novo em outro dia costuma funcionar melhor do que forçar.",
       "title_seo": "Como ajudar uma criança com medo de dentista?",
       "meta_description": "Linguagem simples, calma e uma primeira consulta de conversa ajudam a criança. Veja o que dizer, o que evitar e como respeitar o ritmo dela.",
       "slug": "como-ajudar-uma-crianca-com-medo-de-dentista",
@@ -3039,25 +3039,25 @@
   },
   {
     "id": "FAQ-242",
-    "versao": 1,
-    "hash": "ddc8030e4abfcf8315a505b8f27b9565ff3dfcfebac4e1461fe1a21ab41fafeb",
+    "versao": 2,
+    "hash": "332e1bcc4bb5114798b7d303fda03e6bd1d28277e1ad376571e7c922bc179624",
     "cluster": "urgencia",
     "tratamento": null,
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "conteudo": {
       "pergunta": "Dor de dente à noite: o que fazer até conseguir atendimento?",
       "resposta_direta": "Mantenha a calma, evite alimentos muito quentes, gelados ou duros do lado afetado e não coloque aspirina ou outros comprimidos sobre a gengiva. Remédios só com orientação profissional. Procure atendimento assim que possível.",
-      "resposta_completa": "Mantenha a calma, evite alimentos muito quentes, gelados ou duros do lado afetado e não coloque aspirina ou outros comprimidos sobre a gengiva. Remédios só com orientação profissional. Procure atendimento assim que possível.\n\n## Primeiros cuidados: Respire fundo, evite mastigar do lado dolorido e, se houver inchaço, use compressa fria por fora do rosto, nunca calor. São orientações da página de urgência do site, ainda em validação pela Dra. Ana.\n\n## Atendimento: A Dra. Ana atende urgência conforme a agenda. Escreva pelo WhatsApp contando o que sente, sabendo que o WhatsApp não é canal de emergência e que a orientação não substitui o exame.\n\n## Sinais de alerta: Dificuldade para respirar ou engolir, inchaço que cresce rápido no rosto ou no pescoço, febre alta com inchaço ou trauma com sangramento que não para pedem pronto-socorro ou o 192, sem esperar resposta de mensagem. À noite, o consultório pode não ter horário disponível, e o site não informa. Durante a noite, uma dor forte costuma parecer pior porque a distração do dia desaparece e a posição deitada aumenta a pressão sanguínea na região. Manter a cabeça um pouco elevada pode aliviar o incômodo, e evitar alimentos açucarados reduz estímulos ao dente afetado.",
+      "resposta_completa": "Mantenha a calma, evite alimentos muito quentes, gelados ou duros do lado afetado e não coloque aspirina ou outros comprimidos sobre a gengiva. Remédios só com orientação profissional. Procure atendimento assim que possível.\n\n## Primeiros cuidados: Respire fundo, evite mastigar do lado dolorido e, se houver inchaço, use compressa fria por fora do rosto, nunca calor. São as orientações da página de urgência do site.\n\n## Atendimento: A Dra. Ana atende urgência conforme a agenda. Escreva pelo WhatsApp contando o que sente, sabendo que o WhatsApp não é canal de emergência e que a orientação não substitui o exame.\n\n## Sinais de alerta: Dificuldade para respirar ou engolir, inchaço que cresce rápido no rosto ou no pescoço, febre alta com inchaço ou trauma com sangramento que não para pedem pronto-socorro ou o 192, sem esperar resposta de mensagem. À noite, o consultório pode não ter horário disponível, e o site não informa. Durante a noite, uma dor forte costuma parecer pior porque a distração do dia desaparece e a posição deitada aumenta a pressão sanguínea na região. Manter a cabeça um pouco elevada pode aliviar o incômodo, e evitar alimentos açucarados reduz estímulos ao dente afetado.",
       "title_seo": "Dor de dente à noite: o que fazer até conseguir atendimento?",
       "meta_description": "Cabeça elevada, mastigação do outro lado e atenção aos sinais de alerta orientam a noite com dor. Veja o que fazer até chegar o atendimento.",
       "slug": "dor-de-dente-a-noite-o-que-fazer-ate-conseguir-atendimento",
@@ -3068,25 +3068,25 @@
   },
   {
     "id": "FAQ-243",
-    "versao": 1,
-    "hash": "6d60703959a725b7210caa5a9c32a546723883ce39697d1eddc7bb57e8b76553",
+    "versao": 2,
+    "hash": "59eeb4c3f60b091d1d010e2ac718e611cdb8eb876a7a15a29c1e70c2cbb0bcf2",
     "cluster": "urgencia",
     "tratamento": null,
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "conteudo": {
       "pergunta": "Dente quebrado: o que fazer antes de chegar ao dentista?",
       "resposta_direta": "Guarde o fragmento, se houver, evite mastigar do lado afetado e procure atendimento. Se houver sangramento que não para, dificuldade para respirar ou trauma na cabeça, vá ao pronto-socorro ou ligue 192.",
-      "resposta_completa": "Guarde o fragmento, se houver, evite mastigar do lado afetado e procure atendimento. Se houver sangramento que não para, dificuldade para respirar ou trauma na cabeça, vá ao pronto-socorro ou ligue 192.\n\n## Cuidados iniciais: Lave a boca com cuidado, sem esfregar, e evite alimentos duros, quentes ou gelados do lado do dente. Inchaço pede compressa fria por fora do rosto.\n\n## O fragmento: Guardar o pedaço pode ajudar o dentista a avaliar. O site orienta guardar um dente inteiro em soro fisiológico ou leite, orientação em validação.\n\n## Atendimento: O site da Dra. Ana cita dente quebrado, trincado ou que saiu do lugar entre os casos de consultório, conforme a agenda. O WhatsApp não é canal de emergência. Evite se automedicar. Se a fratura deixou uma borda áspera, a língua e a bochecha podem se ferir, o que causa incômodo adicional. Evitar mexer no local com a língua ou com os dedos reduz o risco de ferimentos. Quanto mais cedo o dente for avaliado, maior a chance de que o tratamento seja conservador, e fraturas em dentes que já tinham restauração merecem atenção especial.",
+      "resposta_completa": "Guarde o fragmento, se houver, evite mastigar do lado afetado e procure atendimento. Se houver sangramento que não para, dificuldade para respirar ou trauma na cabeça, vá ao pronto-socorro ou ligue 192.\n\n## Cuidados iniciais: Lave a boca com cuidado, sem esfregar, e evite alimentos duros, quentes ou gelados do lado do dente. Inchaço pede compressa fria por fora do rosto.\n\n## O fragmento: Guardar o pedaço pode ajudar o dentista a avaliar. O site orienta guardar um dente inteiro em soro fisiológico ou leite.\n\n## Atendimento: O site da Dra. Ana cita dente quebrado, trincado ou que saiu do lugar entre os casos de consultório, conforme a agenda. O WhatsApp não é canal de emergência. Evite se automedicar. Se a fratura deixou uma borda áspera, a língua e a bochecha podem se ferir, o que causa incômodo adicional. Evitar mexer no local com a língua ou com os dedos reduz o risco de ferimentos. Quanto mais cedo o dente for avaliado, maior a chance de que o tratamento seja conservador, e fraturas em dentes que já tinham restauração merecem atenção especial.",
       "title_seo": "Dente quebrado: o que fazer antes de chegar ao dentista?",
       "meta_description": "Guardar o fragmento, evitar mastigar no lado afetado e saber quando ir ao pronto-socorro orientam as primeiras horas depois da quebra.",
       "slug": "dente-quebrado-o-que-fazer-antes-de-chegar-ao-dentista",
@@ -3868,25 +3868,25 @@
   },
   {
     "id": "FAQ-307",
-    "versao": 1,
-    "hash": "d0e3858a6e5a5a4b3980c3f17e64ca637269780712ee58b42a924abfa2ac0e19",
+    "versao": 2,
+    "hash": "b1c83bb296fdc53fe631179e299804faf117f40d933d326c97b5919a8acf698e",
     "cluster": "habitos",
     "tratamento": "prevencao",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "conteudo": {
       "pergunta": "Quando devo voltar ao dentista depois da última consulta?",
       "resposta_direta": "Depende do seu caso. Muitas pessoas voltam em intervalos de meses, e o dentista define o seu. O Ministério da Saúde orienta ir ao dentista regularmente. Dor ou sangramento pedem retorno antes.",
-      "resposta_completa": "Depende do seu caso. Muitas pessoas voltam em intervalos de meses, e o dentista define o seu. O Ministério da Saúde orienta ir ao dentista regularmente. Dor ou sangramento pedem retorno antes.\n\n## Intervalo individual: Quem tem boa saúde bucal pode voltar com menos frequência; quem tem muita cárie, gengivite ou próteses costuma precisar de acompanhamento mais próximo.\n\n## Sinais para antecipar: Dor, sensibilidade que não passa, sangramento, inchaço ou restauração que soltou.\n\n## No site: A Dra. Ana cita, em geral, a cada seis meses, intervalo que ainda será confirmado e que é definido na consulta. Combine, ao final de cada consulta, quando voltar, e peça um lembrete. Esta resposta é geral e não estabelece prazo para você. Em fases específicas, como depois de tratamentos extensos ou durante o uso de aparelhos, o dentista pode propor consultas mais próximas. Quem passou por uma cirurgia, por exemplo, volta para acompanhar a cicatrização antes de retomar a rotina habitual de revisões. Registrar a data da última consulta e anotar o intervalo combinado ajuda a não perder o prazo, e sintomas novos sempre justificam antecipar o retorno, sem esperar a data marcada.",
+      "resposta_completa": "Depende do seu caso. Muitas pessoas voltam em intervalos de meses, e o dentista define o seu. O Ministério da Saúde orienta ir ao dentista regularmente. Dor ou sangramento pedem retorno antes.\n\n## Intervalo individual: Quem tem boa saúde bucal pode voltar com menos frequência; quem tem muita cárie, gengivite ou próteses costuma precisar de acompanhamento mais próximo.\n\n## Sinais para antecipar: Dor, sensibilidade que não passa, sangramento, inchaço ou restauração que soltou.\n\n## No site: A Dra. Ana cita, em geral, a cada seis meses, intervalo que é definido na consulta. Combine, ao final de cada consulta, quando voltar, e peça um lembrete. Esta resposta é geral e não estabelece prazo para você. Em fases específicas, como depois de tratamentos extensos ou durante o uso de aparelhos, o dentista pode propor consultas mais próximas. Quem passou por uma cirurgia, por exemplo, volta para acompanhar a cicatrização antes de retomar a rotina habitual de revisões. Registrar a data da última consulta e anotar o intervalo combinado ajuda a não perder o prazo, e sintomas novos sempre justificam antecipar o retorno, sem esperar a data marcada.",
       "title_seo": "Quando devo voltar ao dentista depois da última consulta?",
       "meta_description": "O intervalo entre consultas é definido pelo dentista, conforme a saúde da sua boca. Veja o que muda o prazo e os sinais para antecipar o retorno.",
       "slug": "quando-devo-voltar-ao-dentista-depois-da-ultima-consulta",
@@ -3984,25 +3984,25 @@
   },
   {
     "id": "FAQ-311",
-    "versao": 2,
-    "hash": "8e4d60645dbf9d229199a99f0ccd926e65ed60da14c54a2658178f4092c453d7",
+    "versao": 3,
+    "hash": "7194c0c83476e09f098aac7cb91df99c7256b7c4a3c002d413ebb95ccbc2b43a",
     "cluster": "habitos",
     "tratamento": "prevencao",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-13"
+      "data": "2026-12-14"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-13"
+      "data": "2026-12-14"
     },
     "conteudo": {
       "pergunta": "Como ensinar uma criança a escovar os dentes?",
       "resposta_direta": "Mostre a técnica, escove junto e supervisione até a criança ter coordenação. Use creme dental com flúor na quantidade indicada pelo dentista.",
-      "resposta_completa": "Mostre a técnica, escove junto e supervisione até a criança ter coordenação. Use creme dental com flúor na quantidade indicada pelo dentista.\n\n## Passo a passo: Demonstre, deixe a criança tentar e complemente onde ela não alcança. Transforme em rotina, com horários fixos.\n\n## Quantidade de creme e fio dental: Dependem da idade, e o dentista indica a medida certa. Esta resposta não traz quantidades.\n\n## Acompanhamento: No consultório da Dra. Ana, o atendimento é para crianças a partir de 7 anos, política a confirmar. A prevenção ajuda a criar hábitos saudáveis desde cedo. Se a criança tem medo de dentista, avise antes da consulta. Até certa idade, crianças não têm coordenação motora suficiente para escovar sozinhas com eficácia, e a supervisão do adulto continua importante. Dar autonomia aos poucos, com a ajuda de relógios de escovação, músicas curtas ou diários de acompanhamento, aumenta o engajamento. Corrigir sem críticas, valorizando o esforço, constrói o hábito de forma mais duradoura do que cobranças. Observar se a criança alcança as faces internas e os dentes do fundo também é útil. Escolher uma escova de tamanho adequado à boca da criança também facilita o movimento correto e o conforto durante a escovação.",
+      "resposta_completa": "Mostre a técnica, escove junto e supervisione até a criança ter coordenação. Use creme dental com flúor na quantidade indicada pelo dentista.\n\n## Passo a passo: Demonstre, deixe a criança tentar e complemente onde ela não alcança. Transforme em rotina, com horários fixos.\n\n## Quantidade de creme e fio dental: Dependem da idade, e o dentista indica a medida certa. Esta resposta não traz quantidades.\n\n## Acompanhamento: No consultório da Dra. Ana, o atendimento é para crianças a partir de 7 anos. A prevenção ajuda a criar hábitos saudáveis desde cedo. Se a criança tem medo de dentista, avise antes da consulta. Até certa idade, crianças não têm coordenação motora suficiente para escovar sozinhas com eficácia, e a supervisão do adulto continua importante. Dar autonomia aos poucos, com a ajuda de relógios de escovação, músicas curtas ou diários de acompanhamento, aumenta o engajamento. Corrigir sem críticas, valorizando o esforço, constrói o hábito de forma mais duradoura do que cobranças. Observar se a criança alcança as faces internas e os dentes do fundo também é útil. Escolher uma escova de tamanho adequado à boca da criança também facilita o movimento correto e o conforto durante a escovação.",
       "title_seo": "Como ensinar uma criança a escovar os dentes?",
       "meta_description": "Demonstrar, escovar junto e supervisionar ajudam a criança a criar o hábito. Veja como dar autonomia aos poucos e quando consultar o dentista.",
       "slug": "como-ensinar-uma-crianca-a-escovar-os-dentes",
@@ -4013,8 +4013,8 @@
   },
   {
     "id": "FAQ-317",
-    "versao": 1,
-    "hash": "2edc454d7cad348b09c324743f93196967f08981d7b446422e8c93162bbe9ee2",
+    "versao": 2,
+    "hash": "2fbad0a35322f4bf13e7e8b97739cad2e630a0386f59045cec2b913ecf823ccc",
     "cluster": "particular_pagamento",
     "tratamento": null,
     "requer_revisao_clinica": false,
@@ -4022,12 +4022,12 @@
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "conteudo": {
       "pergunta": "Como funciona o atendimento particular no consultório da Vila Bruna?",
       "resposta_direta": "O atendimento da Dra. Ana é particular, sem convênios ou planos de saúde. A avaliação é paga, com o valor informado pelo WhatsApp ao agendar, e o orçamento do tratamento só é feito depois do exame, sem pressão para decidir.",
-      "resposta_completa": "## O que significa particular: No consultório da R. Rio Verde, 1029, na Vila Bruna, não há convênio nem plano de saúde. Você agenda diretamente com a Dra. Ana e paga pelo que for feito.\n\n## Como começa: Pelo WhatsApp (11) 93922-2289 ou pelo formulário do site, você conta o que precisa e combina o melhor dia e horário. O valor da consulta de avaliação é informado ao agendar; o site não divulga valores.\n\n## O que a avaliação inclui: É uma consulta completa, com exame clínico, diagnóstico e plano de cuidado, de 40 a 60 minutos em média. A avaliação organiza o planejamento e não significa que um procedimento será indicado.\n\n## Como funciona o orçamento: O orçamento do tratamento só é feito depois do exame, porque cada caso é diferente; por isso ele não é passado pelo WhatsApp sem examinar. Você pode levar o plano para casa, pensar com calma e, se quiser, pedir outra opinião. As formas de pagamento são informadas no atendimento, pelo WhatsApp.\n\n## Se você tem plano de saúde: O consultório não atende por convênio. A possibilidade de reembolso depende do contrato do seu plano e deve ser consultada diretamente com ele.",
+      "resposta_completa": "## O que significa particular: No consultório da R. Rio Verde, 1029, na Vila Bruna, não há convênio nem plano de saúde. Você agenda diretamente com a Dra. Ana e paga pelo que for feito.\n\n## Como começa: Pelo WhatsApp (11) 93922-2289 ou pelo formulário do site, você conta o que precisa e combina o melhor dia e horário. O valor da consulta de avaliação é informado ao agendar; o site não divulga valores.\n\n## O que a avaliação inclui: É uma consulta completa, com exame clínico, diagnóstico e plano de cuidado, de 30 a 45 minutos em média. A avaliação organiza o planejamento e não significa que um procedimento será indicado.\n\n## Como funciona o orçamento: O orçamento do tratamento só é feito depois do exame, porque cada caso é diferente; por isso ele não é passado pelo WhatsApp sem examinar. Você pode levar o plano para casa, pensar com calma e, se quiser, pedir outra opinião. As formas de pagamento são informadas no atendimento, pelo WhatsApp.\n\n## Se você tem plano de saúde: O consultório não atende por convênio. A possibilidade de reembolso depende do contrato do seu plano e deve ser consultada diretamente com ele.",
       "title_seo": "Como funciona o atendimento particular? | Dra. Ana Beatriz",
       "meta_description": "Atendimento particular, sem convênio: como agendar, o que a avaliação inclui e por que o orçamento só é feito depois do exame, sem pressão.",
       "slug": "como-funciona-o-atendimento-particular",
@@ -4038,25 +4038,25 @@
   },
   {
     "id": "FAQ-319",
-    "versao": 1,
-    "hash": "62f664dc6951ee1a83b262b7e918dc96baf26d35d47058a54b4175dd315e7a96",
+    "versao": 2,
+    "hash": "01c80fc4c491e56a88d8f22d999d467ba3b23d815860eeaa28754a99d83e1f68",
     "cluster": "primeira_consulta",
     "tratamento": null,
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "conteudo": {
       "pergunta": "Como se preparar para a primeira consulta odontológica?",
       "resposta_direta": "Leve um documento e, se tiver, radiografias ou exames recentes, e anote o que traz você ao consultório e as suas dúvidas. Conte sobre doenças, remédios e alergias. Você não precisa chegar sabendo qual tratamento quer: a avaliação existe para isso.",
-      "resposta_completa": "## O que levar: Um documento e, se tiver, radiografias ou exames recentes; se não tiver, o que for necessário é pedido na própria consulta. Leve também a lista dos remédios que você usa, as alergias que conhece e as suas dúvidas anotadas.\n\n## O que contar: O que trouxe você até ali (dor, sensibilidade, vontade de cuidar do sorriso ou tempo sem ir ao dentista), doenças, remédios de uso contínuo, alergias, hábitos como fumar, tratamentos anteriores e se você tem medo. Essas informações ajudam a atender com segurança.\n\n## Se você tem medo ou dor: Avise ao agendar e no começo da consulta. A primeira consulta pode ser só conversa e avaliação, e nada é feito sem a sua autorização. Se houver dor, descreva ao agendar: o WhatsApp não é canal de emergência, e dificuldade para respirar ou engolir, inchaço que cresce rápido ou sangramento que não para pedem pronto-socorro ou o 192.\n\n## O que perguntar e o que esperar: Pergunte o que foi encontrado, o que é urgente e o que pode esperar, quais são as opções e os retornos previstos. A consulta dura de 40 a 60 minutos, em média. Você sai com o diagnóstico explicado e o plano de cuidado, e o orçamento do tratamento só é feito depois do exame, para decidir no seu tempo.",
+      "resposta_completa": "## O que levar: Um documento e, se tiver, radiografias ou exames recentes; se não tiver, o que for necessário é pedido na própria consulta. Leve também a lista dos remédios que você usa, as alergias que conhece e as suas dúvidas anotadas.\n\n## O que contar: O que trouxe você até ali (dor, sensibilidade, vontade de cuidar do sorriso ou tempo sem ir ao dentista), doenças, remédios de uso contínuo, alergias, hábitos como fumar, tratamentos anteriores e se você tem medo. Essas informações ajudam a atender com segurança.\n\n## Se você tem medo ou dor: Avise ao agendar e no começo da consulta. A primeira consulta pode ser só conversa e avaliação, e nada é feito sem a sua autorização. Se houver dor, descreva ao agendar: o WhatsApp não é canal de emergência, e dificuldade para respirar ou engolir, inchaço que cresce rápido ou sangramento que não para pedem pronto-socorro ou o 192.\n\n## O que perguntar e o que esperar: Pergunte o que foi encontrado, o que é urgente e o que pode esperar, quais são as opções e os retornos previstos. A consulta dura de 30 a 45 minutos, em média. Você sai com o diagnóstico explicado e o plano de cuidado, e o orçamento do tratamento só é feito depois do exame, para decidir no seu tempo.",
       "title_seo": "Como se preparar para a primeira consulta no dentista",
       "meta_description": "O que levar, o que contar ao dentista e o que perguntar na primeira consulta, em passos simples, para chegar tranquilo e decidir sem pressa.",
       "slug": "como-se-preparar-para-a-primeira-consulta",

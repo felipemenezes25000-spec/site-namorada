@@ -3,7 +3,7 @@ import { FioRule } from "@/components/brand/fio-rule";
 import styles from "./apoio-tempo.module.css";
 
 /**
- * Abertura de /primeira-consulta: o tempo da consulta como numeral monumental ("40 a 60").
+ * Abertura de /primeira-consulta: o tempo da consulta como numeral monumental ("30 a 45").
  * Versão completa (a partir de 760px): numeral, fio e o texto canônico de duração. Versão `mini`
  * (celular, no alto do hero): numeral e unidade numa linha. O numeral é decorativo (aria-hidden);
  * a informação vai em texto. Servidor.
@@ -21,7 +21,7 @@ export function ApoioTempo({ legenda, mini = false }: { legenda?: string; mini?:
       <div className={styles.miniRoot}>
         {numeral}
         <p className={cn("t-folio", styles.unidade)}>
-          <span className="sr-only">40 a 60 </span>minutos, em média
+          <span className="sr-only">30 a 45 </span>minutos, em média
         </p>
       </div>
     );

@@ -143,8 +143,8 @@ export const treatments: Treatment[] = [
       { slug: "clareamento-dental", label: "Clareamento dental com planejamento" },
     ],
     metaTitle: `Avaliação odontológica na ${locale.regiao} | ${marca}`,
-    metaDescription: `Avaliação odontológica particular na ${loc}, SP: exame clínico, diagnóstico explicado e plano de cuidado, em cerca de 40 a 60 minutos.`,
-    duration: "40 a 60 minutos",
+    metaDescription: `Avaliação odontológica particular na ${loc}, SP: exame clínico, diagnóstico explicado e plano de cuidado, em cerca de 30 a 45 minutos.`,
+    duration: "30 a 45 minutos",
     sessions: "1 consulta",
   },
   {

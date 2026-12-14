@@ -65,7 +65,7 @@ export const respostas = {
   /** Única menção a pagamento no site (Código de Ética Odontológica, art. 44, I: sem modalidades em destaque). */
   pagamento: "As formas de pagamento são informadas no atendimento, pelo WhatsApp.",
   duracao:
-    "De 40 a 60 minutos, em média. Esse tempo é para o exame, o diagnóstico e a conversa sobre o plano de cuidado, sem pressa.",
+    "De 30 a 45 minutos, em média. Esse tempo é para o exame, o diagnóstico e a conversa sobre o plano de cuidado, sem pressa.",
   idade: "O atendimento é para crianças a partir de 7 anos de idade.",
   orientacaoWhatsapp: "A orientação por WhatsApp não substitui o exame.",
 } as const;
@@ -168,7 +168,7 @@ export const careNeeds: { title: string; description: string; href: string; cta:
 /** Diferenciais de atendimento (`hero-statement.tsx` procura três destes pelo título). */
 export const differentials: { title: string; description: string }[] = [
   {
-    title: "Consulta de 40 a 60 minutos",
+    title: "Consulta de 30 a 45 minutos",
     description: "Cada consulta tem o tempo de que precisa. Do início ao fim, a atenção é sua.",
   },
   {

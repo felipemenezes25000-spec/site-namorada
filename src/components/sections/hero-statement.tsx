@@ -11,7 +11,7 @@ import styles from "./hero-statement.module.css";
  * Sem animação além dos fios que se desenham ao entrar na tela.
  */
 const COLUMNS = [
-  "Consulta de 40 a 60 minutos",
+  "Consulta de 30 a 45 minutos",
   "Orçamento após avaliação, sem pressão",
   "WhatsApp direto com a Dra. Ana",
 ];

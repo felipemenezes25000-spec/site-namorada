@@ -1,19 +1,19 @@
 [
   {
     "id": "FAQ-002",
-    "hash": "17800aaa8d3e13102df06ffae08591d7ca1584c2f28046cfcbba4a064c944f81",
+    "hash": "98f7c710c4ef69d44b50aeabaf5c754d67f8f06fab8413d11573c32bf0eb0037",
     "cluster": "descoberta_municipal",
     "requer_revisao_clinica": false,
     "revisao_clinica": null,
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "conteudo": {
       "pergunta": "Quanto tempo dura uma consulta de avaliação odontológica?",
-      "resposta_direta": "Varia de profissional para profissional e de caso para caso. No consultório da Dra. Ana, o site informa de 40 a 60 minutos, em média, para exame, diagnóstico e conversa sobre o plano de cuidado.",
-      "resposta_completa": "Varia de profissional para profissional e de caso para caso. No consultório da Dra. Ana, o site informa de 40 a 60 minutos, em média, para exame, diagnóstico e conversa sobre o plano de cuidado.\n\nEsse tempo é uma média publicada no site e ainda depende de confirmação da Dra. Ana. Se você tem um horário apertado, pergunte pelo WhatsApp antes de agendar.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
+      "resposta_direta": "Varia de profissional para profissional e de caso para caso. No consultório da Dra. Ana, o site informa de 30 a 45 minutos, em média, para exame, diagnóstico e conversa sobre o plano de cuidado.",
+      "resposta_completa": "Varia de profissional para profissional e de caso para caso. No consultório da Dra. Ana, o site informa de 30 a 45 minutos, em média, para exame, diagnóstico e conversa sobre o plano de cuidado.\n\nEsse tempo é uma média publicada no site e ainda depende de confirmação da Dra. Ana. Se você tem um horário apertado, pergunte pelo WhatsApp antes de agendar.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
       "title_seo": "",
       "meta_description": "",
       "slug": "",
@@ -166,23 +166,23 @@
   },
   {
     "id": "FAQ-015",
-    "hash": "cf7432f8f0140b6f5e77e565b6dc9f3c893a42b0626b3afbcda4d3801111e67d",
+    "hash": "2fccfac3adb62be80ee013832f9d870506f414ef5477f4f25b18c61778fbb7bf",
     "cluster": "descoberta_municipal",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "conteudo": {
       "pergunta": "De quanto em quanto tempo devo ir ao dentista de rotina?",
-      "resposta_direta": "Muitas orientações falam em consultas regulares, mas o intervalo ideal é individual e definido pelo dentista, conforme a sua saúde bucal e os seus hábitos. O site da Dra. Ana cita, em geral, a cada seis meses, a confirmar.",
-      "resposta_completa": "Muitas orientações falam em consultas regulares, mas o intervalo ideal é individual e definido pelo dentista, conforme a sua saúde bucal e os seus hábitos. O site da Dra. Ana cita, em geral, a cada seis meses, a confirmar.\n\nO Ministério da Saúde recomenda, entre os cuidados de saúde bucal, ir ao dentista regularmente. Quem tem gengiva que sangra, dor ou muitos tratamentos pode precisar voltar com mais frequência.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
+      "resposta_direta": "Muitas orientações falam em consultas regulares, mas o intervalo ideal é individual e definido pelo dentista, conforme a sua saúde bucal e os seus hábitos. O site da Dra. Ana cita, em geral, a cada seis meses.",
+      "resposta_completa": "Muitas orientações falam em consultas regulares, mas o intervalo ideal é individual e definido pelo dentista, conforme a sua saúde bucal e os seus hábitos. O site da Dra. Ana cita, em geral, a cada seis meses.\n\nO Ministério da Saúde recomenda, entre os cuidados de saúde bucal, ir ao dentista regularmente. Quem tem gengiva que sangra, dor ou muitos tratamentos pode precisar voltar com mais frequência.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
       "title_seo": "",
       "meta_description": "",
       "slug": "",
@@ -528,23 +528,23 @@
   },
   {
     "id": "FAQ-124",
-    "hash": "1a679076e9ed00b71c8f64589fdd38a4afe009945c69e88a69169d0e7819c52d",
+    "hash": "95100af30872b889cdcb563c4e9ac80dc0dcba12b33fdcde1fca5b6500328b0a",
     "cluster": "tratamento",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "conteudo": {
       "pergunta": "Como funciona o retorno periódico e quem define o intervalo?",
-      "resposta_direta": "O dentista define o intervalo depois do exame, conforme a sua saúde bucal e os seus hábitos. O site da Dra. Ana cita, em geral, a cada seis meses, a confirmar.",
-      "resposta_completa": "O dentista define o intervalo depois do exame, conforme a sua saúde bucal e os seus hábitos. O site da Dra. Ana cita, em geral, a cada seis meses, a confirmar.\n\nNo fim da consulta, combine com o consultório como será o lembrete do retorno. O intervalo pode mudar ao longo do tempo, para mais ou para menos, conforme o seu caso.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
+      "resposta_direta": "O dentista define o intervalo depois do exame, conforme a sua saúde bucal e os seus hábitos. O site da Dra. Ana cita, em geral, a cada seis meses.",
+      "resposta_completa": "O dentista define o intervalo depois do exame, conforme a sua saúde bucal e os seus hábitos. O site da Dra. Ana cita, em geral, a cada seis meses.\n\nNo fim da consulta, combine com o consultório como será o lembrete do retorno. O intervalo pode mudar ao longo do tempo, para mais ou para menos, conforme o seu caso.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
       "title_seo": "",
       "meta_description": "",
       "slug": "",
@@ -925,19 +925,19 @@
   },
   {
     "id": "FAQ-208",
-    "hash": "5ec83c553722a321243b1326fd3462434934e96f8cf40077354731ff4609b991",
+    "hash": "068a50cfc1f8e19c9a6a6af55cb0d4992414c474c1937ae25872dd7a6c671a4e",
     "cluster": "primeira_consulta",
     "requer_revisao_clinica": false,
     "revisao_clinica": null,
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "conteudo": {
       "pergunta": "Posso levar meu filho na primeira consulta?",
       "resposta_direta": "O site informa que o atendimento é para crianças a partir de 7 anos de idade. Combine o horário pelo WhatsApp e conte a idade da criança.",
-      "resposta_completa": "O site informa que o atendimento é para crianças a partir de 7 anos de idade. Combine o horário pelo WhatsApp e conte a idade da criança.\n\nSe a criança tiver medo, avise antes. A política de idade ainda será confirmada pela Dra. Ana, e para crianças menores é preciso procurar outro profissional. Se a criança estiver nervosa, vale conversar com ela antes sobre como será: uma conversa e um exame, com tudo explicado. Avise o consultório do receio dela. Leve também a carteirinha de vacinação, se desejar, embora isso não seja uma exigência divulgada.",
+      "resposta_completa": "O site informa que o atendimento é para crianças a partir de 7 anos de idade. Combine o horário pelo WhatsApp e conte a idade da criança.\n\nSe a criança tiver medo, avise antes. Para crianças menores, é preciso procurar outro profissional. Se a criança estiver nervosa, vale conversar com ela antes sobre como será: uma conversa e um exame, com tudo explicado. Avise o consultório do receio dela. Leve também a carteirinha de vacinação, se desejar, embora isso não seja uma exigência divulgada.",
       "title_seo": "",
       "meta_description": "",
       "slug": "",
@@ -998,19 +998,19 @@
   },
   {
     "id": "FAQ-211",
-    "hash": "98959f04843a3ef4df0ce1542fd7d49f5951e562261c21c39a677d8db997eb50",
+    "hash": "b519dc403fa2edfa4fe348ebff43b2a15890251d0ff06eda4ab5db9d00ad187b",
     "cluster": "primeira_consulta",
     "requer_revisao_clinica": false,
     "revisao_clinica": null,
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "conteudo": {
       "pergunta": "O que acontece se eu me atrasar para a consulta?",
       "resposta_direta": "O site não traz regras sobre atrasos. Avise pelo WhatsApp assim que souber, para o consultório decidir como proceder.",
-      "resposta_completa": "O site não traz regras sobre atrasos. Avise pelo WhatsApp assim que souber, para o consultório decidir como proceder.\n\nComo a consulta pode levar de 40 a 60 minutos, em média, um atraso grande pode exigir remarcar. A política precisa ser confirmada pela Dra. Ana. Se chegar atrasado, o tempo da consulta pode ser reduzido para respeitar o próximo horário. Se isso acontecer com frequência, converse com o consultório sobre horários melhores.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
+      "resposta_completa": "O site não traz regras sobre atrasos. Avise pelo WhatsApp assim que souber, para o consultório decidir como proceder.\n\nComo a consulta pode levar de 30 a 45 minutos, em média, um atraso grande pode exigir remarcar. A política precisa ser confirmada pela Dra. Ana. Se chegar atrasado, o tempo da consulta pode ser reduzido para respeitar o próximo horário. Se isso acontecer com frequência, converse com o consultório sobre horários melhores.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
       "title_seo": "",
       "meta_description": "",
       "slug": "",

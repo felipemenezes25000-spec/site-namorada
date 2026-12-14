@@ -92,7 +92,7 @@ export default function PrimeiraConsultaPage() {
             Sua primeira <em>consulta.</em>
           </h1>
           <p>
-            Reserve de 40 a 60 minutos para conversar, fazer o exame e entender as prioridades. Você
+            Reserve de 30 a 45 minutos para conversar, fazer o exame e entender as prioridades. Você
             pode chegar sem saber de qual tratamento precisa.
           </p>
           <div className="actions">

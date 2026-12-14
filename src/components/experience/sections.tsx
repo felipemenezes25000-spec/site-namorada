@@ -228,7 +228,7 @@ export function Visit({ dedicated = false }: { dedicated?: boolean }) {
           <span aria-hidden="true" className="vignette shot2"></span>
         </div>
         <span>
-          <Icon name="clock" /> 40 a 60 minutos, em média
+          <Icon name="clock" /> 30 a 45 minutos, em média
         </span>
       </div>
       <div className="moments">
