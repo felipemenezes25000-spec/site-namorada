@@ -1294,25 +1294,25 @@
   },
   {
     "id": "FAQ-138",
-    "versao": 2,
-    "hash": "968ffc3e797175bb25fd264e257baf3377d8bc73349bd67d2ebaa653da7e9842",
+    "versao": 3,
+    "hash": "22d0d989ef3c778d90348f1761883ed695cf3d697801d3a0bc451b81a2ee7db7",
     "cluster": "tratamento",
     "tratamento": "clareamento-dental",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-13"
+      "data": "2026-12-14"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-13"
+      "data": "2026-12-14"
     },
     "conteudo": {
       "pergunta": "O clareamento dental estraga o esmalte?",
       "resposta_direta": "Feito sob orientação profissional e com protocolo adequado, o clareamento não é considerado prejudicial ao esmalte. O risco aumenta com produtos usados sem acompanhamento.",
-      "resposta_completa": "Feito sob orientação profissional e com protocolo adequado, o clareamento não é considerado prejudicial ao esmalte. O risco aumenta com produtos usados sem acompanhamento.\n\n## Com orientação: O dentista avalia a saúde da boca, escolhe o gel e o tempo de uso e acompanha. O objetivo é clarear com segurança.\n\n## Sem orientação: Produtos sem acompanhamento, uso excessivo ou na boca com cárie ou gengiva inflamada podem causar sensibilidade e outros problemas.\n\n## Por isso a avaliação: No consultório da Dra. Ana, o clareamento é feito depois de uma avaliação, com gel de uso profissional, e a saúde bucal é confirmada antes. Se você já usou algum produto, conte ao dentista. A resposta é geral e não substitui o exame. O risco para o esmalte está ligado ao abuso, como uso prolongado, produtos muito ácidos ou protocolos sem avaliação prévia. A diferença está na dose, no tempo de contato e no acompanhamento, e não no clareamento em si. A literatura científica específica sobre esse ponto ainda será definida na revisão clínica. O esmalte, por ser o tecido mais mineralizado do corpo, tem boa capacidade de recuperar minerais, principalmente com saliva e flúor, o que ajuda a explicar a reversibilidade dos efeitos leves. Isso não autoriza abusos, mas tranquiliza quanto ao uso correto.",
+      "resposta_completa": "Feito sob orientação profissional e com protocolo adequado, o clareamento não é considerado prejudicial ao esmalte. O risco aumenta com produtos usados sem acompanhamento.\n\n## Com orientação: O dentista avalia a saúde da boca, escolhe o gel e o tempo de uso e acompanha. O objetivo é clarear com segurança.\n\n## Sem orientação: Produtos sem acompanhamento, uso excessivo ou na boca com cárie ou gengiva inflamada podem causar sensibilidade e outros problemas.\n\n## Por isso a avaliação: No consultório da Dra. Ana, o clareamento é feito depois de uma avaliação, com gel de uso profissional, e a saúde bucal é confirmada antes. Se você já usou algum produto, conte ao dentista. A resposta é geral e não substitui o exame. O risco para o esmalte está ligado ao abuso, como uso prolongado, produtos muito ácidos ou protocolos sem avaliação prévia. A diferença está na dose, no tempo de contato e no acompanhamento, e não no clareamento em si. O esmalte, por ser o tecido mais mineralizado do corpo, tem boa capacidade de recuperar minerais, principalmente com saliva e flúor, o que ajuda a explicar a reversibilidade dos efeitos leves. Isso não autoriza abusos, mas tranquiliza quanto ao uso correto.",
       "title_seo": "O clareamento dental estraga o esmalte? | Dra. Ana Beatriz",
       "meta_description": "Com orientação profissional e protocolo adequado, o clareamento não é considerado prejudicial ao esmalte. Veja onde está o risco e o que evitar.",
       "slug": "o-clareamento-dental-estraga-o-esmalte",
@@ -2131,8 +2131,8 @@
   },
   {
     "id": "FAQ-188",
-    "versao": 1,
-    "hash": "bf71b95e882e07732f1115572cf39e79e43c40ef962edb5db4ded3471819db55",
+    "versao": 2,
+    "hash": "e294b83770995fbb3c8347660bb33b56565089238fb1ec8bed5058f238d687b6",
     "cluster": "primeira_consulta",
     "tratamento": null,
     "requer_revisao_clinica": false,
@@ -2140,12 +2140,12 @@
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "conteudo": {
       "pergunta": "Posso remarcar a consulta se tiver um imprevisto?",
       "resposta_direta": "O site não traz uma política de remarcação. O mais seguro é avisar o consultório pelo WhatsApp o quanto antes e combinar um novo horário.",
-      "resposta_completa": "O site não traz uma política de remarcação. O mais seguro é avisar o consultório pelo WhatsApp o quanto antes e combinar um novo horário.\n\n## Por que avisar cedo: O horário reservado para você pode ser usado por outra pessoa, e uma conversa antecipada facilita encontrar nova data.\n\n## O que o site informa: A Dra. Ana confirma o melhor dia e horário com cada paciente. Não há regras publicadas sobre prazos de remarcação ou cancelamento.\n\n## O que fazer: Saber como funciona a remarcação evita surpresas. Essa política ainda será definida e publicada pela Dra. Ana, e esta resposta será atualizada. Em caso de dor ou urgência, descreva o que está acontecendo ao escrever. O motivo do imprevisto pode mudar o encaminhamento: um problema de saúde recente, por exemplo, é uma informação importante e pode alterar o plano do atendimento. Se o adiamento for por dificuldade de deslocamento ou de horário, descrever essa limitação ajuda a encontrar uma alternativa que funcione. Como a política ainda não está publicada, o combinado entre paciente e consultório vale como referência. Se o imprevisto envolver o deslocamento até o consultório, como uma greve de transporte ou um problema de saúde na família, relatar isso ajuda a encontrar um novo horário mais realista.",
+      "resposta_completa": "O site não traz uma política de remarcação. O mais seguro é avisar o consultório pelo WhatsApp o quanto antes e combinar um novo horário.\n\n## Por que avisar cedo: O horário reservado para você pode ser usado por outra pessoa, e uma conversa antecipada facilita encontrar nova data.\n\n## O que o site informa: A Dra. Ana confirma o melhor dia e horário com cada paciente. Não há regras publicadas sobre prazos de remarcação ou cancelamento.\n\n## O que fazer: Saber como funciona a remarcação evita surpresas. Em caso de dor ou urgência, descreva o que está acontecendo ao escrever. O motivo do imprevisto pode mudar o encaminhamento: um problema de saúde recente, por exemplo, é uma informação importante e pode alterar o plano do atendimento. Se o adiamento for por dificuldade de deslocamento ou de horário, descrever essa limitação ajuda a encontrar uma alternativa que funcione. Como a política ainda não está publicada, o combinado entre paciente e consultório vale como referência. Se o imprevisto envolver o deslocamento até o consultório, como uma greve de transporte ou um problema de saúde na família, relatar isso ajuda a encontrar um novo horário mais realista.",
       "title_seo": "Posso remarcar a consulta se tiver um imprevisto?",
       "meta_description": "O site ainda não traz regras de remarcação. Veja por que avisar cedo ajuda, o que informar sobre o imprevisto e o que combinar com o consultório.",
       "slug": "posso-remarcar-a-consulta-se-tiver-um-imprevisto",
@@ -2210,25 +2210,25 @@
   },
   {
     "id": "FAQ-191",
-    "versao": 1,
-    "hash": "1f06baef95959a61137e16f597bf19f8f11959ec8289e8e56ba5055184f5567e",
+    "versao": 2,
+    "hash": "3d7d103c126ca05812c869a5f17e14e5d22757d41bd88fdc70b376166aba77aa",
     "cluster": "primeira_consulta",
     "tratamento": null,
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "conteudo": {
       "pergunta": "A primeira consulta já inclui limpeza dental?",
       "resposta_direta": "O site descreve a primeira consulta como foco em avaliar e planejar. A limpeza é um procedimento à parte, geralmente agendado depois, conforme o que o exame indicar.",
-      "resposta_completa": "O site descreve a primeira consulta como foco em avaliar e planejar. A limpeza é um procedimento à parte, geralmente agendado depois, conforme o que o exame indicar.\n\n## O que a avaliação inclui: Conversa, exame clínico, diagnóstico e plano de cuidado, com orçamento só depois do exame.\n\n## E a limpeza: Como os procedimentos costumam ser agendados nas consultas seguintes, é provável que a limpeza seja marcada depois, mas isso pode variar. Pergunte ao agendar se você quer saber.\n\n## Por que separar: O exame define o que o seu caso precisa. A limpeza pode ser indicada, adiada ou combinada com outro cuidado. O site da Dra. Ana diz que a avaliação não garante um procedimento, e esta resposta ainda precisa de confirmação. Em alguns casos, o dentista prefere tratar primeiro uma infecção, uma cárie extensa ou uma gengiva muito inflamada, e só depois fazer a limpeza, para não agravar a sensibilidade. A ordem das etapas segue a lógica clínica, e não a ordem de chegada. Quem tem muito tártaro pode precisar de mais de uma sessão, e essa estimativa só aparece depois do exame.",
+      "resposta_completa": "O site descreve a primeira consulta como foco em avaliar e planejar. A limpeza é um procedimento à parte, geralmente agendado depois, conforme o que o exame indicar.\n\n## O que a avaliação inclui: Conversa, exame clínico, diagnóstico e plano de cuidado, com orçamento só depois do exame.\n\n## E a limpeza: Como os procedimentos costumam ser agendados nas consultas seguintes, é provável que a limpeza seja marcada depois, mas isso pode variar. Pergunte ao agendar se você quer saber.\n\n## Por que separar: O exame define o que o seu caso precisa. A limpeza pode ser indicada, adiada ou combinada com outro cuidado. O site da Dra. Ana diz que a avaliação não garante um procedimento. Em alguns casos, o dentista prefere tratar primeiro uma infecção, uma cárie extensa ou uma gengiva muito inflamada, e só depois fazer a limpeza, para não agravar a sensibilidade. A ordem das etapas segue a lógica clínica, e não a ordem de chegada. Quem tem muito tártaro pode precisar de mais de uma sessão, e essa estimativa só aparece depois do exame.",
       "title_seo": "A primeira consulta já inclui limpeza dental?",
       "meta_description": "A primeira consulta foca em avaliar e planejar, e a limpeza costuma ser marcada depois. Veja por que a ordem das etapas segue o exame.",
       "slug": "a-primeira-consulta-ja-inclui-limpeza-dental",
@@ -2322,25 +2322,25 @@
   },
   {
     "id": "FAQ-195",
-    "versao": 2,
-    "hash": "d9075b539608987e7d8daa5d8db65c2c2787f8d4d52f666f46cfa92ec3cc995c",
+    "versao": 3,
+    "hash": "e533bb4647c667819d0c76224a19c13b150bc64748742d21c8e848dc2b2fbcf6",
     "cluster": "primeira_consulta",
     "tratamento": null,
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-13"
+      "data": "2026-12-14"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-13"
+      "data": "2026-12-14"
     },
     "conteudo": {
       "pergunta": "O que é anamnese e por que o dentista pergunta tanto?",
       "resposta_direta": "Anamnese é o histórico de saúde que o dentista levanta com perguntas sobre doenças, medicamentos, alergias e hábitos. Ela ajuda a planejar o atendimento com segurança.",
-      "resposta_completa": "Anamnese é o histórico de saúde que o dentista levanta com perguntas sobre doenças, medicamentos, alergias e hábitos. Ela ajuda a planejar o atendimento com segurança.\n\n## O que se pergunta: Queixas, doenças, remédios, alergias, cirurgias anteriores, hábitos como fumo e higiene. Parte pode ser por formulário e parte em conversa.\n\n## Por que importa: Informações de saúde mudam o jeito de examinar e tratar, e evitam riscos, como reações a anestésicos ou problemas de cicatrização.\n\n## Sigilo: Os dados de saúde são sensíveis e devem ser tratados com cuidado. O site da Dra. Ana tem uma Política de Privacidade sobre dados pessoais. Como o consultório registra essas informações, ainda precisa ser confirmado. Responda com sinceridade, porque o objetivo é cuidar de você. A ficha costuma incluir perguntas sobre gravidez, uso de medicamentos, alergias a anestésicos, problemas cardíacos, hemorragias, diabetes e hábitos, e mesmo informações que parecem sem relação com a boca podem ter efeito sobre o tratamento. Atualizar a ficha a cada retorno é recomendável, porque a saúde muda com o tempo. Esse registro compõe o prontuário, que é um documento do paciente.",
+      "resposta_completa": "Anamnese é o histórico de saúde que o dentista levanta com perguntas sobre doenças, medicamentos, alergias e hábitos. Ela ajuda a planejar o atendimento com segurança.\n\n## O que se pergunta: Queixas, doenças, remédios, alergias, cirurgias anteriores, hábitos como fumo e higiene. Parte pode ser por formulário e parte em conversa.\n\n## Por que importa: Informações de saúde mudam o jeito de examinar e tratar, e evitam riscos, como reações a anestésicos ou problemas de cicatrização.\n\n## Sigilo: Os dados de saúde são sensíveis e devem ser tratados com cuidado. O site da Dra. Ana tem uma Política de Privacidade sobre dados pessoais. Responda com sinceridade, porque o objetivo é cuidar de você. A ficha costuma incluir perguntas sobre gravidez, uso de medicamentos, alergias a anestésicos, problemas cardíacos, hemorragias, diabetes e hábitos, e mesmo informações que parecem sem relação com a boca podem ter efeito sobre o tratamento. Atualizar a ficha a cada retorno é recomendável, porque a saúde muda com o tempo. Esse registro compõe o prontuário, que é um documento do paciente.",
       "title_seo": "O que é anamnese e por que o dentista pergunta tanto?",
       "meta_description": "Anamnese é o histórico de saúde que orienta o atendimento. Veja o que se pergunta, por que importa e como esses dados devem ser tratados.",
       "slug": "o-que-e-anamnese-e-por-que-o-dentista-pergunta-tanto",
@@ -2409,25 +2409,25 @@
   },
   {
     "id": "FAQ-198",
-    "versao": 1,
-    "hash": "62f87d64c566af714ef6c19e30b0e969675eec37c81d7a8c1c9fe18aad93af36",
+    "versao": 2,
+    "hash": "47ea062e612897b88ba6398ea650efe4f68f0ddf6726229d9eea879de9cb09cc",
     "cluster": "primeira_consulta",
     "tratamento": null,
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "conteudo": {
       "pergunta": "Qual a diferença entre a primeira consulta e o retorno?",
       "resposta_direta": "A primeira consulta é de avaliação e planejamento: conversa, exame e plano. O retorno acompanha o tratamento: ver como está a região, ajustar e esclarecer dúvidas.",
-      "resposta_completa": "A primeira consulta é de avaliação e planejamento: conversa, exame e plano. O retorno acompanha o tratamento: ver como está a região, ajustar e esclarecer dúvidas.\n\n## Primeira consulta: Tem mais conversa e exame, porque o dentista ainda está conhecendo você e a sua boca.\n\n## Retorno: É mais focado, como verificar a cicatrização depois de uma cirurgia, ajustar a mordida de uma restauração ou conferir o clareamento.\n\n## No site: Os retornos de acompanhamento fazem parte do plano de tratamento, e a Dra. Ana explica quais estão previstos para o seu caso depois da avaliação. Como funciona o custo de retornos precisa ser confirmado com o consultório. Duração e frequência variam. No retorno, o tempo costuma ser menor e o foco mais objetivo, mas isso não impede perguntas. Em tratamentos longos, os retornos funcionam como marcos: o dentista avalia a evolução, ajusta o plano e define a etapa seguinte. Faltar a um retorno pode atrasar o resultado ou comprometer a cicatrização, por isso vale tratá-lo como parte do tratamento, e não como detalhe. A duração do retorno costuma ser mais curta e o foco, mais objetivo, o que o torna menos cansativo, mas nem por isso menos importante para o resultado final.",
+      "resposta_completa": "A primeira consulta é de avaliação e planejamento: conversa, exame e plano. O retorno acompanha o tratamento: ver como está a região, ajustar e esclarecer dúvidas.\n\n## Primeira consulta: Tem mais conversa e exame, porque o dentista ainda está conhecendo você e a sua boca.\n\n## Retorno: É mais focado, como verificar a cicatrização depois de uma cirurgia, ajustar a mordida de uma restauração ou conferir o clareamento.\n\n## No site: Os retornos de acompanhamento fazem parte do plano de tratamento, e a Dra. Ana explica quais estão previstos para o seu caso depois da avaliação. Pergunte ao consultório como funciona o custo de retornos. Duração e frequência variam. No retorno, o tempo costuma ser menor e o foco mais objetivo, mas isso não impede perguntas. Em tratamentos longos, os retornos funcionam como marcos: o dentista avalia a evolução, ajusta o plano e define a etapa seguinte. Faltar a um retorno pode atrasar o resultado ou comprometer a cicatrização, por isso vale tratá-lo como parte do tratamento, e não como detalhe. A duração do retorno costuma ser mais curta e o foco, mais objetivo, o que o torna menos cansativo, mas nem por isso menos importante para o resultado final.",
       "title_seo": "Qual a diferença entre a primeira consulta e o retorno?",
       "meta_description": "A primeira consulta avalia e planeja, e o retorno acompanha o tratamento. Veja as diferenças de foco, de duração e a importância de não faltar.",
       "slug": "qual-a-diferenca-entre-a-primeira-consulta-e-o-retorno",
@@ -3271,8 +3271,8 @@
   },
   {
     "id": "FAQ-257",
-    "versao": 1,
-    "hash": "c375982f5298354c273ab688d6cd9ca18af30fd0806d42c7360d59a2f31ecc4c",
+    "versao": 2,
+    "hash": "df23e229b4be40c4b21d4ede9629cfebc641d3cf6f3ed52365acbd93486c574a",
     "cluster": "confianca",
     "tratamento": null,
     "requer_revisao_clinica": false,
@@ -3280,12 +3280,12 @@
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "conteudo": {
       "pergunta": "Como conferir se um dentista tem registro no CRO?",
       "resposta_direta": "Peça o número do registro e consulte-o no conselho regional de odontologia do estado. O número deve estar identificado nos canais do profissional.",
-      "resposta_completa": "Peça o número do registro e consulte-o no conselho regional de odontologia do estado. O número deve estar identificado nos canais do profissional.\n\n## Peça o número: O nome completo e o número do CRO devem aparecer no site, nas redes e no consultório. A Dra. Ana Beatriz Lemos Souza divulga o CRO-SP 177801.\n\n## Consulte no conselho: Os conselhos regionais mantêm consulta pública de inscritos. Digite o número e confira se o nome e a situação coincidem. O site do conselho não foi consultado para esta resposta, por isso o passo a passo exato precisa ser confirmado na revisão.\n\n## Desconfie se faltar: Profissional que não informa o registro ou que se recusa a confirmá-lo merece cautela. O número em si não mede qualidade, mas é o primeiro passo. A inscrição no conselho tem categorias, como a de cirurgião-dentista e a de profissionais auxiliares, e conferir qual delas se aplica ao profissional é parte da checagem. Também é possível verificar se há pendências éticas registradas, de acordo com as regras de cada conselho. Se o profissional afirma ter uma especialidade, o registro dela é separado do registro de cirurgião-dentista, e essa informação deve estar disponível de forma clara.",
+      "resposta_completa": "Peça o número do registro e consulte-o no conselho regional de odontologia do estado. O número deve estar identificado nos canais do profissional.\n\n## Peça o número: O nome completo e o número do CRO devem aparecer no site, nas redes e no consultório. A Dra. Ana Beatriz Lemos Souza divulga o CRO-SP 177801.\n\n## Consulte no conselho: Os conselhos regionais mantêm consulta pública de inscritos. Digite o número e confira se o nome e a situação coincidem.\n\n## Desconfie se faltar: Profissional que não informa o registro ou que se recusa a confirmá-lo merece cautela. O número em si não mede qualidade, mas é o primeiro passo. A inscrição no conselho tem categorias, como a de cirurgião-dentista e a de profissionais auxiliares, e conferir qual delas se aplica ao profissional é parte da checagem. Também é possível verificar se há pendências éticas registradas, de acordo com as regras de cada conselho. Se o profissional afirma ter uma especialidade, o registro dela é separado do registro de cirurgião-dentista, e essa informação deve estar disponível de forma clara.",
       "title_seo": "Como conferir se um dentista tem registro no CRO?",
       "meta_description": "Número do CRO, nome completo e consulta pública no conselho confirmam a inscrição. Veja como conferir e o que pode indicar cautela.",
       "slug": "como-conferir-se-um-dentista-tem-registro-no-cro",
@@ -3296,8 +3296,8 @@
   },
   {
     "id": "FAQ-258",
-    "versao": 1,
-    "hash": "af5a52ef718488e0ea87becddbadd42c53c44cd73241ee2aff79131f284c4d82",
+    "versao": 2,
+    "hash": "c41f8f9caf23c3cb9c1cb5b14e9e9fce08dd78fab433b8da324267dab02ea698",
     "cluster": "confianca",
     "tratamento": null,
     "requer_revisao_clinica": false,
@@ -3305,12 +3305,12 @@
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "conteudo": {
       "pergunta": "Quem pode usar título de especialidade na odontologia?",
       "resposta_direta": "Em geral, quem tem a especialidade reconhecida e registrada no conselho profissional. Dúvida sobre o título de um profissional deve ser confirmada no próprio conselho.",
-      "resposta_completa": "Em geral, quem tem a especialidade reconhecida e registrada no conselho profissional. Dúvida sobre o título de um profissional deve ser confirmada no próprio conselho.\n\n## Regra geral: O conselho de odontologia regula quais títulos podem ser divulgados e exige registro da especialidade. Os detalhes dessa regra mudam e precisam de leitura jurídica.\n\n## O que observar: Cursos e aperfeiçoamentos não são especialidades. Desconfie se o título não vem com o registro.\n\n## No consultório: O site da Dra. Ana não usa título de especialidade e informa cirurgiã-dentista com CRO-SP 177801. Cursos e aperfeiçoamentos divulgados no site ainda dependem de comprovação documental. Esta resposta é geral e exige revisão jurídica. Existem diferentes tipos de formação complementar, como cursos livres, aperfeiçoamentos e especializações, com cargas horárias e exigências distintas. Só alguns desses percursos dão direito a anunciar uma especialidade, e a regra envolve reconhecimento pelo conselho. Por isso, ao ler um currículo ou anúncio, convém perguntar a natureza da formação e se ela está registrada, sem pressupor que todo curso equivale a título. Confirmar no conselho é a forma mais segura de saber. Quando o título aparece em material impresso ou em redes sociais, o nome da especialidade deve ser acompanhado do número do registro correspondente.",
+      "resposta_completa": "Em geral, quem tem a especialidade reconhecida e registrada no conselho profissional. Dúvida sobre o título de um profissional deve ser confirmada no próprio conselho.\n\n## Regra geral: O conselho de odontologia regula quais títulos podem ser divulgados e exige registro da especialidade. Os detalhes dessa regra mudam e precisam de leitura jurídica.\n\n## O que observar: Cursos e aperfeiçoamentos não são especialidades. Desconfie se o título não vem com o registro.\n\n## No consultório: O site da Dra. Ana não usa título de especialidade e informa cirurgiã-dentista com CRO-SP 177801. Esta resposta é geral. Existem diferentes tipos de formação complementar, como cursos livres, aperfeiçoamentos e especializações, com cargas horárias e exigências distintas. Só alguns desses percursos dão direito a anunciar uma especialidade, e a regra envolve reconhecimento pelo conselho. Por isso, ao ler um currículo ou anúncio, convém perguntar a natureza da formação e se ela está registrada, sem pressupor que todo curso equivale a título. Confirmar no conselho é a forma mais segura de saber. Quando o título aparece em material impresso ou em redes sociais, o nome da especialidade deve ser acompanhado do número do registro correspondente.",
       "title_seo": "Quem pode usar título de especialidade na odontologia?",
       "meta_description": "Só a especialidade registrada no conselho dá direito ao título. Veja a diferença entre curso, aperfeiçoamento e especialização e como conferir.",
       "slug": "quem-pode-usar-titulo-de-especialidade-na-odontologia",
@@ -3321,25 +3321,25 @@
   },
   {
     "id": "FAQ-259",
-    "versao": 1,
-    "hash": "8e4f4a021e7d8efe0945261f398a396f1a400d0d9bbda53ef93122dad8f4554e",
+    "versao": 2,
+    "hash": "69c08688031bb1f7c02c6c768796d72905b4617128b334a3e9a760baa807692d",
     "cluster": "confianca",
     "tratamento": null,
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "conteudo": {
       "pergunta": "Como identificar propaganda enganosa de dentista?",
       "resposta_direta": "Desconfie de promessas de resultado certo, de pressão para fechar rápido, de comparações exageradas e de falta de identificação do profissional. Dentista deve se identificar e explicar o que faz.",
-      "resposta_completa": "Desconfie de promessas de resultado certo, de pressão para fechar rápido, de comparações exageradas e de falta de identificação do profissional. Dentista deve se identificar e explicar o que faz.\n\n## Sinais de alerta: Resultados prometidos como certos, ofertas que pressionam para decidir logo e afirmações de ser superior aos demais profissionais.\n\n## Identificação: Nome completo, CRO e endereço devem estar claros. Fotos e textos que não mostram quem atende dificultam a confiança.\n\n## Sua proteção: Peça explicação do diagnóstico, das opções e dos riscos, e não decida na hora. O site da Dra. Ana evita promessa de resultado e diz que o orçamento sai depois do exame. A publicidade odontológica é regulada pelo conselho, e as regras precisam de revisão jurídica. Outros sinais incluem comparações com clínicas concorrentes, uso de imagens de procedimentos que sugerem resultado idêntico para todos e ofertas por tempo limitado que reduzem a reflexão. Também chama atenção quando o anúncio não menciona nome nem registro do responsável. O código de ética da profissão estabelece limites para a publicidade, e é por isso que um consultório sério costuma se comunicar de forma sóbria, explicando e não prometendo.",
+      "resposta_completa": "Desconfie de promessas de resultado certo, de pressão para fechar rápido, de comparações exageradas e de falta de identificação do profissional. Dentista deve se identificar e explicar o que faz.\n\n## Sinais de alerta: Resultados prometidos como certos, ofertas que pressionam para decidir logo e afirmações de ser superior aos demais profissionais.\n\n## Identificação: Nome completo, CRO e endereço devem estar claros. Fotos e textos que não mostram quem atende dificultam a confiança.\n\n## Sua proteção: Peça explicação do diagnóstico, das opções e dos riscos, e não decida na hora. O site da Dra. Ana evita promessa de resultado e diz que o orçamento sai depois do exame. A publicidade odontológica é regulada pelo conselho. Outros sinais incluem comparações com clínicas concorrentes, uso de imagens de procedimentos que sugerem resultado idêntico para todos e ofertas por tempo limitado que reduzem a reflexão. Também chama atenção quando o anúncio não menciona nome nem registro do responsável. O código de ética da profissão estabelece limites para a publicidade, e é por isso que um consultório sério costuma se comunicar de forma sóbria, explicando e não prometendo.",
       "title_seo": "Como identificar propaganda enganosa de dentista?",
       "meta_description": "Resultados prometidos como certos, pressão para decidir e falta de identificação são sinais de alerta. Veja como proteger-se e o que observar.",
       "slug": "como-identificar-propaganda-enganosa-de-dentista",
@@ -3350,25 +3350,25 @@
   },
   {
     "id": "FAQ-260",
-    "versao": 2,
-    "hash": "29cbe3207e04eda31faab37e0ede300f8fd0a27a809c2d502a04743ecb15d3f4",
+    "versao": 3,
+    "hash": "9843fbbefad83781e621bb5d5e3cd6a192cb63e2414e0fd8506131800820ed99",
     "cluster": "confianca",
     "tratamento": null,
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-13"
+      "data": "2026-12-14"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-13"
+      "data": "2026-12-14"
     },
     "conteudo": {
       "pergunta": "O dentista precisa explicar os riscos do tratamento?",
       "resposta_direta": "Sim. O paciente deve entender o diagnóstico, as opções, os riscos e as alternativas antes de decidir. Pergunte sempre e peça que seja explicado em linguagem simples.",
-      "resposta_completa": "Sim. O paciente deve entender o diagnóstico, as opções, os riscos e as alternativas antes de decidir. Pergunte sempre e peça que seja explicado em linguagem simples.\n\n## O que deve ser dito: O que será feito, por que, quais são os riscos e o que muda se você não fizer.\n\n## Procedimentos maiores: Em cirurgias, o site da Dra. Ana diz que os riscos, como sangramento, infecção e dormência temporária, e as alternativas são explicados na avaliação.\n\n## Seu direito: Você pode perguntar, pedir tempo e buscar outra opinião. Se o dentista não responde ou tem pressa, desconfie. Como o consentimento é registrado depende do consultório, e esse ponto ainda deve ser confirmado. A informação adequada inclui o que acontece se o tratamento não for feito, para que você compare o risco de agir com o risco de esperar. Em muitos procedimentos, há possibilidade de complicações raras, e conhecê-las não significa que vão ocorrer, mas permite um consentimento real. O profissional deve usar linguagem compreensível, evitar termos que escondem o risco e dar espaço para dúvidas. Se algo permanecer obscuro, a decisão pode esperar.",
+      "resposta_completa": "Sim. O paciente deve entender o diagnóstico, as opções, os riscos e as alternativas antes de decidir. Pergunte sempre e peça que seja explicado em linguagem simples.\n\n## O que deve ser dito: O que será feito, por que, quais são os riscos e o que muda se você não fizer.\n\n## Procedimentos maiores: Em cirurgias, o site da Dra. Ana diz que os riscos, como sangramento, infecção e dormência temporária, e as alternativas são explicados na avaliação.\n\n## Seu direito: Você pode perguntar, pedir tempo e buscar outra opinião. Se o dentista não responde ou tem pressa, desconfie. Como o consentimento é registrado depende do consultório. A informação adequada inclui o que acontece se o tratamento não for feito, para que você compare o risco de agir com o risco de esperar. Em muitos procedimentos, há possibilidade de complicações raras, e conhecê-las não significa que vão ocorrer, mas permite um consentimento real. O profissional deve usar linguagem compreensível, evitar termos que escondem o risco e dar espaço para dúvidas. Se algo permanecer obscuro, a decisão pode esperar.",
       "title_seo": "O dentista precisa explicar os riscos do tratamento?",
       "meta_description": "Diagnóstico, riscos, alternativas e o que muda se nada for feito fazem parte da explicação devida. Veja o que esperar e como pedir esclarecimentos.",
       "slug": "o-dentista-precisa-explicar-os-riscos-do-tratamento",
@@ -3379,25 +3379,25 @@
   },
   {
     "id": "FAQ-261",
-    "versao": 1,
-    "hash": "5a49e6550df4ad0aff862b9dfc3022d6ab97e170539122ba80058f4c006df124",
+    "versao": 2,
+    "hash": "b5e510b58c038ee7cc5930da6fd42f10084ef349344fc08f33e08fca74c2c809",
     "cluster": "confianca",
     "tratamento": null,
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "conteudo": {
       "pergunta": "O que é o termo de consentimento em odontologia?",
       "resposta_direta": "É um documento em que o paciente registra que recebeu as informações sobre o tratamento, os riscos e as alternativas e concorda em seguir. Não substitui a conversa nem retira direitos.",
-      "resposta_completa": "É um documento em que o paciente registra que recebeu as informações sobre o tratamento, os riscos e as alternativas e concorda em seguir. Não substitui a conversa nem retira direitos.\n\n## Para que serve: Registrar que você foi informado e decidiu. Também ajuda o profissional a organizar a explicação.\n\n## O que ler antes de assinar: O procedimento, os riscos, as alternativas e as etapas. Pergunte tudo o que não entender.\n\n## No consultório: O site da Dra. Ana não informa se usa termo de consentimento, nem seu formato. Essa prática precisa ser confirmada. Em todo caso, nada deve ser feito sem a sua autorização. Esta resposta é geral e pode precisar de revisão jurídica. O termo costuma descrever o procedimento, os benefícios esperados, os riscos mais relevantes, as alternativas e as responsabilidades do paciente, como seguir as orientações e comparecer aos retornos. Ele não é uma renúncia de direitos: o profissional continua responsável pelo seu trabalho. Se houver cláusulas que você não entende, peça explicação antes de assinar, e guarde a sua cópia, porque ela será útil em consultas futuras. Termos genéricos demais, que não descrevem o procedimento em questão, merecem questionamento: o documento deve se referir ao que será realmente feito com você.",
+      "resposta_completa": "É um documento em que o paciente registra que recebeu as informações sobre o tratamento, os riscos e as alternativas e concorda em seguir. Não substitui a conversa nem retira direitos.\n\n## Para que serve: Registrar que você foi informado e decidiu. Também ajuda o profissional a organizar a explicação.\n\n## O que ler antes de assinar: O procedimento, os riscos, as alternativas e as etapas. Pergunte tudo o que não entender.\n\n## No consultório: O site da Dra. Ana não informa se usa termo de consentimento, nem seu formato. Pergunte ao consultório como o consentimento é registrado. Em todo caso, nada deve ser feito sem a sua autorização. Esta resposta é geral. O termo costuma descrever o procedimento, os benefícios esperados, os riscos mais relevantes, as alternativas e as responsabilidades do paciente, como seguir as orientações e comparecer aos retornos. Ele não é uma renúncia de direitos: o profissional continua responsável pelo seu trabalho. Se houver cláusulas que você não entende, peça explicação antes de assinar, e guarde a sua cópia, porque ela será útil em consultas futuras. Termos genéricos demais, que não descrevem o procedimento em questão, merecem questionamento: o documento deve se referir ao que será realmente feito com você.",
       "title_seo": "O que é o termo de consentimento em odontologia?",
       "meta_description": "O termo registra que você foi informado e concordou. Veja o que costuma constar, o que ler antes de assinar e por que guardar uma cópia.",
       "slug": "o-que-e-o-termo-de-consentimento-em-odontologia",
@@ -3549,25 +3549,25 @@
   },
   {
     "id": "FAQ-277",
-    "versao": 1,
-    "hash": "764a241f9100299865363164a09cd064a977ee286b93594d733177a4a0077899",
+    "versao": 2,
+    "hash": "6038c72d8111ae1810c21f517f8448927a47fb9d644333f2e1d8a962656e9316",
     "cluster": "particular_pagamento",
     "tratamento": null,
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "conteudo": {
       "pergunta": "Posso pedir o orçamento por escrito e levar para casa?",
       "resposta_direta": "Pode. O site da Dra. Ana diz que você recebe o plano, leva para casa se quiser, pensa com calma e decide no seu tempo, sem pressão para fechar na hora.",
-      "resposta_completa": "Pode. O site da Dra. Ana diz que você recebe o plano, leva para casa se quiser, pensa com calma e decide no seu tempo, sem pressão para fechar na hora.\n\n## Por que levar: Decidir com calma e, se quiser, pedir outra opinião.\n\n## O que pedir: O que está incluído, as etapas e os retornos previstos.\n\n## Formato: O site não informa se o orçamento é entregue impresso ou digital, e isso precisa ser confirmado. Peça sempre em um formato que você possa guardar. O valor de qualquer tratamento só é informado depois da avaliação. As condições de pagamento são informadas no atendimento, pelo WhatsApp. Peça o documento no mesmo dia, enquanto a explicação está fresca, e confira se os nomes dos procedimentos e dos dentes batem com o que foi dito. Em casos de dúvida sobre algum termo, anote e pergunte antes de decidir. Se for pedir outra opinião, o orçamento e os exames também ajudam o outro profissional a avaliar sem repetir tudo. Guardar tudo em uma pasta evita perdas e facilita acompanhar o tratamento. Se o orçamento mudar ao longo do tratamento, peça que a alteração seja registrada e explicada, para manter o histórico completo.",
+      "resposta_completa": "Pode. O site da Dra. Ana diz que você recebe o plano, leva para casa se quiser, pensa com calma e decide no seu tempo, sem pressão para fechar na hora.\n\n## Por que levar: Decidir com calma e, se quiser, pedir outra opinião.\n\n## O que pedir: O que está incluído, as etapas e os retornos previstos.\n\n## Formato: O site não informa se o orçamento é entregue impresso ou digital. Peça sempre em um formato que você possa guardar. O valor de qualquer tratamento só é informado depois da avaliação. As condições de pagamento são informadas no atendimento, pelo WhatsApp. Peça o documento no mesmo dia, enquanto a explicação está fresca, e confira se os nomes dos procedimentos e dos dentes batem com o que foi dito. Em casos de dúvida sobre algum termo, anote e pergunte antes de decidir. Se for pedir outra opinião, o orçamento e os exames também ajudam o outro profissional a avaliar sem repetir tudo. Guardar tudo em uma pasta evita perdas e facilita acompanhar o tratamento. Se o orçamento mudar ao longo do tratamento, peça que a alteração seja registrada e explicada, para manter o histórico completo.",
       "title_seo": "Posso pedir o orçamento por escrito e levar para casa?",
       "meta_description": "Você recebe o plano, leva para casa e decide no seu tempo. Veja o que pedir por escrito, como conferir e como usar o documento para outra opinião.",
       "slug": "posso-pedir-o-orcamento-por-escrito-e-levar-para-casa",
@@ -3752,25 +3752,25 @@
   },
   {
     "id": "FAQ-303",
-    "versao": 2,
-    "hash": "83799881349abb3fc3f438bbe9d34262010f80373cad973cec1a3d8c5be09cc2",
+    "versao": 3,
+    "hash": "fd430d68dd9206870134b32dbea3016d059015c3cef4f36fdf7bc4e966f50ab4",
     "cluster": "habitos",
     "tratamento": "prevencao",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-13"
+      "data": "2026-12-14"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-13"
+      "data": "2026-12-14"
     },
     "conteudo": {
       "pergunta": "Enxaguante bucal substitui a escovação?",
       "resposta_direta": "Não. Enxaguantes podem complementar, mas não removem a placa como a escova e o fio dental. Use apenas se indicado e como complemento.",
-      "resposta_completa": "Não. Enxaguantes podem complementar, mas não removem a placa como a escova e o fio dental. Use apenas se indicado e como complemento.\n\n## O que o enxaguante faz: Pode refrescar o hálito e, dependendo do produto, ter efeito sobre bactérias. Não faz o trabalho mecânico de remover a placa.\n\n## Cuidados: Alguns produtos têm indicação específica e tempo de uso limitado, e podem manchar ou causar sensibilidade. Use conforme a orientação do dentista.\n\n## Prioridade: Escovação, fio dental e consultas regulares, como orienta o Ministério da Saúde. Esta resposta é geral e não indica produtos. Fonte clínica específica ainda a definir na revisão. O enxaguante pode ser útil em situações específicas, como após cirurgias, em quem tem dificuldade de higiene ou em fases de inflamação, mas sempre por indicação do dentista e por tempo limitado. Alguns produtos contêm álcool, que pode ressecar a boca, e outros têm substâncias que mancham os dentes com o uso prolongado. Para o dia a dia, a combinação de escova, creme com flúor e fio dental continua sendo a base, e o enxaguante entra como complemento. Para quem tem dificuldade de usar fio dental, o enxaguante não resolve a questão, e o dentista pode sugerir acessórios mais fáceis. Substituir a escovação por bochechos deixa a placa sobre os dentes e favorece cáries e inflamação.",
+      "resposta_completa": "Não. Enxaguantes podem complementar, mas não removem a placa como a escova e o fio dental. Use apenas se indicado e como complemento.\n\n## O que o enxaguante faz: Pode refrescar o hálito e, dependendo do produto, ter efeito sobre bactérias. Não faz o trabalho mecânico de remover a placa.\n\n## Cuidados: Alguns produtos têm indicação específica e tempo de uso limitado, e podem manchar ou causar sensibilidade. Use conforme a orientação do dentista.\n\n## Prioridade: Escovação, fio dental e consultas regulares, como orienta o Ministério da Saúde. Esta resposta é geral e não indica produtos. O enxaguante pode ser útil em situações específicas, como após cirurgias, em quem tem dificuldade de higiene ou em fases de inflamação, mas sempre por indicação do dentista e por tempo limitado. Alguns produtos contêm álcool, que pode ressecar a boca, e outros têm substâncias que mancham os dentes com o uso prolongado. Para o dia a dia, a combinação de escova, creme com flúor e fio dental continua sendo a base, e o enxaguante entra como complemento. Para quem tem dificuldade de usar fio dental, o enxaguante não resolve a questão, e o dentista pode sugerir acessórios mais fáceis. Substituir a escovação por bochechos deixa a placa sobre os dentes e favorece cáries e inflamação.",
       "title_seo": "Enxaguante bucal substitui a escovação? | Dra. Ana Beatriz",
       "meta_description": "O enxaguante complementa, mas não remove a placa como a escova e o fio dental. Veja quando ele é indicado e os cuidados com o uso prolongado.",
       "slug": "enxaguante-bucal-substitui-a-escovacao",
@@ -3781,25 +3781,25 @@
   },
   {
     "id": "FAQ-304",
-    "versao": 1,
-    "hash": "915f4c537cccd03bdccc9e0157afb8e3925aed09e95f474d46dec5f523ac5bb9",
+    "versao": 2,
+    "hash": "ff21db31855020e9e6e78f020680fd63c23e1ceb6928a48d31a8bf374231b9e9",
     "cluster": "habitos",
     "tratamento": "prevencao",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "conteudo": {
       "pergunta": "Quais alimentos e bebidas favorecem a cárie?",
       "resposta_direta": "Alimentos e bebidas açucarados, principalmente quando consumidos com frequência ao longo do dia, favorecem a cárie. A frequência pesa mais do que a quantidade em uma única vez.",
-      "resposta_completa": "Alimentos e bebidas açucarados, principalmente quando consumidos com frequência ao longo do dia, favorecem a cárie. A frequência pesa mais do que a quantidade em uma única vez.\n\n## Como funciona: As bactérias da placa usam o açúcar e produzem ácidos. Cada exposição mantém a boca ácida por um tempo.\n\n## O que fazer: Reduzir o açúcar e evitar beliscar o dia todo. O Ministério da Saúde recomenda evitar o consumo frequente de alimentos com alto teor de açúcar.\n\n## Bebidas ácidas: Refrigerantes e sucos industrializados também podem desgastar o esmalte. Beber água ajuda a enxaguar a boca. Cada caso é diferente, e o dentista pode orientar a sua dieta pelo risco de cárie. Fonte sobre o efeito de bebidas ácidas ainda a definir na revisão. Alimentos pegajosos, como balas de goma e biscoitos recheados, são especialmente problemáticos porque ficam grudados nos dentes e prolongam o contato com o açúcar. Já queijos, vegetais crocantes e água ajudam a estimular a saliva, que neutraliza ácidos. Consumir doces ao final de uma refeição, e não isolados ao longo do dia, reduz o número de ataques ácidos. Pequenas mudanças de rotina costumam ter efeito maior do que proibições totais.",
+      "resposta_completa": "Alimentos e bebidas açucarados, principalmente quando consumidos com frequência ao longo do dia, favorecem a cárie. A frequência pesa mais do que a quantidade em uma única vez.\n\n## Como funciona: As bactérias da placa usam o açúcar e produzem ácidos. Cada exposição mantém a boca ácida por um tempo.\n\n## O que fazer: Reduzir o açúcar e evitar beliscar o dia todo. O Ministério da Saúde recomenda evitar o consumo frequente de alimentos com alto teor de açúcar.\n\n## Bebidas ácidas: Refrigerantes e sucos industrializados também podem desgastar o esmalte. Beber água ajuda a enxaguar a boca. Cada caso é diferente, e o dentista pode orientar a sua dieta pelo risco de cárie. Alimentos pegajosos, como balas de goma e biscoitos recheados, são especialmente problemáticos porque ficam grudados nos dentes e prolongam o contato com o açúcar. Já queijos, vegetais crocantes e água ajudam a estimular a saliva, que neutraliza ácidos. Consumir doces ao final de uma refeição, e não isolados ao longo do dia, reduz o número de ataques ácidos. Pequenas mudanças de rotina costumam ter efeito maior do que proibições totais.",
       "title_seo": "Quais alimentos e bebidas favorecem a cárie?",
       "meta_description": "A frequência do açúcar pesa mais do que a quantidade, e bebidas ácidas também agridem o esmalte. Veja o que evitar e o que ajuda a proteger os dentes.",
       "slug": "quais-alimentos-e-bebidas-favorecem-a-carie",
@@ -3897,25 +3897,25 @@
   },
   {
     "id": "FAQ-308",
-    "versao": 1,
-    "hash": "b9108c9819e75128e0c6f869984d4210f60cbb5c798ce8f16ac245d939f3094a",
+    "versao": 2,
+    "hash": "0d9d9cb06545f9dbddc721b481d9759bac50364578f79ffae9ee9261b703a220",
     "cluster": "habitos",
     "tratamento": "prevencao",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "conteudo": {
       "pergunta": "Escovar os dentes logo depois de comer faz mal?",
       "resposta_direta": "O Ministério da Saúde orienta escovar após cada refeição. Algumas pessoas esperam um pouco depois de alimentos muito ácidos, mas isso deve ser orientado pelo dentista do seu caso.",
-      "resposta_completa": "O Ministério da Saúde orienta escovar após cada refeição. Algumas pessoas esperam um pouco depois de alimentos muito ácidos, mas isso deve ser orientado pelo dentista do seu caso.\n\n## A orientação geral: A higiene após as refeições faz parte do cuidado diário recomendado.\n\n## Alimentos ácidos: Depois de bebidas ou alimentos muito ácidos, o esmalte pode ficar mais frágil por um tempo, e alguns profissionais sugerem esperar antes de escovar. Não há um tempo único nesta resposta.\n\n## O que fazer: Se tiver dúvida, pergunte ao seu dentista, que conhece o seu esmalte, o seu consumo e a sua sensibilidade. Em qualquer caso, escovar é melhor do que não escovar. A fonte clínica sobre alimentos ácidos ainda será definida na revisão. Quando não for possível escovar logo depois de comer, enxaguar a boca com água já retira parte dos resíduos e ajuda a neutralizar a acidez. Mascar um chiclete sem açúcar estimula a saliva e pode ser um recurso provisório. O que mais conta é a regularidade: uma escovação bem feita ao fim do dia vale mais do que várias feitas às pressas. Cada pessoa encontra a rotina que consegue manter, e isso é parte do cuidado.",
+      "resposta_completa": "O Ministério da Saúde orienta escovar após cada refeição. Algumas pessoas esperam um pouco depois de alimentos muito ácidos, mas isso deve ser orientado pelo dentista do seu caso.\n\n## A orientação geral: A higiene após as refeições faz parte do cuidado diário recomendado.\n\n## Alimentos ácidos: Depois de bebidas ou alimentos muito ácidos, o esmalte pode ficar mais frágil por um tempo, e alguns profissionais sugerem esperar antes de escovar. Não há um tempo único nesta resposta.\n\n## O que fazer: Se tiver dúvida, pergunte ao seu dentista, que conhece o seu esmalte, o seu consumo e a sua sensibilidade. Em qualquer caso, escovar é melhor do que não escovar. Quando não for possível escovar logo depois de comer, enxaguar a boca com água já retira parte dos resíduos e ajuda a neutralizar a acidez. Mascar um chiclete sem açúcar estimula a saliva e pode ser um recurso provisório. O que mais conta é a regularidade: uma escovação bem feita ao fim do dia vale mais do que várias feitas às pressas. Cada pessoa encontra a rotina que consegue manter, e isso é parte do cuidado.",
       "title_seo": "Escovar os dentes logo depois de comer faz mal?",
       "meta_description": "A orientação geral é escovar após as refeições. Veja o que fazer depois de alimentos ácidos, quando não dá para escovar e por que a regularidade importa.",
       "slug": "escovar-os-dentes-logo-depois-de-comer-faz-mal",

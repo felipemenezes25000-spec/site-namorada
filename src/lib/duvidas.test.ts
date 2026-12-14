@@ -122,18 +122,20 @@ describe("fontes das dúvidas (aprovadas em 13/12/2026)", () => {
     const comFonte = lista.filter((d) => /https:\/\//.test(d.conteudo.fontes));
     expect(comFonte.length).toBe(34 + 63);
     // 63 com fontes aprovadas + FAQ-196 sem a menção a implante (FAQ-274 está nas 63 e foi a v3),
-    // menos FAQ-225 e FAQ-311, corrigidas de novo em 14/12.
+    // menos as corrigidas de novo em 14/12.
     const aplicadas = lista.filter(
       (d) => d.versao >= 2 && d.revisao_editorial.data === "2026-12-13",
     );
-    expect(aplicadas).toHaveLength(61);
+    expect(aplicadas).toHaveLength(57);
     for (const d of aplicadas) {
       expect(d.conteudo.fontes).not.toContain("Externa: fonte a definir na revisão");
     }
-    // 14/12: fatos confirmados pela Dra. Ana e anotações internas retiradas
-    expect(lista.filter((d) => d.revisao_editorial.data === "2026-12-14")).toHaveLength(11);
+    // 14/12: fatos confirmados pela Dra. Ana e notas de revisão retiradas
+    expect(lista.filter((d) => d.revisao_editorial.data === "2026-12-14")).toHaveLength(25);
     const publicado = JSON.stringify(lista.map((d) => d.conteudo.resposta_completa));
-    expect(publicado).not.toMatch(/em validação|política a confirmar|ainda a confirmar/);
+    expect(publicado).not.toMatch(
+      /em validação|a confirmar\.|na revisão|revisão jurídica|comprovação documental|esta resposta será/i,
+    );
     // a norma revogada (Portaria SVS/MS 453/1998) não é citada
     expect(lista.some((d) => /Portaria-SVS-MS|portaria-453/i.test(d.conteudo.fontes))).toBe(false);
   });

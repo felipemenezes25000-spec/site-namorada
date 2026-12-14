@@ -397,19 +397,19 @@
   },
   {
     "id": "FAQ-100",
-    "hash": "33f18b09b6f88d1961602874f1a9a554c5e0b85f87156d222dd659d8d1fabf71",
+    "hash": "898235f6eab43b35b3a4dbc57fcac5155636ccb686cd61303c1f5101bb098ba2",
     "cluster": "tratamento",
     "requer_revisao_clinica": false,
     "revisao_clinica": null,
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "conteudo": {
       "pergunta": "Para que o dentista tira fotos dos meus dentes?",
       "resposta_direta": "Fotografias ajudam a registrar o estado da boca e a mostrar a você o que foi encontrado. O site da Dra. Ana menciona registro fotográfico quando indicado.",
-      "resposta_completa": "Fotografias ajudam a registrar o estado da boca e a mostrar a você o que foi encontrado. O site da Dra. Ana menciona registro fotográfico quando indicado.\n\nA prática ainda será confirmada pela Dra. Ana, e o uso de imagens de pacientes exige consentimento e cuidado com dados pessoais. Você pode perguntar para que a foto será usada e pedir que ela não seja guardada ou compartilhada, se preferir.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
+      "resposta_completa": "Fotografias ajudam a registrar o estado da boca e a mostrar a você o que foi encontrado. O site da Dra. Ana menciona registro fotográfico quando indicado.\n\nO uso de imagens de pacientes exige consentimento e cuidado com dados pessoais. Você pode perguntar para que a foto será usada e pedir que ela não seja guardada ou compartilhada, se preferir.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
       "title_seo": "",
       "meta_description": "",
       "slug": "",
@@ -902,19 +902,19 @@
   },
   {
     "id": "FAQ-207",
-    "hash": "bf4de85b51073f5dbebb4d1771b1b098d28d8c57985c43b1812c28eb70214e6c",
+    "hash": "67ee4722c0f60539d79cedc3670aac9db78c2bd79c5743bad730257736b5c620",
     "cluster": "primeira_consulta",
     "requer_revisao_clinica": false,
     "revisao_clinica": null,
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "conteudo": {
       "pergunta": "Preciso levar documento com foto na primeira consulta?",
       "resposta_direta": "O site pede um documento na primeira consulta, sem especificar o tipo. Confirme pelo WhatsApp ao agendar.",
-      "resposta_completa": "O site pede um documento na primeira consulta, sem especificar o tipo. Confirme pelo WhatsApp ao agendar.\n\nLeve também radiografias ou exames recentes, se tiver. A necessidade do documento ainda será confirmada pela Dra. Ana. Se tiver dúvida sobre qual documento levar, pergunte ao agendar, para evitar contratempos no dia. Se você mora com dificuldades de documentação, avise ao agendar, para o consultório orientar.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
+      "resposta_completa": "O site pede um documento na primeira consulta, sem especificar o tipo. Confirme pelo WhatsApp ao agendar.\n\nLeve também radiografias ou exames recentes, se tiver. Se tiver dúvida sobre qual documento levar, pergunte ao agendar, para evitar contratempos no dia. Se você mora com dificuldades de documentação, avise ao agendar, para o consultório orientar.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
       "title_seo": "",
       "meta_description": "",
       "slug": "",
@@ -948,19 +948,19 @@
   },
   {
     "id": "FAQ-209",
-    "hash": "669a4531c40beba6b4c8789efd0c7bc98d0d802fc318080c41c547b41a9d6335",
+    "hash": "c2f71a3d8de964fc624d339cd402b6f22be32a219c16147a209520d20d1510ed",
     "cluster": "primeira_consulta",
     "requer_revisao_clinica": false,
     "revisao_clinica": null,
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "conteudo": {
       "pergunta": "O plano de tratamento é entregue por escrito?",
       "resposta_direta": "O site fala em plano de tratamento e orçamento apresentados depois da avaliação, mas não diz se há documento escrito. Pergunte na consulta.",
-      "resposta_completa": "O site fala em plano de tratamento e orçamento apresentados depois da avaliação, mas não diz se há documento escrito. Pergunte na consulta.\n\nPeça o plano por escrito se quiser levar para casa ou mostrar a outro profissional. Como o consultório faz isso precisa ser confirmado pela Dra. Ana. Se o consultório entregar o plano impresso ou digital, guarde bem. Se não entregar, anote as etapas e peça que o dentista confirme o que você registrou.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
+      "resposta_completa": "O site fala em plano de tratamento e orçamento apresentados depois da avaliação, mas não diz se há documento escrito. Pergunte na consulta.\n\nPeça o plano por escrito se quiser levar para casa ou mostrar a outro profissional. Pergunte como o consultório faz isso. Se o consultório entregar o plano impresso ou digital, guarde bem. Se não entregar, anote as etapas e peça que o dentista confirme o que você registrou.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
       "title_seo": "",
       "meta_description": "",
       "slug": "",
@@ -998,7 +998,7 @@
   },
   {
     "id": "FAQ-211",
-    "hash": "b519dc403fa2edfa4fe348ebff43b2a15890251d0ff06eda4ab5db9d00ad187b",
+    "hash": "fea85b5cfc992f4b6e61c18c7382ba0be8ec2a20d51d2189b4b0aa946889a90b",
     "cluster": "primeira_consulta",
     "requer_revisao_clinica": false,
     "revisao_clinica": null,
@@ -1010,7 +1010,7 @@
     "conteudo": {
       "pergunta": "O que acontece se eu me atrasar para a consulta?",
       "resposta_direta": "O site não traz regras sobre atrasos. Avise pelo WhatsApp assim que souber, para o consultório decidir como proceder.",
-      "resposta_completa": "O site não traz regras sobre atrasos. Avise pelo WhatsApp assim que souber, para o consultório decidir como proceder.\n\nComo a consulta pode levar de 30 a 45 minutos, em média, um atraso grande pode exigir remarcar. A política precisa ser confirmada pela Dra. Ana. Se chegar atrasado, o tempo da consulta pode ser reduzido para respeitar o próximo horário. Se isso acontecer com frequência, converse com o consultório sobre horários melhores.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
+      "resposta_completa": "O site não traz regras sobre atrasos. Avise pelo WhatsApp assim que souber, para o consultório decidir como proceder.\n\nComo a consulta pode levar de 30 a 45 minutos, em média, um atraso grande pode exigir remarcar. Pergunte ao consultório como funciona em caso de atraso. Se chegar atrasado, o tempo da consulta pode ser reduzido para respeitar o próximo horário. Se isso acontecer com frequência, converse com o consultório sobre horários melhores.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
       "title_seo": "",
       "meta_description": "",
       "slug": "",
@@ -1167,23 +1167,23 @@
   },
   {
     "id": "FAQ-233",
-    "hash": "1ad6923a656fddbf6f8f9efcc8f4e7b8b74f81287df7e2d602f17bb189df25ce",
+    "hash": "6c6117af18ff8e52caf0094aa408ea418595a39e7eb567e32a536311ecbd612c",
     "cluster": "medo",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "conteudo": {
       "pergunta": "O consultório oferece sedação para quem tem muito medo?",
       "resposta_direta": "O site não informa que o consultório ofereça sedação. Se isso é importante para você, pergunte pelo WhatsApp antes de agendar.",
-      "resposta_completa": "O site não informa que o consultório ofereça sedação. Se isso é importante para você, pergunte pelo WhatsApp antes de agendar.\n\nA Dra. Ana precisa confirmar se oferece sedação, e esta resposta será atualizada. O que o site descreve é anestesia local, pausas combinadas e acolhimento. Se a sedação for importante para você, procure um profissional que a ofereça e que tenha habilitação para isso, e pergunte como funciona. Para quem tem medo intenso, outras estratégias, como pausas e conversa, também ajudam.",
+      "resposta_completa": "O site não informa que o consultório ofereça sedação. Se isso é importante para você, pergunte pelo WhatsApp antes de agendar.\n\nO que o site descreve é anestesia local, pausas combinadas e acolhimento. Se a sedação for importante para você, procure um profissional que a ofereça e que tenha habilitação para isso, e pergunte como funciona. Para quem tem medo intenso, outras estratégias, como pausas e conversa, também ajudam.",
       "title_seo": "",
       "meta_description": "",
       "slug": "",
@@ -1683,23 +1683,23 @@
   },
   {
     "id": "FAQ-281",
-    "hash": "1a83c48ef779922099f62e646e35ff3c5c69bce45490e3ad9d1ea19943a7de23",
+    "hash": "40799fa8be2f3f9b8f30d4fea176c1d338cdedb3785e259a1d72217b343516a0",
     "cluster": "particular_pagamento",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "conteudo": {
       "pergunta": "Quais são as formas de pagamento do consultório?",
       "resposta_direta": "As formas de pagamento são informadas no atendimento, pelo WhatsApp. O site não as divulga.",
-      "resposta_completa": "As formas de pagamento são informadas no atendimento, pelo WhatsApp. O site não as divulga.\n\nPergunte ao agendar. A forma como o site apresenta esse assunto ainda depende de revisão jurídica. Se você tem preferência por alguma condição, pergunte ao agendar. Essa informação é dada diretamente no atendimento pelo WhatsApp, e não no site. Pergunte o que precisar ao agendar.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
+      "resposta_completa": "As formas de pagamento são informadas no atendimento, pelo WhatsApp. O site não as divulga.\n\nPergunte ao agendar. Se você tem preferência por alguma condição, pergunte ao agendar. Essa informação é dada diretamente no atendimento pelo WhatsApp, e não no site. Pergunte o que precisar ao agendar.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
       "title_seo": "",
       "meta_description": "",
       "slug": "",
@@ -1710,23 +1710,23 @@
   },
   {
     "id": "FAQ-282",
-    "hash": "8a4c372504236fdc72ecd775445eb2774411d7691e2fc23d0e4fde9ad0a62038",
+    "hash": "b86114916b0dbe567b048c86c6ced2eede4af1876bfcb06c66e7da9eb7e8fabd",
     "cluster": "particular_pagamento",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "conteudo": {
       "pergunta": "O retorno depois da avaliação é cobrado?",
-      "resposta_direta": "O site diz que os retornos de acompanhamento fazem parte do plano de tratamento, e a Dra. Ana explica quais retornos estão previstos depois da avaliação. Como isso é cobrado deve ser confirmado.",
-      "resposta_completa": "O site diz que os retornos de acompanhamento fazem parte do plano de tratamento, e a Dra. Ana explica quais retornos estão previstos depois da avaliação. Como isso é cobrado deve ser confirmado.\n\nPergunte, ao receber o plano, o que está incluído e o que é cobrado à parte. Essa redação precisa de revisão jurídica. Peça a resposta por escrito.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
+      "resposta_direta": "O site diz que os retornos de acompanhamento fazem parte do plano de tratamento, e a Dra. Ana explica quais retornos estão previstos depois da avaliação. Pergunte como isso é cobrado.",
+      "resposta_completa": "O site diz que os retornos de acompanhamento fazem parte do plano de tratamento, e a Dra. Ana explica quais retornos estão previstos depois da avaliação. Pergunte como isso é cobrado.\n\nPergunte, ao receber o plano, o que está incluído e o que é cobrado à parte. Peça a resposta por escrito.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
       "title_seo": "",
       "meta_description": "",
       "slug": "",
@@ -1791,23 +1791,23 @@
   },
   {
     "id": "FAQ-285",
-    "hash": "39bf70e1ec998fee661e5adf6712c5c24814a31b21ae2950961e357f78a1f690",
+    "hash": "e862c71f31b6defa65b53d92f8a97583f79b4851278e5a1f84d463207a1ef490",
     "cluster": "particular_pagamento",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "revisao_editorial": {
       "nome": "Dra. Ana Beatriz Lemos Souza",
       "registro": "CRO-SP 177801",
-      "data": "2026-12-12"
+      "data": "2026-12-14"
     },
     "conteudo": {
       "pergunta": "Há cobrança se eu desistir do tratamento depois do orçamento?",
-      "resposta_direta": "O site não informa. O que ele diz é que não há pressão para fechar na hora e que você decide no seu tempo. A política de cobrança deve ser confirmada com o consultório.",
-      "resposta_completa": "O site não informa. O que ele diz é que não há pressão para fechar na hora e que você decide no seu tempo. A política de cobrança deve ser confirmada com o consultório.\n\nO valor da consulta de avaliação é informado ao agendar. Pergunte antes de iniciar qualquer etapa o que está incluído. Peça essa informação antes de iniciar etapas do tratamento. Depois, guarde a resposta por escrito, para evitar mal-entendidos.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
+      "resposta_direta": "O site não informa. O que ele diz é que não há pressão para fechar na hora e que você decide no seu tempo. Pergunte ao consultório sobre a política de cobrança.",
+      "resposta_completa": "O site não informa. O que ele diz é que não há pressão para fechar na hora e que você decide no seu tempo. Pergunte ao consultório sobre a política de cobrança.\n\nO valor da consulta de avaliação é informado ao agendar. Pergunte antes de iniciar qualquer etapa o que está incluído. Peça essa informação antes de iniciar etapas do tratamento. Depois, guarde a resposta por escrito, para evitar mal-entendidos.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
       "title_seo": "",
       "meta_description": "",
       "slug": "",
