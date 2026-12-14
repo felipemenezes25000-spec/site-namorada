@@ -6,7 +6,14 @@ import { midiaDoGuia } from "@/components/experience/guias";
 import { JsonLd } from "@/components/seo/json-ld";
 import { siteConfig } from "@/lib/site-config";
 import { absoluteUrl, breadcrumbSchema, buildMetadata, medicalWebPageSchema } from "@/lib/seo";
-import { DUVIDAS_PATH, duvidaRevisadaEm, duvidas, fontesPublicas, getDuvida } from "@/lib/duvidas";
+import {
+  DUVIDAS_PATH,
+  duvidaIndexavel,
+  duvidaRevisadaEm,
+  duvidas,
+  fontesPublicas,
+  getDuvida,
+} from "@/lib/duvidas";
 
 // O índice e as páginas são construídos exclusivamente a partir da central editorial.
 // Sem aprovações nem o índice fica disponível.
@@ -39,6 +46,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const images = figura ? [figura] : undefined;
   return {
     ...meta,
+    // Fora do índice, mas com os links seguidos: a página continua aberta ao paciente.
+    ...(!duvidaIndexavel(d) && { robots: { index: false, follow: true } }),
     openGraph: {
       ...meta.openGraph,
       type: "article",

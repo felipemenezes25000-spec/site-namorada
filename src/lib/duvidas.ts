@@ -114,6 +114,26 @@ export function validateDuvidas(raw: unknown): DuvidaPublicada[] {
 
 export const duvidas: readonly DuvidaPublicada[] = validateDuvidas(publicadas);
 
+/**
+ * As dúvidas que o Google pode indexar. As demais continuam no ar e nos links do site, mas saem com
+ * `noindex` e fora do sitemap: são respostas curtas publicadas de uma vez, a juntar às páginas de
+ * tratamento (plano de 14/12/2026). Dúvida nova nasce fora do índice até entrar nesta lista.
+ */
+const DUVIDAS_INDEXAVEIS: ReadonlySet<string> = new Set([
+  "FAQ-118", // por que a gengiva sangra
+  "FAQ-217", // como perder o medo de dentista
+  "FAQ-242", // dor de dente à noite
+  "FAQ-244", // dente que saiu inteiro
+  "FAQ-249", // sangramento na gengiva que não para
+  "FAQ-257", // como conferir o registro no CRO
+  "FAQ-305", // sensibilidade nos dentes
+  "FAQ-306", // mau hálito
+]);
+
+export function duvidaIndexavel(d: DuvidaPublicada): boolean {
+  return DUVIDAS_INDEXAVEIS.has(d.id);
+}
+
 export function getDuvida(slug: string): DuvidaPublicada | undefined {
   return duvidas.find((d) => d.conteudo.slug === slug);
 }

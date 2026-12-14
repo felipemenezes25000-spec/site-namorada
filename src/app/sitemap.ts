@@ -3,7 +3,7 @@ import { absoluteUrl } from "@/lib/seo";
 import { PAGINA_ALCANCE } from "@/lib/site-config";
 import { treatmentSlugs } from "@/lib/treatments";
 import { CONTENT_UPDATED, PRIVACY_POLICY_VERSION, TERMS_VERSION } from "@/lib/content";
-import { DUVIDAS_PATH, duvidaRevisadaEm, duvidas } from "@/lib/duvidas";
+import { DUVIDAS_PATH, duvidaIndexavel, duvidaRevisadaEm, duvidas } from "@/lib/duvidas";
 
 /**
  * Sem `changeFrequency` e `priority`: o Google os ignora. O <loc> de cada página sai de
@@ -47,10 +47,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   // Dúvidas: só as aprovadas (src/content/duvidas-publicadas.json); sem nenhuma, nem o índice entra.
+  // As que saem com `noindex` (duvidaIndexavel) também ficam fora daqui.
   const duvidaRoutes: MetadataRoute.Sitemap = duvidas.length
     ? [
         { url: absoluteUrl(DUVIDAS_PATH) },
-        ...duvidas.map((d) => ({
+        ...duvidas.filter(duvidaIndexavel).map((d) => ({
           url: absoluteUrl(`${DUVIDAS_PATH}/${d.conteudo.slug}`),
           lastModified: new Date(duvidaRevisadaEm(d)),
         })),
