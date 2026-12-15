@@ -9,22 +9,23 @@
  * Falha (exit 1) quando encontra, em qualquer página:
  *   - "[" ou "]" no <title>, na description, no H1 ou em valores de texto do JSON-LD;
  *   - <title> com mais de 60 caracteres ou description com mais de 155;
- *   - mais de um <h1>;
+ *   - ausência, repetição ou conteúdo vazio do H1;
  *   - <img> sem atributo alt;
- *   - link canonical ausente (páginas com noindex ficam de fora);
+ *   - canonical duplicada, divergente da rota ou ausente em página indexável;
  *   - "[...]" no texto visível, em alt ou em aria-label;
- *   - pergunta do FAQPage (JSON-LD) que não aparece no texto visível;
- *   - JSON-LD que não é JSON válido;
+ *   - pergunta ou resposta do FAQPage (JSON-LD) ausente do texto visível;
+ *   - JSON-LD inválido ou com nó de topo sem @context;
  *   - qualquer termo proibido (DESIGN.md 6.5 e 8) no texto visível, em alt, title, description ou JSON-LD;
  *   - nome de especialidade, forma de pagamento ou endereço antigo no texto visível;
  *   - <html> sem lang="pt-BR" ou página sem meta viewport;
  *   - link interno (href="/...") ou imagem (src, srcset, /_next/image?url=...) que não existe nas
  *     páginas geradas nem em public/;
- *   - sitemap com URL que não é uma página gerada, ou robots sem a linha Sitemap (quando os arquivos existem);
+ *   - divergências entre páginas indexáveis, sitemap, meta robots e robots.txt;
+ *   - páginas do sitemap com links para dúvidas marcadas como noindex;
  *   - @id citado no JSON-LD da página sem definição na própria página (grafo quebrado);
  *   - propriedades que o schema.org não prevê: MedicalProcedure.provider, EntryPoint.inLanguage;
  *   - página indexável sem og:image;
- *   - /llms.txt (quando existe no build): status, texto, links internos que existem;
+ *   - /llms.txt e /llms-full.txt com páginas privadas, ausentes ou fora do índice;
  *   - JavaScript de carregamento inicial acima do orçamento (gzip), lendo .next/static (a variável
  *     JS_BUDGET_KB muda o limite; só vale ao ler .next/server/app).
  */
@@ -40,6 +41,8 @@ const root = resolve(dirIdx >= 0 ? (args[dirIdx + 1] ?? "") : ".next/server/app"
 const quiet = args.includes("--quiet");
 
 const PUBLIC_DIR = resolve("public");
+const ORIGIN = new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://www.draanabeatrizodonto.com.br")
+  .origin;
 // Em .next/server/app a pasta de build fica dois níveis acima; com --dir não há JS para medir.
 const BUILD_DIR = dirIdx >= 0 ? null : resolve(root, "..", "..");
 // Orçamento de catraca: o maior JS inicial medido em 13/11/2026 é 197 kB gzip (React + Next ~100 kB e
@@ -122,6 +125,14 @@ function attr(tag, name) {
 
 const hasBracket = (s) => /[\[\]]/.test(s);
 
+function parseUrl(value, base) {
+  try {
+    return new URL(value, base);
+  } catch {
+    return null;
+  }
+}
+
 /** Propriedades proibidas por @type (não existem no schema.org vigente). */
 const FORBIDDEN_PROPS = [
   ["MedicalProcedure", "provider"],
@@ -150,9 +161,9 @@ function collectIds(node, defined, cited, errors, top = true) {
 
 /* ------------------------------ verificação ------------------------------ */
 
-function checkPage(html, name = "") {
+function checkPage(html, route) {
   // A 404 é noindex e, de propósito, não herda a descrição da home (ver src/app/not-found.tsx).
-  const semDescricao = name === "_not-found.html";
+  const semDescricao = route === "/_not-found";
   const errors = [];
 
   // <title>
@@ -167,7 +178,7 @@ function checkPage(html, name = "") {
   const metas = html.match(/<meta\b[^>]*>/gi) ?? [];
   const descTag = metas.find((m) => (attr(m, "name") ?? "").toLowerCase() === "description");
   const description = descTag ? decode(attr(descTag, "content") ?? "").trim() : "";
-  if (!descTag && !semDescricao) errors.push("sem meta description");
+  if (!description && !semDescricao) errors.push("sem meta description");
   if (hasBracket(description)) errors.push(`"[" ou "]" na description: ${description}`);
   if (description.length > MAX_DESCRIPTION)
     errors.push(
@@ -180,6 +191,7 @@ function checkPage(html, name = "") {
       .replace(/\s+/g, " ")
       .trim(),
   );
+  if (h1s.length === 0 || !h1s[0]) errors.push("sem H1 com texto");
   if (h1s.length > 1)
     errors.push(`${h1s.length} elementos <h1>: ${h1s.map((h) => `"${h}"`).join(", ")}`);
   for (const h of h1s) if (hasBracket(h)) errors.push(`"[" ou "]" no H1: ${h}`);
@@ -189,19 +201,26 @@ function checkPage(html, name = "") {
     if (attr(tag, "alt") === null) errors.push(`<img> sem alt: ${tag.slice(0, 120)}`);
   }
 
-  // canonical (páginas noindex ficam de fora)
-  const noindex = metas.some(
-    (m) =>
-      (attr(m, "name") ?? "").toLowerCase() === "robots" &&
-      /noindex/i.test(attr(m, "content") ?? ""),
-  );
+  const robots = metas
+    .filter((m) => /^(robots|googlebot)$/i.test(attr(m, "name") ?? ""))
+    .map((m) => attr(m, "content") ?? "")
+    .join(" ");
+  const noindex = /\b(noindex|none)\b/i.test(robots);
+  if (noindex && /\b(index|all)\b/i.test(robots)) errors.push("meta robots conflitante");
+  if ((semDescricao || route === "/obrigado") && !noindex) errors.push("faltou noindex");
+  if (route.startsWith("/duvidas/") && /\b(nofollow|none)\b/i.test(robots))
+    errors.push("as dúvidas devem permitir seguir os links");
   const links = html.match(/<link\b[^>]*>/gi) ?? [];
-  const canonical = links.find((l) => (attr(l, "rel") ?? "").toLowerCase() === "canonical");
+  const canonicals = links.filter((l) => (attr(l, "rel") ?? "").toLowerCase() === "canonical");
+  if (canonicals.length > 1) errors.push("mais de uma canonical");
+  const canonical = canonicals.length ? decode(attr(canonicals[0], "href") ?? "") : "";
   if (!canonical && !noindex) errors.push("sem link canonical");
+  if (canonical && canonical !== ORIGIN + route && !(route === "/" && canonical === ORIGIN))
+    errors.push(`canonical não corresponde à página: ${canonical}`);
 
   // JSON-LD
   const ldTexts = [];
-  const faqNames = [];
+  const faqs = [];
   const idsDefinidos = new Set();
   const idsCitados = new Set();
   for (const m of html.matchAll(
@@ -215,10 +234,21 @@ function checkPage(html, name = "") {
       continue;
     }
     for (const node of Array.isArray(data) ? data : [data]) {
+      if (!node?.["@context"])
+        errors.push(`JSON-LD: nó de topo sem @context (${node?.["@type"] ?? "sem tipo"})`);
       collectIds(node, idsDefinidos, idsCitados, errors, true);
       if (node && node["@type"] === "FAQPage") {
-        for (const q of node.mainEntity ?? [])
-          if (typeof q?.name === "string") faqNames.push(q.name);
+        for (const q of node.mainEntity ?? []) {
+          const resposta = q?.acceptedAnswer?.text;
+          if (
+            typeof q?.name !== "string" ||
+            !q.name.trim() ||
+            typeof resposta !== "string" ||
+            !resposta.trim()
+          )
+            errors.push("FAQPage sem pergunta ou resposta");
+          else faqs.push({ pergunta: q.name, resposta });
+        }
       }
     }
     for (const s of jsonStrings(data)) {
@@ -249,9 +279,11 @@ function checkPage(html, name = "") {
   if (marker)
     errors.push(`marcador entre colchetes no texto visível, alt ou aria-label: ${marker[0]}`);
   const bodyFolded = fold(body);
-  for (const q of faqNames) {
-    if (!bodyFolded.includes(fold(q)))
-      errors.push(`pergunta do FAQPage ausente do texto visível: ${q.slice(0, 80)}`);
+  for (const { pergunta, resposta } of faqs) {
+    if (!bodyFolded.includes(fold(pergunta)))
+      errors.push(`pergunta do FAQPage ausente do texto visível: ${pergunta.slice(0, 80)}`);
+    if (!bodyFolded.includes(fold(resposta)))
+      errors.push(`resposta do FAQPage ausente do texto visível: ${pergunta.slice(0, 80)}`);
   }
   const haystack = fold(
     [body, title, description, ...alts, ...labels.map(decode), ...ldTexts].join(" \n "),
@@ -266,7 +298,7 @@ function checkPage(html, name = "") {
     if (hit) errors.push(`termo proibido no texto visível: "${hit[0]}"`);
   }
 
-  return { errors, title, description, h1: h1s[0] ?? "" };
+  return { errors, title, noindex, canonical };
 }
 
 /* ------------------- links, imagens, lang, viewport, JS ------------------- */
@@ -319,7 +351,7 @@ function internalExists(url, routes) {
   );
 }
 
-function checkExtras(html, routes, jsCache) {
+function checkExtras(html, route, routes, jsCache) {
   const errors = [];
   const htmlTag = html.match(/<html\b[^>]*>/i)?.[0] ?? "";
   if (!/\slang\s*=\s*["']pt-BR["']/i.test(htmlTag))
@@ -332,9 +364,15 @@ function checkExtras(html, routes, jsCache) {
     .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
     .replace(/<style\b[\s\S]*?<\/style>/gi, " ");
   const missing = new Set();
+  const duvidas = new Set();
   for (const m of visible.matchAll(/<a\b[^>]*>/gi)) {
-    const href = attr(m[0], "href");
-    if (href && !internalExists(decode(href), routes)) missing.add(`link ${href}`);
+    const href = decode(attr(m[0], "href") ?? "");
+    if (!href) continue;
+    const url = parseUrl(href, ORIGIN + route);
+    if (!url) missing.add(`link inválido ${href}`);
+    if (url?.origin !== ORIGIN) continue;
+    if (!internalExists(url.pathname + url.search, routes)) missing.add(`link ${href}`);
+    if (url.pathname.startsWith("/duvidas/")) duvidas.add(url.pathname.replace(/\/$/, ""));
   }
   for (const m of visible.matchAll(/<(?:img|source)\b[^>]*>/gi)) {
     for (const name of ["src", "srcset"]) {
@@ -369,70 +407,92 @@ function checkExtras(html, routes, jsCache) {
         `JavaScript inicial com ${jsKb.toFixed(0)} kB gzip (orçamento ${JS_BUDGET_KB} kB)`,
       );
   }
-  return { errors, jsKb };
+  return { errors, jsKb, duvidas };
 }
 
-function checkSeoFiles(routes) {
+function checkSeoFiles(routes, pages) {
   const errors = [];
   const find = (...names) => names.map((n) => join(root, n)).find((p) => existsSync(p));
   const sitemap = find("sitemap.xml.body", "sitemap.xml");
   const robots = find("robots.txt.body", "robots.txt");
   if (sitemap) {
+    const listed = new Set();
     for (const m of readFileSync(sitemap, "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)) {
-      let p;
-      try {
-        p = new URL(decode(m[1])).pathname;
-      } catch {
+      const url = parseUrl(decode(m[1]).trim());
+      if (!url) {
         errors.push(`sitemap: URL inválida ${m[1]}`);
         continue;
       }
-      const norm = p.length > 1 ? p.replace(/\/$/, "") : p;
-      if (!routes.has(norm)) errors.push(`sitemap: ${m[1]} não é uma página gerada`);
+      const path = url.pathname;
+      if (listed.has(path)) errors.push(`sitemap: rota repetida ${path}`);
+      listed.add(path);
+      const page = pages.get(path);
+      if (!page) {
+        errors.push(`sitemap: ${m[1]} não é uma página gerada`);
+        continue;
+      }
+      if (page.noindex) errors.push(`sitemap: página com noindex ${path}`);
+      if (url.href !== parseUrl(page.canonical)?.href)
+        errors.push(`sitemap: ${m[1]} diverge da canonical ${page.canonical}`);
+      for (const link of page.duvidas)
+        if (pages.get(link)?.noindex) errors.push(`${path}: link para dúvida com noindex ${link}`);
     }
+    for (const [path, page] of pages)
+      if (!page.noindex && !listed.has(path)) errors.push(`sitemap: falta a página ${path}`);
   } else if (BUILD_DIR) {
-    console.warn(
-      "aviso: sitemap não encontrado em .next/server/app (conferir o nome do arquivo gerado)",
-    );
+    errors.push("sitemap.xml ausente no build");
   }
   if (robots) {
     const txt = readFileSync(robots, "utf8");
-    if (!/^Sitemap:\s*\S+/im.test(txt)) errors.push("robots sem linha Sitemap");
+    const mapa = txt.match(/^Sitemap:[ \t]*(\S+)/im)?.[1];
+    if (mapa !== ORIGIN + "/sitemap.xml") errors.push("robots sem a URL correta do sitemap");
     if (/^Host:/im.test(txt))
       errors.push('robots com a linha "Host:" (diretiva do Yandex, sem efeito no Google)');
+    // O projeto publica bloqueios por prefixo. Inclusive as dúvidas com noindex precisam
+    // continuar acessíveis para que o robô leia a diretiva no HTML.
+    for (const group of txt.split(/\r?\n[ \t]*\r?\n/)) {
+      if (!/^User-Agent:[ \t]*(?:\*|Googlebot)[ \t]*$/im.test(group)) continue;
+      for (const [, prefix] of group.matchAll(/^Disallow:[ \t]*(\/\S*)/gim)) {
+        const blocked = [...routes].find((path) => path.startsWith(prefix));
+        if (blocked) errors.push(`robots: bloqueio ${prefix} impede o rastreio de ${blocked}`);
+      }
+    }
   } else if (BUILD_DIR) {
-    console.warn(
-      "aviso: robots não encontrado em .next/server/app (conferir o nome do arquivo gerado)",
-    );
+    errors.push("robots.txt ausente no build");
   }
-  errors.push(...checkLlms(routes));
+  for (const name of ["llms.txt", "llms-full.txt"]) {
+    const file = find(name + ".body", name);
+    if (file) errors.push(...checkLlms(name, readFileSync(file, "utf8"), routes, pages));
+    else if (BUILD_DIR) errors.push(`${name} ausente no build`);
+  }
   return errors;
 }
 
-/** /llms.txt: só confere se o build o gerou (arquivo estático em .next/server/app). */
-function checkLlms(routes) {
+function checkLlms(name, txt, routes, pages) {
   const errors = [];
-  const f = ["llms.txt.body", "llms.txt"].map((n) => join(root, n)).find((p) => existsSync(p));
-  if (!f) return errors;
-  const txt = readFileSync(f, "utf8");
-  if (txt.trim().length < 50) errors.push("llms.txt vazio ou curto demais");
-  if (!/^# \S/m.test(txt)) errors.push("llms.txt sem título (# ...)");
-  if (/<\/?(html|body|script)\b/i.test(txt)) errors.push("llms.txt parece HTML, não texto");
+  if (txt.trim().length < 50) errors.push(`${name} vazio ou curto demais`);
+  if (!/^# \S/m.test(txt)) errors.push(`${name} sem título (# ...)`);
+  if (/<\/?(html|body|script)\b/i.test(txt)) errors.push(`${name} parece HTML, não texto`);
   if (hasBracket(txt.replace(/\[[^\]]*\]\([^)]*\)/g, "")))
-    errors.push('llms.txt com "[" ou "]" fora de links');
+    errors.push(`${name} com "[" ou "]" fora de links`);
+  const folded = fold(txt);
   for (const term of FORBIDDEN)
-    if (fold(txt).includes(fold(term))) errors.push(`llms.txt: termo proibido "${term}"`);
-  for (const m of txt.matchAll(/\]\(([^)\s]+)\)/g)) {
-    let u;
-    try {
-      u = new URL(m[1], "https://www.draanabeatrizodonto.com.br");
-    } catch {
-      errors.push(`llms.txt: link inválido ${m[1]}`);
+    if (folded.includes(fold(term))) errors.push(`${name}: termo proibido "${term}"`);
+  // Links Markdown no resumo e URLs em texto corrido na versão integral.
+  for (const m of txt.matchAll(/\]\(([^)\s]+)\)|https?:\/\/[^\s)]+/gi)) {
+    const href = m[1] ?? m[0].replace(/[.,;:]+$/, "");
+    const u = parseUrl(href, ORIGIN);
+    if (!u) {
+      errors.push(`${name}: link inválido ${href}`);
       continue;
     }
-    if (u.hostname.endsWith("draanabeatrizodonto.com.br") && !internalExists(u.pathname, routes))
-      errors.push(`llms.txt: link interno que não existe: ${m[1]}`);
-    if (/\/(admin|api|obrigado)(\/|$)/.test(u.pathname))
-      errors.push(`llms.txt cita rota privada: ${m[1]}`);
+    if (u.origin !== ORIGIN) continue;
+    const path = u.pathname.replace(/\/$/, "") || "/";
+    if (/^\/(admin|api|obrigado)(\/|$)/.test(path))
+      errors.push(`${name} cita rota privada: ${href}`);
+    else if (!internalExists(path, routes))
+      errors.push(`${name}: link interno que não existe: ${href}`);
+    else if (pages.get(path)?.noindex) errors.push(`${name}: link para página com noindex ${href}`);
   }
   return errors;
 }
@@ -451,14 +511,17 @@ if (files.length === 0) {
 }
 
 const routes = new Set(files.map(routeOf));
+const pages = new Map();
 const jsCache = new Map();
 let failed = 0;
 let maxJs = 0;
 for (const file of files) {
   const name = relative(root, file).replaceAll("\\", "/");
   const html = readFileSync(file, "utf8");
-  const { errors, title } = checkPage(html, name);
-  const extra = checkExtras(html, routes, jsCache);
+  const route = routeOf(file);
+  const { errors, title, noindex, canonical } = checkPage(html, route);
+  const extra = checkExtras(html, route, routes, jsCache);
+  pages.set(route, { noindex, canonical, duvidas: extra.duvidas });
   errors.push(...extra.errors);
   if (extra.jsKb) maxJs = Math.max(maxJs, extra.jsKb);
   if (errors.length) {
@@ -470,10 +533,10 @@ for (const file of files) {
   }
 }
 
-const seoErrors = checkSeoFiles(routes);
+const seoErrors = checkSeoFiles(routes, pages);
 if (seoErrors.length) {
   failed += 1;
-  console.error("FALHA  sitemap/robots");
+  console.error("FALHA  sitemap/robots/llms");
   for (const e of seoErrors) console.error(`         - ${e}`);
 }
 if (maxJs)

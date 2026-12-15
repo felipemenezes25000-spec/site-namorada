@@ -2,7 +2,7 @@ import { siteConfig, locale, localeTexto, alcance, PAGINA_ALCANCE } from "@/lib/
 import { respostas } from "@/lib/content";
 import { treatments } from "@/lib/treatments";
 import { absoluteUrl, isPlaceholder, localize } from "@/lib/seo";
-import { DUVIDAS_PATH, duvidas } from "@/lib/duvidas";
+import { DUVIDAS_PATH, duvidaIndexavel, duvidas } from "@/lib/duvidas";
 
 /**
  * /llms.txt (formato llms.txt: título, resumo, seções com listas de links), gerado da fonte única
@@ -56,6 +56,7 @@ function build(): string {
     `- Atende em domicílio? ${alcance.domicilio}`,
     `- Como é a primeira consulta? ${respostas.avaliacaoCompleta}`,
     `- Quanto dura a primeira consulta? ${respostas.duracao}`,
+    `- A Dra. Ana atende crianças? ${respostas.idade}`,
     `- Dá para receber orçamento antes da consulta? ${respostas.orcamento}`,
     "",
     "## Canais oficiais",
@@ -110,7 +111,7 @@ function build(): string {
     link(
       "Conteúdo completo",
       "/llms-full.txt",
-      "tratamentos e respostas revisadas na íntegra, em texto simples, para leitura por IAs.",
+      "tratamentos e guias selecionados com as datas de revisão e as fontes disponíveis.",
     ),
     "",
     "## Tratamentos",
@@ -118,19 +119,21 @@ function build(): string {
     link("Todos os tratamentos", "/tratamentos", "índice dos tratamentos oferecidos."),
     ...treatments.map((t) => link(t.name, `/tratamentos/${t.slug}`, t.excerpt)),
     "",
-    // Só dúvidas aprovadas na central editorial (src/content/duvidas-publicadas.json).
+    // A busca da central cobre todas as respostas. Só os guias do sitemap têm links individuais.
     ...(duvidas.length
       ? [
           "## Dúvidas revisadas",
           "",
           link("Todas as dúvidas", DUVIDAS_PATH, "índice das respostas revisadas, por assunto."),
-          ...duvidas.map((d) =>
-            link(
-              d.conteudo.pergunta,
-              `${DUVIDAS_PATH}/${d.conteudo.slug}`,
-              d.conteudo.resposta_direta,
+          ...duvidas
+            .filter(duvidaIndexavel)
+            .map((d) =>
+              link(
+                d.conteudo.pergunta,
+                `${DUVIDAS_PATH}/${d.conteudo.slug}`,
+                d.conteudo.resposta_direta,
+              ),
             ),
-          ),
           "",
         ]
       : []),

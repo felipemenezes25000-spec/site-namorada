@@ -15,7 +15,7 @@ import {
   faqSchema,
   medicalWebPageSchema,
 } from "@/lib/seo";
-import { respostas } from "@/lib/content";
+import { PRIMEIRA_CONSULTA_UPDATED, respostas } from "@/lib/content";
 import { comFaqsAprovadas } from "@/lib/faqs-aprovadas";
 import { Experience } from "@/components/experience/page";
 import { AuthorshipLine } from "@/components/ui/authorship-line";
@@ -67,6 +67,7 @@ const faqs = [
 ];
 const todasFaqs = comFaqsAprovadas(PATH, faqs);
 const medicalSchema = medicalWebPageSchema({
+  updatedAt: PRIMEIRA_CONSULTA_UPDATED,
   path: PATH,
   name: TITLE,
   description:
@@ -197,13 +198,14 @@ export default function PrimeiraConsultaPage() {
       <Calm />
       <VisitFAQ items={todasFaqs} />
       <LeiaTambem
+        sugerirAvaliacao
         links={linksDuvidas(
           { clusters: ["primeira_consulta"] },
           "Mais dúvidas sobre a primeira consulta",
         )}
       />
       <div className="wrap pt-8">
-        <AuthorshipLine />
+        <AuthorshipLine updatedAt={PRIMEIRA_CONSULTA_UPDATED} />
       </div>
       <Invite message={waContextForPath(PATH).message} />
     </Experience>

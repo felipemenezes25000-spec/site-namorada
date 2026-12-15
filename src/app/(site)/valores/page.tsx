@@ -188,6 +188,7 @@ export default function ValoresPage() {
       </Declaracao>
       <VisitFAQ items={todasFaqs} />
       <LeiaTambem
+        sugerirAvaliacao
         links={linksDuvidas(
           { clusters: ["particular_pagamento"] },
           "Mais dúvidas sobre atendimento particular",

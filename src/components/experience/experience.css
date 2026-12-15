@@ -4916,7 +4916,7 @@ html:has(.experience) {
   font-weight: 500;
 }
 .experience.home .director:where(:not([data-native], [data-native] *, #lead-form, #lead-form *)) {
-  height: clamp(max(712px, 47.5vw), 94svh, 1030px);
+  height: clamp(max(712px, 47.5vw), calc(94svh - 46px), 1030px);
   max-height: 1190px;
 }
 .experience .s0 .atelier:where(:not([data-native], [data-native] *, #lead-form, #lead-form *)) {
@@ -8283,6 +8283,67 @@ html:has(.experience) {
   }
   to {
     scale: 1.1;
+  }
+}
+
+/* Os links ficam antes do carrossel, inclusive com o aviso de cookies aberto. */
+.experience.home .shortcut-treatments {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding-block-start: calc(var(--bar) + 1px);
+  margin-block-end: calc(-1 * var(--bar));
+  background: #062b23;
+  color: var(--honey);
+  border-block-end: 1px solid #fffbf333;
+}
+.experience .shortcut-treatments a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 44px;
+  padding-inline: clamp(0.65rem, 3.5vw, 2.5rem);
+  font-size: clamp(0.82rem, 3.6vw, 0.98rem);
+  font-weight: 500;
+  text-underline-offset: 0.28em;
+  text-decoration: underline;
+  text-decoration-color: #f4cd886b;
+}
+.experience .shortcut-treatments a:hover,
+.experience .shortcut-treatments a:focus-visible {
+  color: var(--ivory);
+  text-decoration-color: currentColor;
+  background: #ffffff12;
+}
+.experience .shortcut-treatments a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+.experience .searchtop > p {
+  max-width: 45ch;
+  margin-block-start: 1rem;
+}
+
+/* Mantém o botão da abertura acima do aviso em celulares altos. */
+@media (max-width: 760px) and (orientation: portrait) and (min-height: 740px) {
+  .experience.home .director {
+    padding-bottom: 10.5rem;
+  }
+  .experience.home .cinema .portrait-plane {
+    height: 75%;
+  }
+  .experience.home .cinema .ch0 .eyeline {
+    text-shadow:
+      0 1px 4px #04241d,
+      0 0 12px #04241d;
+  }
+  .experience.home .cinema .ch0 p {
+    margin-block-start: 0.8rem;
+  }
+  .experience.home .cinema .ch0 .actions {
+    margin-block-start: 1.1rem;
   }
 }
 

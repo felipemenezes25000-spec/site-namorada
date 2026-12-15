@@ -88,24 +88,44 @@ export function Declaracao({
   );
 }
 
-/** Dúvidas publicadas sobre o assunto da página (links internos). */
-export function LeiaTambem({ links }: { links: LinksDuvidas | undefined }) {
+type LeiturasProps = {
+  links: LinksDuvidas | undefined;
+  titulo?: string;
+  sugerirAvaliacao?: boolean;
+};
+
+/** Os tratamentos também usam esta lista, junto aos cartões dos outros procedimentos. */
+export function Leituras({ links, titulo = "Leia também", sugerirAvaliacao }: LeiturasProps) {
   if (!links) return null;
   return (
-    <div className="wrap relatedwrap">
-      <nav className="related" aria-label={links.titulo}>
-        <h2>Leia também</h2>
-        {links.itens.map(({ slug, pergunta }) => (
-          <a key={slug} href={`/duvidas/${slug}`}>
-            {pergunta}
-            <Icon name="next" />
-          </a>
-        ))}
-        <a href={links.verTodas}>
-          {links.titulo}
+    <nav className="related" aria-label={links.titulo}>
+      <h2>{titulo}</h2>
+      {links.itens.map(({ slug, pergunta }) => (
+        <a key={slug} href={`/duvidas/${slug}`}>
+          {pergunta}
           <Icon name="next" />
         </a>
-      </nav>
+      ))}
+      {sugerirAvaliacao && !links.itens.length && (
+        // eslint-disable-next-line @next/next/no-html-link-for-pages -- A experiência usa transições nativas entre documentos.
+        <a href="/tratamentos/avaliacao-odontologica">
+          O que a avaliação odontológica inclui
+          <Icon name="next" />
+        </a>
+      )}
+      <a href={links.verTodas}>
+        {links.titulo}
+        <Icon name="next" />
+      </a>
+    </nav>
+  );
+}
+
+export function LeiaTambem(props: LeiturasProps) {
+  if (!props.links) return null;
+  return (
+    <div className="wrap relatedwrap">
+      <Leituras {...props} />
     </div>
   );
 }

@@ -1,4 +1,5 @@
 .next
+.impeccable/hook.cache.json
 node_modules
 _arquivo
 coverage

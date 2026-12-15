@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { absoluteUrl } from "@/lib/seo";
 const films = [
   {
+    "@context": "https://schema.org",
     "@type": "VideoObject",
     "@id": absoluteUrl("/#filme-espelho"),
     name: "Espelho de exame em 3D",
@@ -20,6 +21,7 @@ const films = [
     uploadDate: "2026-12-13",
   },
   {
+    "@context": "https://schema.org",
     "@type": "VideoObject",
     "@id": absoluteUrl("/#filme-cor"),
     name: "Escala de cores em 3D",

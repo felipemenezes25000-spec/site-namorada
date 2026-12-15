@@ -21,7 +21,7 @@ import {
   medicalWebPageSchema,
 } from "@/lib/seo";
 import { formatDatePtBR, homeFaqs } from "@/lib/content";
-import { getDuvida } from "@/lib/duvidas";
+import { linksDuvidas } from "@/lib/duvidas";
 import { treatments } from "@/lib/treatments";
 import { Experience } from "@/components/experience/page";
 import { VisitFAQ, Location, Invite } from "@/components/experience/sections";
@@ -67,14 +67,7 @@ const faqs = [
   faqHome("É possível receber um orçamento antes da consulta?"),
   faqHome("A Dra. Ana realiza atendimentos de urgência?"),
 ];
-const leituras = [
-  "como-escolher-um-dentista-particular-em-sao-paulo",
-  "como-funciona-o-atendimento-particular",
-  "por-que-alguns-dentistas-so-atendem-particular",
-]
-  .map((slug) => getDuvida(slug))
-  .filter((d) => d !== undefined)
-  .map((d) => ({ slug: d.conteudo.slug, pergunta: d.conteudo.pergunta }));
+const leituras = linksDuvidas({ clusters: ["confianca"] }, "Registro profissional");
 const medicalSchema = medicalWebPageSchema({
   path: PATH,
   name: TITLE,
@@ -225,17 +218,23 @@ export default function DentistaParticularSaoPauloPage() {
             </a>
           ))}
         </section>
-        {leituras.length > 0 && (
-          <section className="related pt-12" aria-labelledby="leia-titulo">
-            <h2 id="leia-titulo">Leia também</h2>
-            {leituras.map(({ slug, pergunta }) => (
-              <a key={slug} href={`/duvidas/${slug}`}>
-                {pergunta}
-                <Icon name="next" />
-              </a>
-            ))}
-          </section>
-        )}
+        <section className="related pt-12" aria-labelledby="leia-titulo">
+          <h2 id="leia-titulo">Leia também</h2>
+          {leituras?.itens.map(({ slug, pergunta }) => (
+            <a key={slug} href={`/duvidas/${slug}`}>
+              {pergunta}
+              <Icon name="next" />
+            </a>
+          ))}
+          <a href="/primeira-consulta">
+            Como funciona a primeira consulta
+            <Icon name="next" />
+          </a>
+          <a href="/valores">
+            Valores e orçamento do atendimento particular
+            <Icon name="next" />
+          </a>
+        </section>
         <p className="fine pt-8">
           Conteúdo do consultório da {siteConfig.doctorName}, {siteConfig.cro}. Atualizado em{" "}
           <time dateTime={ATUALIZADA}>{formatDatePtBR(ATUALIZADA)}</time>.

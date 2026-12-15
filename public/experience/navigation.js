@@ -132,27 +132,47 @@ export function navigation({
         .replace(/[\u0300-\u036f]/g, "")
         .replace(/[^a-z0-9]+/g, " ")
         .trim();
-    const groups = all(".topic").map((el) => ({
-      el,
-      links: all("a", el).map((a) => ({
-        a,
-        key: normalize(a.textContent + " " + $("h2", el).textContent),
-      })),
-    }));
+    const groups = all(".topic").map((el) => {
+      const topic = $("h2", el).textContent;
+      const key = (question) => normalize(question + " " + topic);
+      return {
+        el,
+        links: all("a", el).map((a) => ({ a, key: key(a.textContent) })),
+        other: JSON.parse(el.dataset.search || "[]").map(([question, href]) => ({
+          question, href, key: key(question),
+        })),
+      };
+    });
+    // A busca fica no dispositivo. Só criamos os links adicionais após uma escolha do leitor.
+    const clearResults = () => all(".topic [data-result]").forEach((link) => link.remove());
+    onDispose(clearResults);
     function search() {
+      clearResults();
       const words = normalize(query.value)
         .split(" ")
-        .filter((w) => !["na", "do", "de", "que", "e", "a", "o", "um"].includes(w));
+        .filter((w) => w && !["na", "do", "de", "que", "e", "a", "o", "um"].includes(w));
+      const searching = words.length > 0 || !!category.value;
       let count = 0,
         topics = 0;
-      for (const { el, links } of groups) {
+      for (const { el, links, other } of groups) {
         let hits = 0;
+        const matches = (key) =>
+          (!category.value || category.value === el.id) && words.every((word) => key.includes(word));
         for (const { a, key } of links) {
-          const hit =
-            (!category.value || category.value === el.id) &&
-            words.every((word) => key.includes(word));
+          const hit = matches(key);
           a.hidden = !hit;
           if (hit) hits++;
+        }
+        if (searching) {
+          for (const { question, href, key } of other) {
+            if (!matches(key)) continue;
+            const a = document.createElement("a");
+            a.dataset.result = "";
+            a.href = href;
+            a.textContent = question;
+            $("div", el).append(a);
+            hits++;
+          }
         }
         el.hidden = !hits;
         if (hits) {
@@ -161,7 +181,9 @@ export function navigation({
         }
       }
       $("#amount").textContent =
-        count === 0
+        !searching
+          ? count + " perguntas em destaque"
+          : count === 0
           ? "Nenhum resultado"
           : count +
             (count === 1 ? " pergunta" : " perguntas") +
@@ -180,7 +202,17 @@ export function navigation({
       query.focus();
     });
     on(window, "pageshow", search);
-    search();
+    function openTopic() {
+      const topic = groups.find(({ el }) => el.id === location.hash.slice(1));
+      if (topic) {
+        query.value = "";
+        category.value = topic.el.id;
+      }
+      search();
+      topic?.el.scrollIntoView();
+    }
+    on(window, "hashchange", openTopic);
+    openTopic();
   }
   const breathe = $("#breathe");
   if (breathe) {

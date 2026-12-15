@@ -1,9 +1,8 @@
 /* As âncoras abrem documentos completos para preservar transições nativas entre páginas.
    Os retratos e as ilustrações têm formatos, cortes e tamanhos próprios em picture. */
-/* eslint-disable @next/next/no-html-link-for-pages */
 import { Icon } from "@/components/experience/icon";
 import { waContextForPath, waMessages, whatsappLink } from "@/lib/whatsapp";
-import { Topicos } from "@/components/experience/apoio";
+import { LeiaTambem, Topicos } from "@/components/experience/apoio";
 import { JsonLd } from "@/components/seo/json-ld";
 import type { Metadata } from "next";
 import { locale, localeTexto, siteConfig } from "@/lib/site-config";
@@ -15,6 +14,7 @@ import {
   medicalWebPageSchema,
 } from "@/lib/seo";
 import { comFaqsAprovadas } from "@/lib/faqs-aprovadas";
+import { linksDuvidas } from "@/lib/duvidas";
 import { Experience } from "@/components/experience/page";
 import { AuthorshipLine } from "@/components/ui/authorship-line";
 import { VisitFAQ, Invite } from "@/components/experience/sections";
@@ -179,43 +179,10 @@ export default function UrgenciaOdontologicaPage() {
           Ligar {siteConfig.phoneDisplay}
         </a>
       </Topicos>
-      <div className="wrap relatedwrap">
-        <section className="related">
-          <h2>Perguntas sobre urgência</h2>
-          <a href="/duvidas/dor-de-dente-a-noite-o-que-fazer-ate-conseguir-atendimento">
-            O que fazer com dor de dente à noite até conseguir atendimento?
-            <Icon name="next" />
-          </a>
-          <a href="/duvidas/dente-quebrado-o-que-fazer-antes-de-chegar-ao-dentista">
-            O que fazer com um dente quebrado antes de chegar ao dentista?
-            <Icon name="next" />
-          </a>
-          <a href="/duvidas/dente-que-saiu-inteiro-como-guardar-e-por-que-o-tempo">
-            Como guardar um dente que saiu inteiro e por que agir rápido?
-            <Icon name="next" />
-          </a>
-          <a href="/duvidas/inchaco-no-rosto-por-causa-de-um-dente-quando-e-grave">
-            Quando o inchaço no rosto causado por um dente é grave?
-            <Icon name="next" />
-          </a>
-          <a href="/duvidas/dor-de-dente-e-caso-de-pronto-socorro-ou-de-dentista">
-            Dor de dente é caso de pronto-socorro ou de dentista?
-            <Icon name="next" />
-          </a>
-          <a href="/duvidas/restauracao-que-caiu-e-urgencia">
-            Restauração que caiu é urgência?
-            <Icon name="next" />
-          </a>
-          <a href="/duvidas/o-que-e-um-abscesso-na-gengiva-e-o-que-fazer">
-            O que é um abscesso na gengiva e o que fazer?
-            <Icon name="next" />
-          </a>
-          <a href="/duvidas/sangramento-na-gengiva-que-nao-para-o-que-fazer">
-            O que fazer se o sangramento na gengiva não parar?
-            <Icon name="next" />
-          </a>
-        </section>
-      </div>
+      <LeiaTambem
+        titulo="Perguntas sobre urgência"
+        links={linksDuvidas({ clusters: ["urgencia"] }, "Mais dúvidas sobre urgência")}
+      />
       <VisitFAQ items={todasFaqs} />
       <div className="wrap pt-8">
         <AuthorshipLine />

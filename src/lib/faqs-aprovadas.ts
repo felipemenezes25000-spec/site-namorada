@@ -3,12 +3,12 @@
  * Fonte: src/content/faqs-aprovadas.json (gerado de docs/visibilidade-sp-2026-12/
  * faq_respostas_250_plus.csv). O build confere a aprovação e o hash de cada texto, como em duvidas.ts.
  *
- * Seleção por página: até `limite` respostas cujo destino é a página, sem repetir uma pergunta que a
- * página já tem nem uma pergunta que já virou página /duvidas (evita conteúdo duplicado).
+ * A seleção geral não repete perguntas que já existem na página ou em /duvidas. Nos tratamentos,
+ * uma seleção adicional incorpora respostas curtas de guias fora do índice de busca.
  */
 import candidatas from "@/content/faqs-aprovadas.json";
 import { contentHash, type DraftContent } from "./editorial";
-import { duvidas, type Revisao } from "./duvidas";
+import { duvidaIndexavel, duvidas, type Revisao } from "./duvidas";
 
 export interface FaqAprovada {
   id: string;
@@ -66,6 +66,10 @@ export function respostaCurta(texto: string): string {
     .trim();
 }
 
+// A frequência de retorno já consta do catálogo de prevenção (015 e 124).
+// A 123 só comenta a ausência de uma informação no site.
+const FORA_DA_SELECAO = new Set(["FAQ-015", "FAQ-124", "FAQ-123"]);
+
 /** Perguntas da página + as aprovadas escolhidas para ela (sem repetição). */
 export function comFaqsAprovadas<T extends { q: string; a: string }>(
   destino: string,
@@ -76,10 +80,40 @@ export function comFaqsAprovadas<T extends { q: string; a: string }>(
   const extras: { q: string; a: string }[] = [];
   for (const f of faqs) {
     if (extras.length >= limite) break;
+    if (FORA_DA_SELECAO.has(f.id)) continue;
     if (f.conteudo.destino_url.split("#")[0] !== destino) continue;
     if (ocupadas.some((q) => parecidas(q, f.conteudo.pergunta))) continue;
     extras.push({ q: f.conteudo.pergunta, a: respostaCurta(f.conteudo.resposta_direta) });
     ocupadas.push(f.conteudo.pergunta);
   }
   return [...existentes, ...extras];
+}
+
+// Seleção editorial por tratamento. Cirurgia oral já tem as oito perguntas do catálogo.
+const RESPOSTAS_DO_TRATAMENTO: Record<string, readonly string[]> = {
+  "avaliacao-odontologica": ["FAQ-093"], // desconforto no exame
+  "limpeza-dental": ["FAQ-103", "FAQ-107"], // esmalte e formação do tártaro
+  "clareamento-dental": ["FAQ-138"], // esmalte
+  restauracoes: ["FAQ-129", "FAQ-132"], // troca de restauração e cárie inicial
+  prevencao: ["FAQ-117", "FAQ-120"], // biofilme e desgaste dos dentes
+  "cirurgia-buco-maxilo-facial": ["FAQ-179"], // acompanhamento de dente incluso
+};
+
+/** Mantém as perguntas atuais e usa a resposta direta aprovada, sem reescrever o texto clínico. */
+export function faqsDoTratamento(slug: string, existentes: readonly { q: string; a: string }[]) {
+  const destino = `/tratamentos/${slug}`;
+  const lista = comFaqsAprovadas(destino, existentes, 3);
+  const limite = Math.min(8, lista.length + 2);
+  for (const id of RESPOSTAS_DO_TRATAMENTO[slug] ?? []) {
+    if (lista.length >= limite) break;
+    const entradas = duvidas.filter((d) => d.id === id);
+    if (entradas.length !== 1) continue;
+    const d = entradas[0];
+    if (duvidaIndexavel(d) || !d.revisao_clinica?.registro || d.tratamento !== slug) continue;
+    const { pergunta, resposta_direta, destino_url } = d.conteudo;
+    if (destino_url.split("#")[0] !== destino) continue;
+    if (lista.some((f) => parecidas(f.q, pergunta) || f.a === resposta_direta)) continue;
+    lista.push({ q: pergunta, a: resposta_direta });
+  }
+  return lista;
 }

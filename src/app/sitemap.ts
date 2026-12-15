@@ -2,7 +2,13 @@ import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/lib/seo";
 import { PAGINA_ALCANCE } from "@/lib/site-config";
 import { treatmentSlugs } from "@/lib/treatments";
-import { CONTENT_UPDATED, PRIVACY_POLICY_VERSION, TERMS_VERSION } from "@/lib/content";
+import {
+  CONTENT_UPDATED,
+  PRIMEIRA_CONSULTA_UPDATED,
+  PRIVACY_POLICY_VERSION,
+  TERMS_VERSION,
+  atualizacaoTratamento,
+} from "@/lib/content";
 import { DUVIDAS_PATH, duvidaIndexavel, duvidaRevisadaEm, duvidas } from "@/lib/duvidas";
 
 /**
@@ -28,7 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const comData: MetadataRoute.Sitemap = [
     { url: absoluteUrl("/urgencia-odontologica"), lastModified: conteudo },
-    { url: absoluteUrl("/primeira-consulta"), lastModified: conteudo },
+    { url: absoluteUrl("/primeira-consulta"), lastModified: new Date(PRIMEIRA_CONSULTA_UPDATED) },
     { url: absoluteUrl("/medo-de-dentista"), lastModified: conteudo },
     { url: absoluteUrl("/valores"), lastModified: conteudo },
     {
@@ -43,7 +49,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const treatmentRoutes: MetadataRoute.Sitemap = treatmentSlugs.map((slug) => ({
     url: absoluteUrl(`/tratamentos/${slug}`),
-    lastModified: conteudo,
+    lastModified: new Date(atualizacaoTratamento(slug)),
   }));
 
   // Dúvidas: só as aprovadas (src/content/duvidas-publicadas.json); sem nenhuma, nem o índice entra.

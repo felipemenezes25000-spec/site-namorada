@@ -11,9 +11,11 @@ import { breadcrumbSchema, buildMetadata, personSchema } from "@/lib/seo";
 import { Experience } from "@/components/experience/page";
 import { Location, Invite } from "@/components/experience/sections";
 import { Declaracao } from "@/components/experience/apoio";
+import { linksDuvidas } from "@/lib/duvidas";
 import { treatments } from "@/lib/treatments";
 
 const TITLE = "Dra. Ana Beatriz Lemos Souza | Cirurgiã-dentista em SP";
+const registro = linksDuvidas({ clusters: ["confianca"] }, "Registro profissional");
 
 // `buildMetadata` acrescenta o sufixo da marca quando o nome completo não está no título;
 // aqui o título traz o nome completo (entidade para buscadores e IAs), então é fixado por cima.
@@ -128,6 +130,14 @@ export default function SobrePage() {
           >
             Ver currículo Lattes
           </a>
+          {registro?.itens.map(({ pergunta, slug }) => (
+            <p key={slug}>
+              <a className="textlink" href={`/duvidas/${slug}`}>
+                {pergunta}
+                <Icon name="next" />
+              </a>
+            </p>
+          ))}
         </div>
         <ol className="steps">
           <li>

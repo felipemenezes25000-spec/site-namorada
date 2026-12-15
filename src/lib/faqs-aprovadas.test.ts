@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { comFaqsAprovadas, parecidas, respostaCurta } from "./faqs-aprovadas";
+import { comFaqsAprovadas, faqsDoTratamento, parecidas, respostaCurta } from "./faqs-aprovadas";
 import { applyAction, deriveStatus, type EditorialItem } from "./editorial";
+import { duvidaIndexavel, duvidas } from "./duvidas";
+import { treatments } from "./treatments";
 
 describe("respostas aprovadas nas páginas", () => {
   it("o arquivo do repositório é válido e cada página ganha no máximo o limite", () => {
@@ -42,6 +44,60 @@ describe("respostas aprovadas nas páginas", () => {
     expect(respostaCurta("Veja a rota em Como chegar (/contato#como-chegar).")).toBe(
       "Veja a rota em Como chegar.",
     );
+  });
+});
+
+describe("respostas curtas incorporadas aos tratamentos", () => {
+  it("mantém uma única orientação sobre a frequência de retorno em prevenção", () => {
+    const t = treatments.find((item) => item.slug === "prevencao")!;
+    const perguntas = faqsDoTratamento(t.slug, t.faqs);
+    expect(
+      perguntas.filter((f) => /frequência|quanto em quanto|retorno periódico/.test(f.q)),
+    ).toHaveLength(1);
+  });
+
+  it("preserva as FAQs existentes e incorpora respostas únicas, revisadas e no destino certo", () => {
+    const incorporadas = new Set<string>();
+    for (const { slug, faqs } of treatments) {
+      const destino = `/tratamentos/${slug}`;
+      const anteriores = comFaqsAprovadas(destino, faqs, 3);
+      const lista = faqsDoTratamento(slug, faqs);
+      expect(lista.slice(0, anteriores.length)).toEqual(anteriores);
+      expect(lista.length).toBeLessThanOrEqual(Math.min(8, anteriores.length + 2));
+      for (const item of lista.slice(anteriores.length)) {
+        const origem = duvidas.filter((d) => d.conteudo.pergunta === item.q);
+        expect(origem).toHaveLength(1);
+        const d = origem[0];
+        expect(duvidaIndexavel(d)).toBe(false);
+        expect(d.revisao_clinica?.registro).toBeTruthy();
+        expect(d.tratamento).toBe(slug);
+        expect(d.conteudo.destino_url).toBe(destino);
+        expect(item.a).toBe(d.conteudo.resposta_direta);
+        expect(lista.filter((f) => parecidas(f.q, item.q))).toHaveLength(1);
+        expect(incorporadas.has(d.id)).toBe(false);
+        incorporadas.add(d.id);
+      }
+    }
+    expect(incorporadas).toEqual(
+      new Set([
+        "FAQ-093",
+        "FAQ-103",
+        "FAQ-107",
+        "FAQ-138",
+        "FAQ-129",
+        "FAQ-132",
+        "FAQ-117",
+        "FAQ-120",
+        "FAQ-179",
+      ]),
+    );
+  });
+
+  it("não repete uma pergunta já incluída no catálogo", () => {
+    const d = duvidas.find((guia) => guia.id === "FAQ-093")!;
+    const existente = { q: d.conteudo.pergunta, a: d.conteudo.resposta_direta };
+    const lista = faqsDoTratamento("avaliacao-odontologica", [existente]);
+    expect(lista.filter((f) => f.q === existente.q)).toEqual([existente]);
   });
 });
 

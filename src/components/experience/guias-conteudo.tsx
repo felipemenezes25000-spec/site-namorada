@@ -7,6 +7,7 @@ import { parseCorpo } from "@/lib/editorial";
 import {
   destinoLabel,
   DUVIDAS_PATH,
+  duvidaIndexavel,
   fontesPublicas,
   relacionadas,
   type DuvidaPublicada,
@@ -47,13 +48,15 @@ export function IndiceGuias({ lista }: { lista: readonly DuvidaPublicada[] }) {
     grupos.set(id, grupo);
   }
   const assuntos = [...grupos].sort(([a], [b]) => a.localeCompare(b, "pt-BR"));
+  const destaque = lista.filter(duvidaIndexavel);
   return (
     <>
       <section className="wrap searchtop">
         <span className="tag">Central de dúvidas</span>
         <h1>
-          O que você quer <em>saber?</em>
+          Dúvidas sobre <em>saúde bucal</em>
         </h1>
+        <p>Pesquise entre {lista.length} respostas da Dra. Ana ou escolha um assunto.</p>
         <div className="filters">
           <label className="search">
             <Icon name="search" />
@@ -79,7 +82,7 @@ export function IndiceGuias({ lista }: { lista: readonly DuvidaPublicada[] }) {
         </div>
         <div className="count">
           <p id="amount" role="status">
-            {lista.length} perguntas em {grupos.size} assuntos
+            {destaque.length} perguntas em destaque
           </p>
           <button type="button" className="textlink" id="reset" hidden>
             Limpar filtros
@@ -92,16 +95,30 @@ export function IndiceGuias({ lista }: { lista: readonly DuvidaPublicada[] }) {
           <p>Tente um termo mais curto ou escolha outro assunto.</p>
           <ContatoGuia rotulo="Perguntar no WhatsApp" />
         </div>
-        {assuntos.map(([id, { titulo, itens }]) => (
-          <section className="topic related" id={id} key={id} aria-labelledby={`${id}-titulo`}>
-            <h2 id={`${id}-titulo`}>{titulo}</h2>
-            <div>
-              {itens.map((item) => (
-                <LinkGuia key={item.id} item={item} />
-              ))}
-            </div>
-          </section>
-        ))}
+        {assuntos.map(([id, { titulo, itens }]) => {
+          const selecionados = itens.filter(duvidaIndexavel);
+          // O índice de busca local só precisa da pergunta e do caminho, sem dados de revisão.
+          const demais = itens
+            .filter((item) => !duvidaIndexavel(item))
+            .map(({ conteudo }) => [conteudo.pergunta, `${DUVIDAS_PATH}/${conteudo.slug}`]);
+          return (
+            <section
+              className="topic related"
+              id={id}
+              key={id}
+              aria-labelledby={`${id}-titulo`}
+              hidden={!selecionados.length}
+              data-search={JSON.stringify(demais)}
+            >
+              <h2 id={`${id}-titulo`}>{titulo}</h2>
+              <div>
+                {selecionados.map((item) => (
+                  <LinkGuia key={item.id} item={item} />
+                ))}
+              </div>
+            </section>
+          );
+        })}
       </div>
       <Invite />
     </>

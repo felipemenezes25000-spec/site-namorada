@@ -334,9 +334,9 @@ export function films({
     if (studio.open) studio.close();
   });
 
-  // A tiny muted excerpt starts only once the first frame and fonts are ready.
+  // No celular a capa já mostra o filme. Só iniciar o vídeo quando o paciente pedir.
   const preview = $(".teaser video");
-  if (preview && !conserve && window.IntersectionObserver) {
+  if (preview && !conserve && matchMedia("(hover: hover) and (pointer: fine)").matches && window.IntersectionObserver) {
     const hero = $(".cinema");
     let visible = false;
     const updatePreview = () => {

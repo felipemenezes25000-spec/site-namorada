@@ -22,6 +22,11 @@ export const TERMS_VERSION = "2026-11-12";
  * `<AuthorshipLine />`. Só mude quando o texto mudar de verdade.
  */
 export const CONTENT_UPDATED = "2026-12-13";
+// Datas editoriais específicas. As revisões clínicas dos guias mantêm as datas de aprovação.
+export const PRIMEIRA_CONSULTA_UPDATED = "2026-12-14";
+export function atualizacaoTratamento(slug: string) {
+  return slug === "cirurgia-oral" ? CONTENT_UPDATED : "2026-12-15";
+}
 
 const MESES = [
   "janeiro",

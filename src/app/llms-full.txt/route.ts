@@ -1,14 +1,21 @@
 import { siteConfig, locale, alcance } from "@/lib/site-config";
-import { respostas, formatDatePtBR } from "@/lib/content";
+import { respostas, formatDatePtBR, atualizacaoTratamento } from "@/lib/content";
+import { faqsDoTratamento } from "@/lib/faqs-aprovadas";
 import { treatments } from "@/lib/treatments";
 import { absoluteUrl, localize } from "@/lib/seo";
 import { parseCorpo } from "@/lib/editorial";
-import { DUVIDAS_PATH, duvidaRevisadaEm, duvidas, fontesPublicas } from "@/lib/duvidas";
+import {
+  DUVIDAS_PATH,
+  duvidaIndexavel,
+  duvidaRevisadaEm,
+  duvidas,
+  fontesPublicas,
+} from "@/lib/duvidas";
 
 /**
  * /llms-full.txt: a versão integral do /llms.txt, para buscadores e assistentes de IA lerem o
  * conteúdo sem renderizar páginas. Só texto que já está publicado no site: os tratamentos
- * (src/lib/treatments.ts) e as respostas aprovadas na central editorial
+ * (src/lib/treatments.ts) e os guias aprovados e indexáveis da central editorial
  * (src/content/duvidas-publicadas.json), com a mesma redação e a data de revisão. Estático no
  * build, fora do sitemap.xml, linkado no /llms.txt.
  */
@@ -21,6 +28,7 @@ function tratamentos(): string[] {
     `### ${t.name}`,
     "",
     `Página: ${absoluteUrl(`/tratamentos/${t.slug}`)}`,
+    `Atualização editorial: ${formatDatePtBR(atualizacaoTratamento(t.slug))}`,
     "",
     localize(t.intro),
     "",
@@ -40,13 +48,13 @@ function tratamentos(): string[] {
     `**Valores:** ${localize(t.valores)} Atendimento particular, sem convênios.`,
     "",
     "**Perguntas frequentes:**",
-    ...t.faqs.flatMap((f) => [`- ${f.q} ${localize(f.a)}`]),
+    ...faqsDoTratamento(t.slug, t.faqs).map((f) => `- ${f.q} ${localize(f.a)}`),
     "",
   ]);
 }
 
 function respostasRevisadas(): string[] {
-  return duvidas.flatMap((d) => {
+  return duvidas.filter(duvidaIndexavel).flatMap((d) => {
     const { conteudo } = d;
     const blocos = parseCorpo(conteudo.resposta_completa);
     if (!blocos[0]?.titulo && blocos[0]?.texto === conteudo.resposta_direta) blocos.shift();
@@ -67,9 +75,9 @@ function respostasRevisadas(): string[] {
 function build(): string {
   const { doctorName, title, cro } = siteConfig;
   return [
-    `# ${doctorName}, ${title.toLowerCase()}: conteúdo completo`,
+    `# ${doctorName}, ${title.toLowerCase()} · Tratamentos e guias`,
     "",
-    `> Versão integral do ${absoluteUrl("/llms.txt")}: tratamentos e respostas revisadas do site oficial, com a mesma redação das páginas. Conteúdo informativo; não substitui consulta.`,
+    `> Tratamentos e guias selecionados de ${absoluteUrl("/llms.txt")}. Conteúdo informativo que não substitui a consulta.`,
     "",
     "## Resumo para citação",
     "",
@@ -85,13 +93,22 @@ function build(): string {
     `- Domicílio: ${alcance.domicilio}`,
     `- Convênio: ${respostas.convenio}`,
     `- Primeira consulta: ${respostas.avaliacaoCompleta} ${respostas.duracao}`,
+    `- Crianças: ${respostas.idade}`,
     `- Orçamento: ${respostas.orcamento}`,
     `- Agendamento: WhatsApp ou telefone ${siteConfig.whatsappDisplay}, ou ${absoluteUrl("/agendamento")}`,
     "",
     "## Tratamentos",
     "",
     ...tratamentos(),
-    ...(duvidas.length ? ["## Respostas revisadas", "", ...respostasRevisadas()] : []),
+    ...(duvidas.length
+      ? [
+          "## Respostas revisadas",
+          "",
+          `Busca por assunto: ${absoluteUrl(DUVIDAS_PATH)}`,
+          "",
+          ...respostasRevisadas(),
+        ]
+      : []),
     "## Observação",
     "",
     "O conteúdo do site é informativo e não substitui consulta, exame nem diagnóstico profissional. Cada caso é avaliado individualmente na consulta.",

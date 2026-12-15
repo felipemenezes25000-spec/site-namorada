@@ -65,6 +65,7 @@ export default async function DuvidasPage({ params }: Params) {
   const inicio = { name: "Início", path: "/" };
   const indice = { name: "Dúvidas", path: DUVIDAS_PATH };
   if (slug.length === 0) {
+    const guias = duvidas.filter(duvidaIndexavel);
     return (
       <>
         <JsonLd
@@ -78,6 +79,11 @@ export default async function DuvidasPage({ params }: Params) {
               description: INDICE_META.description,
               inLanguage: "pt-BR",
               isPartOf: { "@id": `${siteConfig.url}/#website` },
+              hasPart: guias.map(({ conteudo }) => ({
+                "@type": "WebPage",
+                url: absoluteUrl(`${DUVIDAS_PATH}/${conteudo.slug}`),
+                name: conteudo.pergunta,
+              })),
             },
           ]}
         />

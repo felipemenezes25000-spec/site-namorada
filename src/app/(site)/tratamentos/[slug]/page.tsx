@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/experience/icon";
+import { Leituras } from "@/components/experience/apoio";
 import { Experience, Trail } from "@/components/experience/page";
 import { Invite, VisitFAQ } from "@/components/experience/sections";
 import {
@@ -12,7 +13,8 @@ import {
 import { JsonLd } from "@/components/seo/json-ld";
 import { AuthorshipLine } from "@/components/ui/authorship-line";
 import { linksDuvidas } from "@/lib/duvidas";
-import { comFaqsAprovadas } from "@/lib/faqs-aprovadas";
+import { faqsDoTratamento } from "@/lib/faqs-aprovadas";
+import { atualizacaoTratamento } from "@/lib/content";
 import {
   buildMetadata,
   breadcrumbSchema,
@@ -173,21 +175,7 @@ function FurtherReading({ t }: { t: Treatment }) {
   );
   return (
     <div className="wrap relatedwrap">
-      {guides && (
-        <section className="related">
-          <h2>Leia também</h2>
-          {guides.itens.map(({ slug, pergunta }) => (
-            <a key={slug} href={`/duvidas/${slug}`}>
-              {pergunta}
-              <Icon name="next" />
-            </a>
-          ))}
-          <a href={guides.verTodas}>
-            {guides.titulo}
-            <Icon name="next" />
-          </a>
-        </section>
-      )}
+      <Leituras links={guides} />
       <section id="outros" className="pt-12" aria-labelledby="outros-titulo">
         <div className="related">
           <h2 id="outros-titulo">Tratamentos relacionados</h2>
@@ -216,7 +204,7 @@ function FurtherReading({ t }: { t: Treatment }) {
         Este conteúdo é informativo e não substitui uma avaliação clínica. Indicações e cuidados
         variam de pessoa para pessoa e são definidos após exame presencial.
       </p>
-      <AuthorshipLine />
+      <AuthorshipLine updatedAt={atualizacaoTratamento(t.slug)} />
     </div>
   );
 }
@@ -232,6 +220,7 @@ export default async function TreatmentPage({ params }: { params: Params }) {
 
   const medicalSchema = medicalWebPageSchema({
     path,
+    updatedAt: atualizacaoTratamento(slug),
     name: t.name,
     description: t.metaDescription,
     about: {
@@ -247,7 +236,7 @@ export default async function TreatmentPage({ params }: { params: Params }) {
       },
     },
   });
-  const faqs = comFaqsAprovadas(path, t.faqs, 3);
+  const faqs = faqsDoTratamento(slug, t.faqs);
 
   return (
     <>

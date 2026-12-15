@@ -1,13 +1,18 @@
 /* As âncoras abrem documentos completos para preservar transições nativas entre páginas.
    Os retratos e as ilustrações têm formatos, cortes e tamanhos próprios em picture. */
 
-/* eslint-disable @next/next/no-img-element */
+/* eslint-disable @next/next/no-img-element, @next/next/no-html-link-for-pages */
 import { Icon } from "@/components/experience/icon";
 import { siteConfig } from "@/lib/site-config";
 import { whatsappLink } from "@/lib/whatsapp";
 export function Opening() {
   return (
     <>
+      <nav className="shortcut-treatments" aria-label="Tratamentos em destaque">
+        <a href="/tratamentos/avaliacao-odontologica">Avaliação</a>
+        <a href="/tratamentos/clareamento-dental">Clareamento</a>
+        <a href="/tratamentos/limpeza-dental">Limpeza</a>
+      </nav>
       <section
         className="cinema"
         data-index="0"
@@ -163,8 +168,8 @@ export function Opening() {
                 </span>
               </div>
               <p>
-                Sou a <strong>{siteConfig.doctorName}.</strong> Na consulta particular, explico o
-                que precisa de cuidado agora e o que pode esperar.
+                Sou a <strong>{siteConfig.doctorName}.</strong> Atendo pacientes de toda São Paulo e
+                explico o que precisa de atenção primeiro.
               </p>
               <div className="actions">
                 <a

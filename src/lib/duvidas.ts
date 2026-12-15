@@ -115,7 +115,7 @@ export function validateDuvidas(raw: unknown): DuvidaPublicada[] {
 export const duvidas: readonly DuvidaPublicada[] = validateDuvidas(publicadas);
 
 /**
- * As dúvidas que o Google pode indexar. As demais continuam no ar e nos links do site, mas saem com
+ * As dúvidas que o Google pode indexar. As demais continuam disponíveis nos endereços antigos, com
  * `noindex` e fora do sitemap: são respostas curtas publicadas de uma vez, a juntar às páginas de
  * tratamento (plano de 14/12/2026). Dúvida nova nasce fora do índice até entrar nesta lista.
  */
@@ -144,15 +144,33 @@ export function duvidaRevisadaEm(d: DuvidaPublicada): string {
   return datas.sort().at(-1)!;
 }
 
-/** Outras dúvidas publicadas do mesmo grupo (tratamento, senão cluster), até `n`. */
+// Além do tratamento principal, alguns guias ajudam em mais de uma consulta.
+// As duas cirurgias têm tratamentos relacionados próprios, sem sugerir guias de outros temas.
+const GUIAS_COMPLEMENTARES: Record<string, readonly string[]> = {
+  "limpeza-dental": ["FAQ-118"], // sangramento da gengiva
+  prevencao: ["FAQ-306"], // mau hálito e higiene
+  "clareamento-dental": ["FAQ-305"], // sensibilidade
+  restauracoes: ["FAQ-305"],
+};
+
+function sobreTratamento(guia: DuvidaPublicada, tratamento: string): boolean {
+  return (
+    guia.tratamento === tratamento || (GUIAS_COMPLEMENTARES[tratamento]?.includes(guia.id) ?? false)
+  );
+}
+
+/** As páginas antigas também recomendam só guias selecionados. Evita misturar os sete tratamentos. */
 export function relacionadas(d: DuvidaPublicada, n = 4): DuvidaPublicada[] {
-  const mesmoTratamento = duvidas.filter(
-    (x) => x !== d && d.tratamento && x.tratamento === d.tratamento,
-  );
-  const mesmoCluster = duvidas.filter(
-    (x) => x !== d && x.cluster === d.cluster && !mesmoTratamento.includes(x),
-  );
-  return [...mesmoTratamento, ...mesmoCluster].slice(0, n);
+  return duvidas
+    .filter((outra) => {
+      if (!duvidaIndexavel(outra) || outra.id === d.id) return false;
+      // O sangramento rotineiro e o persistente ficam em grupos distintos.
+      if (d.id === "FAQ-118" && outra.id === "FAQ-249") return true;
+      if (d.id === "FAQ-249" && outra.id === "FAQ-118") return true;
+      if (d.tratamento) return sobreTratamento(outra, d.tratamento);
+      return d.cluster !== null && d.cluster !== "tratamento" && outra.cluster === d.cluster;
+    })
+    .slice(0, n);
 }
 
 /** Nome legível do publicador; o mais específico primeiro. */
@@ -204,23 +222,27 @@ export interface LinksDuvidas {
 }
 
 /**
- * Dúvidas publicadas para ligar a partir de uma página (links internos): por tratamento ou por
- * grupos de assunto, até `n`. Sem nenhuma publicada, devolve undefined (a página não mostra nada).
+ * Os links diretos apontam somente para guias selecionados. O atalho de assunto é o da página
+ * original, mesmo quando os guias vêm de outro grupo ou o tema só tem respostas no índice.
  */
 export function linksDuvidas(
   filtro: { tratamento?: string; clusters?: string[] },
   titulo: string,
   n = 6,
 ): LinksDuvidas | undefined {
-  const lista = duvidas.filter((d) =>
+  const doGrupo = (d: DuvidaPublicada) =>
     filtro.tratamento
       ? d.tratamento === filtro.tratamento && d.cluster === "tratamento"
-      : (filtro.clusters ?? []).includes(d.cluster ?? ""),
-  );
-  if (!lista.length) return undefined;
+      : (filtro.clusters ?? []).includes(d.cluster ?? "");
+  const grupo = duvidas.find(doGrupo);
+  if (!grupo) return undefined;
+  const { tratamento } = filtro;
+  const lista = duvidas
+    .filter((d) => duvidaIndexavel(d) && (tratamento ? sobreTratamento(d, tratamento) : doGrupo(d)))
+    .sort((a, b) => Number(b.tratamento === tratamento) - Number(a.tratamento === tratamento));
   return {
     titulo,
     itens: lista.slice(0, n).map((d) => ({ pergunta: d.conteudo.pergunta, slug: d.conteudo.slug })),
-    verTodas: `${DUVIDAS_PATH}#${grupoId(grupoDe(lista[0]))}`,
+    verTodas: `${DUVIDAS_PATH}#${grupoId(grupoDe(grupo))}`,
   };
 }
