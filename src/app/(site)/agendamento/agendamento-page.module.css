@@ -41,8 +41,8 @@
 }
 
 .booking .card {
-  --font-display: Gar, Georgia, serif;
-  --font-sans: DM, Arial, sans-serif;
+  --font-display: Gar, "Gar reserva", "Gar reserva Android", Georgia, serif;
+  --font-sans: DM, "DM reserva", Arial, sans-serif;
   --verde: var(--green);
   --head: var(--ink);
   --fg: var(--text);
