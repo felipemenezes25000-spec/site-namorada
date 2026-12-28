@@ -74,3 +74,10 @@ A Dra. Ana aprovou a lista `fontes_sugeridas_2026-12-13.md` (informado pela equi
 - `src/content/duvidas-publicadas.json` foi regenerado com `scripts/visibilidade/publicar-duvidas-csv.mjs`, que agora grava a versão do CSV. Só essas 63 entradas mudaram: o campo de fontes, o hash, a versão e a data de revisão, que passa a aparecer como 13/12/2026.
 - As fontes aparecem em "Fontes de consulta" no fim de cada página e no dado estruturado (`citation`), com o nome do órgão e o título do documento (`src/lib/fontes-titulos.ts`).
 - As outras 22 respostas sem fonte recomendada continuam como estavam.
+
+## 28/12/2026: respostas juntadas, guias de volta ao índice e notas internas que sobraram
+
+- **12 respostas aprovadas** passaram a morar em `/tratamentos/avaliacao-odontologica` (8) e `/urgencia-odontologica` (4), com redirecionamento permanente dos endereços antigos (`src/content/fusoes.json`). A equipe informou em 28/12/2026 que a leitura foi feita. O texto é o que já estava aprovado, sem afirmação nova.
+- **13 guias voltaram ao índice do Google** (de 8 para 21). Regra: receberam clique, ou pelo menos 35 exibições entre 13 e 26/12 com posição média até 12 na última semana. A lista está em `DUVIDAS_INDEXAVEIS` (`src/lib/duvidas.ts`).
+- **7 notas internas** saíram do ar (FAQ-002, 021, 142, 155, 162, 183 e 212): frases como "ainda depende de confirmação da Dra. Ana". Completa o pedido de 14/12/2026, sem acrescentar informação. A idade mínima e a duração da consulta já estavam confirmadas desde essa data. Os testes passam a recusar essas notas.
+- **Urgência:** entrou o PS Municipal Freguesia do Ó (24 horas), com link da lista da Secretaria Municipal da Saúde.

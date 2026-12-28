@@ -1,7 +1,7 @@
 [
   {
     "id": "FAQ-002",
-    "hash": "98f7c710c4ef69d44b50aeabaf5c754d67f8f06fab8413d11573c32bf0eb0037",
+    "hash": "627a8afdcba5a95f3f243e6ce80a41a5fd2ed4836a02b25c0e549f95c2be22ef",
     "cluster": "descoberta_municipal",
     "requer_revisao_clinica": false,
     "revisao_clinica": null,
@@ -13,7 +13,7 @@
     "conteudo": {
       "pergunta": "Quanto tempo dura uma consulta de avaliação odontológica?",
       "resposta_direta": "Varia de profissional para profissional e de caso para caso. No consultório da Dra. Ana, o site informa de 30 a 45 minutos, em média, para exame, diagnóstico e conversa sobre o plano de cuidado.",
-      "resposta_completa": "Varia de profissional para profissional e de caso para caso. No consultório da Dra. Ana, o site informa de 30 a 45 minutos, em média, para exame, diagnóstico e conversa sobre o plano de cuidado.\n\nEsse tempo é uma média publicada no site e ainda depende de confirmação da Dra. Ana. Se você tem um horário apertado, pergunte pelo WhatsApp antes de agendar.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
+      "resposta_completa": "Varia de profissional para profissional e de caso para caso. No consultório da Dra. Ana, o site informa de 30 a 45 minutos, em média, para exame, diagnóstico e conversa sobre o plano de cuidado.\n\nEsse tempo é uma média. Se você tem um horário apertado, pergunte pelo WhatsApp antes de agendar.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
       "title_seo": "",
       "meta_description": "",
       "slug": "",
@@ -220,7 +220,7 @@
   },
   {
     "id": "FAQ-021",
-    "hash": "b0ec2f8a5fd2eee948b0cde4317a631669696af7a421dfbb0ead7fce48398bb4",
+    "hash": "255934b05da19b70982b60594b45dea33049c07a17fc318265567949f5ec902e",
     "cluster": "descoberta_municipal",
     "requer_revisao_clinica": false,
     "revisao_clinica": null,
@@ -232,7 +232,7 @@
     "conteudo": {
       "pergunta": "Dentista atende criança a partir de que idade?",
       "resposta_direta": "Varia de consultório para consultório. No da Dra. Ana, o site informa que o atendimento é para crianças a partir de 7 anos de idade.",
-      "resposta_completa": "Varia de consultório para consultório. No da Dra. Ana, o site informa que o atendimento é para crianças a partir de 7 anos de idade.\n\nPara crianças menores, procure um profissional que atenda essa faixa. A política de idade ainda está em confirmação com a Dra. Ana. Se o seu filho for menor de 7 anos, vale perguntar ao consultório por indicações de profissionais que atendam essa faixa etária.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
+      "resposta_completa": "Varia de consultório para consultório. No da Dra. Ana, o site informa que o atendimento é para crianças a partir de 7 anos de idade.\n\nPara crianças menores, procure um profissional que atenda essa faixa. Se o seu filho for menor de 7 anos, vale perguntar ao consultório por indicações de profissionais que atendam essa faixa etária.\n\nCada caso é único, e a conduta certa só sai depois do exame clínico. Em dúvida, converse com o consultório pelo WhatsApp antes de decidir.",
       "title_seo": "",
       "meta_description": "",
       "slug": "",
@@ -690,7 +690,7 @@
   },
   {
     "id": "FAQ-162",
-    "hash": "02445b3d48a3cb72ca2c7c4fc94afc1a24b8043ee0a33e546a57f92e8a1cb35c",
+    "hash": "27ec629eee5325adf0fa0d48bf47dad33a9a2647bb29f1702ca9a2330c870610",
     "cluster": "tratamento",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
@@ -706,7 +706,7 @@
     "conteudo": {
       "pergunta": "Dá para extrair mais de um dente na mesma consulta?",
       "resposta_direta": "Depende de quantos dentes, de onde estão e da sua saúde. O dentista decide no planejamento se a extração é feita numa sessão ou em etapas.",
-      "resposta_completa": "Depende de quantos dentes, de onde estão e da sua saúde. O dentista decide no planejamento se a extração é feita numa sessão ou em etapas.\n\nO site da Dra. Ana diz que o procedimento costuma ser em uma sessão, com retorno, mas o número de dentes por sessão é decisão clínica e ainda depende de confirmação do escopo. Pergunte na avaliação.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
+      "resposta_completa": "Depende de quantos dentes, de onde estão e da sua saúde. O dentista decide no planejamento se a extração é feita numa sessão ou em etapas.\n\nO site da Dra. Ana diz que o procedimento costuma ser em uma sessão, com retorno, mas o número de dentes por sessão é decisão clínica. Pergunte na avaliação.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
       "title_seo": "",
       "meta_description": "",
       "slug": "",
@@ -1021,7 +1021,7 @@
   },
   {
     "id": "FAQ-212",
-    "hash": "90ff09c86fcf854bb11563942792f7b39ad6059d1c71ee197ec689aacfe25408",
+    "hash": "fcc7b19c923a915bd9ac9f448aaa0899da9006ef1579a3c054fceb21e1ebba57",
     "cluster": "primeira_consulta",
     "requer_revisao_clinica": false,
     "revisao_clinica": null,
@@ -1033,7 +1033,7 @@
     "conteudo": {
       "pergunta": "Como falo com o consultório depois da consulta?",
       "resposta_direta": "O site diz que o WhatsApp da Dra. Ana serve para dúvidas, agendamentos e retornos. Em urgência, o WhatsApp não é canal de emergência.",
-      "resposta_completa": "O site diz que o WhatsApp da Dra. Ana serve para dúvidas, agendamentos e retornos. Em urgência, o WhatsApp não é canal de emergência.\n\nA orientação por mensagem não substitui o exame, e a prática de resposta ainda depende de confirmação da Dra. Ana, inclusive o tempo de resposta. Guarde a conversa com o consultório, para consultar orientações depois. Em caso de sintomas novos depois de um procedimento, avise logo e descreva o que sente.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
+      "resposta_completa": "O site diz que o WhatsApp da Dra. Ana serve para dúvidas, agendamentos e retornos. Em urgência, o WhatsApp não é canal de emergência.\n\nA orientação por mensagem não substitui o exame. Guarde a conversa com o consultório, para consultar orientações depois. Em caso de sintomas novos depois de um procedimento, avise logo e descreva o que sente.\n\nPara entender o seu caso, o exame é indispensável: a orientação por WhatsApp não substitui a consulta, mas ajuda a tirar dúvidas antes de agendar.",
       "title_seo": "",
       "meta_description": "",
       "slug": "",

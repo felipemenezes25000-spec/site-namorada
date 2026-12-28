@@ -1410,8 +1410,8 @@
   },
   {
     "id": "FAQ-142",
-    "versao": 2,
-    "hash": "57dd1f271f187ec337684be25057ed978a57c141adad3db1ccb9e158c4b47317",
+    "versao": 3,
+    "hash": "7ea25edf6b7eb424b3b59ff152d92c31c9de1564238a436158cf72e971cf8365",
     "cluster": "tratamento",
     "tratamento": "clareamento-dental",
     "requer_revisao_clinica": true,
@@ -1428,7 +1428,7 @@
     "conteudo": {
       "pergunta": "O que posso comer depois do clareamento?",
       "resposta_direta": "Nos primeiros dias, prefira alimentos claros e evite os que mancham, como café, chá, vinho tinto, beterraba e molhos escuros. O dentista dá a orientação do seu caso.",
-      "resposta_completa": "Nos primeiros dias, prefira alimentos claros e evite os que mancham, como café, chá, vinho tinto, beterraba e molhos escuros. O dentista dá a orientação do seu caso.\n\n## Por que evitar pigmentos: Logo depois do clareamento, o dente pode estar mais permeável a pigmentos. O site da Dra. Ana orienta evitar café, chá, vinho tinto, beterraba e outros alimentos pigmentados nas primeiras 48 horas.\n\n## O que priorizar: Alimentos claros e neutros, em temperatura amena se houver sensibilidade.\n\n## Hábitos: O cigarro também mancha. A orientação exata, inclusive o tempo, deve vir do dentista, porque cada protocolo é diferente e o prazo citado ainda está em confirmação com a Dra. Ana. A pigmentação depende do que a comida carrega e do tempo de contato com o dente: líquidos escuros, molhos como shoyu e tomate, frutas vermelhas e doces coloridos costumam estar na lista. Uma estratégia comum é preferir canudo para as bebidas escuras e enxaguar a boca com água em seguida, o que reduz o contato com o esmalte. Depois da fase inicial, a alimentação volta ao normal, e é a rotina de higiene que sustenta o tom por mais tempo. Como cada protocolo tem uma orientação própria, o roteiro do seu caso vale mais que qualquer lista geral.",
+      "resposta_completa": "Nos primeiros dias, prefira alimentos claros e evite os que mancham, como café, chá, vinho tinto, beterraba e molhos escuros. O dentista dá a orientação do seu caso.\n\n## Por que evitar pigmentos: Logo depois do clareamento, o dente pode estar mais permeável a pigmentos. O site da Dra. Ana orienta evitar café, chá, vinho tinto, beterraba e outros alimentos pigmentados nas primeiras 48 horas.\n\n## O que priorizar: Alimentos claros e neutros, em temperatura amena se houver sensibilidade.\n\n## Hábitos: O cigarro também mancha. A orientação exata, inclusive o tempo, deve vir do dentista, porque cada protocolo é diferente. A pigmentação depende do que a comida carrega e do tempo de contato com o dente: líquidos escuros, molhos como shoyu e tomate, frutas vermelhas e doces coloridos costumam estar na lista. Uma estratégia comum é preferir canudo para as bebidas escuras e enxaguar a boca com água em seguida, o que reduz o contato com o esmalte. Depois da fase inicial, a alimentação volta ao normal, e é a rotina de higiene que sustenta o tom por mais tempo. Como cada protocolo tem uma orientação própria, o roteiro do seu caso vale mais que qualquer lista geral.",
       "title_seo": "O que posso comer depois do clareamento? | Dra. Ana Beatriz",
       "meta_description": "Café, chá, vinho e molhos escuros são os principais vilões do tom depois do clareamento. Veja o que priorizar e por quanto tempo seguir o cuidado.",
       "slug": "o-que-posso-comer-depois-do-clareamento",
@@ -1700,8 +1700,8 @@
   },
   {
     "id": "FAQ-155",
-    "versao": 1,
-    "hash": "3e4620f45551f5f6e0ab48a489aec4c0979dc17ddaa81447cba8980357f5c265",
+    "versao": 2,
+    "hash": "5cb59d0b0850c9cfbc1ade589c5798eed06607be86e3e46190c24bdc488e9135",
     "cluster": "tratamento",
     "tratamento": "cirurgia-oral",
     "requer_revisao_clinica": true,
@@ -1718,7 +1718,7 @@
     "conteudo": {
       "pergunta": "Posso trabalhar no dia seguinte à extração do siso?",
       "resposta_direta": "Depende da dificuldade da extração, do tipo de trabalho e de como você se sente. O dentista orienta o seu caso, e vale combinar o dia com antecedência.",
-      "resposta_completa": "Depende da dificuldade da extração, do tipo de trabalho e de como você se sente. O dentista orienta o seu caso, e vale combinar o dia com antecedência.\n\n## Varia muito: Extrações simples e complexas têm recuperações diferentes, e cada pessoa reage de um jeito.\n\n## O que combinar: Vale saber qual repouso o seu caso pede e se é recomendável ir acompanhado. O site da Dra. Ana diz que, em alguns casos, é recomendado ir acompanhado.\n\n## Planejamento: Se possível, escolha para o procedimento um dia em que você possa descansar. Não existe prazo único, e prazos numéricos de recuperação ainda dependem de confirmação da Dra. Ana. Em caso de dor ou inchaço que aumentam, procure o consultório. A recuperação depende do quanto de osso e gengiva foi manipulado, da posição do dente e de como o organismo de cada pessoa responde. Trabalhos que exigem esforço físico, fala contínua ou exposição a poeira e calor costumam pesar mais nos primeiros dias. Quem trabalha sentado e em ambiente tranquilo, em geral, tem mais facilidade, mas isso é só uma tendência, e a decisão fica com o dentista que fez o procedimento.",
+      "resposta_completa": "Depende da dificuldade da extração, do tipo de trabalho e de como você se sente. O dentista orienta o seu caso, e vale combinar o dia com antecedência.\n\n## Varia muito: Extrações simples e complexas têm recuperações diferentes, e cada pessoa reage de um jeito.\n\n## O que combinar: Vale saber qual repouso o seu caso pede e se é recomendável ir acompanhado. O site da Dra. Ana diz que, em alguns casos, é recomendado ir acompanhado.\n\n## Planejamento: Se possível, escolha para o procedimento um dia em que você possa descansar. Não existe prazo único. Em caso de dor ou inchaço que aumentam, procure o consultório. A recuperação depende do quanto de osso e gengiva foi manipulado, da posição do dente e de como o organismo de cada pessoa responde. Trabalhos que exigem esforço físico, fala contínua ou exposição a poeira e calor costumam pesar mais nos primeiros dias. Quem trabalha sentado e em ambiente tranquilo, em geral, tem mais facilidade, mas isso é só uma tendência, e a decisão fica com o dentista que fez o procedimento.",
       "title_seo": "Posso trabalhar no dia seguinte à extração do siso?",
       "meta_description": "A volta ao trabalho depende da dificuldade da extração e do tipo de atividade. Veja como planejar o dia da cirurgia e o repouso sem prazos fixos.",
       "slug": "posso-trabalhar-no-dia-seguinte-a-extracao-do-siso",
@@ -2077,8 +2077,8 @@
   },
   {
     "id": "FAQ-183",
-    "versao": 1,
-    "hash": "9d6e99feab3e1ed5cc4cf8345ef39e39f39d107fca7eb284a439add919d1bf60",
+    "versao": 2,
+    "hash": "04945286bb2eadc6921b451e3447552a644f6978dabf89ab2e4c6ee879edf0fa",
     "cluster": "tratamento",
     "tratamento": "cirurgia-buco-maxilo-facial",
     "requer_revisao_clinica": true,
@@ -2095,7 +2095,7 @@
     "conteudo": {
       "pergunta": "A cirurgia de dente incluso é demorada?",
       "resposta_direta": "O tempo varia conforme a posição do dente e a abordagem. O site da Dra. Ana diz que o acesso e o tempo variam, e que a duração depende do procedimento.",
-      "resposta_completa": "O tempo varia conforme a posição do dente e a abordagem. O site da Dra. Ana diz que o acesso e o tempo variam, e que a duração depende do procedimento.\n\n## O que muda o tempo: A posição, a profundidade e a proximidade de estruturas. Cada caso é diferente.\n\n## Planejamento: Com a imagem, o dentista explica a abordagem e estima o tempo, sem prometer.\n\n## Prepare-se: Combine o dia com antecedência e, se o procedimento for longo, considere ir acompanhado. O site cita que a cirurgia é geralmente em uma sessão, com retornos de acompanhamento, número que ainda depende de confirmação da Dra. Ana. Em caso de dúvida, pergunte na avaliação. Nos casos em que o dente está profundo, pode ser preciso remover um pouco de osso ou dividir o dente em partes para reduzir o trauma, e isso prolonga o procedimento. A anestesia local, por outro lado, permite que o tempo seja gerido com pausas. O tempo do procedimento, por si só, não define a qualidade do resultado: o cuidado em cada etapa conta mais do que a pressa. O repouso depois do procedimento é parte do plano, e quem se programa para descansar costuma ter uma recuperação mais tranquila.",
+      "resposta_completa": "O tempo varia conforme a posição do dente e a abordagem. O site da Dra. Ana diz que o acesso e o tempo variam, e que a duração depende do procedimento.\n\n## O que muda o tempo: A posição, a profundidade e a proximidade de estruturas. Cada caso é diferente.\n\n## Planejamento: Com a imagem, o dentista explica a abordagem e estima o tempo, sem prometer.\n\n## Prepare-se: Combine o dia com antecedência e, se o procedimento for longo, considere ir acompanhado. Em caso de dúvida, pergunte na avaliação. Nos casos em que o dente está profundo, pode ser preciso remover um pouco de osso ou dividir o dente em partes para reduzir o trauma, e isso prolonga o procedimento. A anestesia local, por outro lado, permite que o tempo seja gerido com pausas. O tempo do procedimento, por si só, não define a qualidade do resultado: o cuidado em cada etapa conta mais do que a pressa. O repouso depois do procedimento é parte do plano, e quem se programa para descansar costuma ter uma recuperação mais tranquila.",
       "title_seo": "A cirurgia de dente incluso é demorada? | Dra. Ana Beatriz",
       "meta_description": "O tempo da cirurgia depende da posição do dente e da abordagem escolhida. Veja o que o torna mais longo e como se preparar para o dia.",
       "slug": "a-cirurgia-de-dente-incluso-e-demorada",

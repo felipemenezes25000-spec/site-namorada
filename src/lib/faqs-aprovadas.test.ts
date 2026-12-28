@@ -27,6 +27,13 @@ describe("respostas aprovadas nas páginas", () => {
     }
   });
 
+  it("nenhuma resposta leva nota interna de revisão ao paciente", async () => {
+    const { default: lista } = await import("../content/faqs-aprovadas.json");
+    expect(JSON.stringify(lista.map((f) => f.conteudo.resposta_completa))).not.toMatch(
+      /em validação|a confirmar\.|dependem? de confirmação|em confirmação com/i,
+    );
+  });
+
   it("não repete pergunta que a página já tem", () => {
     const todas = comFaqsAprovadas("/valores", [], 10);
     const segunda = comFaqsAprovadas("/valores", todas.slice(0, 1), 10);
