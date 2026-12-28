@@ -89,9 +89,9 @@ export function comFaqsAprovadas<T extends { q: string; a: string }>(
   return [...existentes, ...extras];
 }
 
-// Seleção editorial por tratamento. Cirurgia oral já tem as oito perguntas do catálogo.
+// Seleção editorial por tratamento. Cirurgia oral já tem as oito perguntas do catálogo, e o desconforto
+// no exame (FAQ-093) foi para o aprofundamento da avaliação (src/content/fusoes.json).
 const RESPOSTAS_DO_TRATAMENTO: Record<string, readonly string[]> = {
-  "avaliacao-odontologica": ["FAQ-093"], // desconforto no exame
   "limpeza-dental": ["FAQ-103", "FAQ-107"], // esmalte e formação do tártaro
   "clareamento-dental": ["FAQ-138"], // esmalte
   restauracoes: ["FAQ-129", "FAQ-132"], // troca de restauração e cárie inicial

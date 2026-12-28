@@ -1,5 +1,6 @@
 /* As âncoras abrem documentos completos para preservar transições nativas entre páginas.
    Os retratos e as ilustrações têm formatos, cortes e tamanhos próprios em picture. */
+import { Aprofundamento } from "@/components/experience/aprofundamento";
 import { Icon } from "@/components/experience/icon";
 import { waContextForPath, waMessages, whatsappLink } from "@/lib/whatsapp";
 import { LeiaTambem, Topicos } from "@/components/experience/apoio";
@@ -179,6 +180,7 @@ export default function UrgenciaOdontologicaPage() {
           Ligar {siteConfig.phoneDisplay}
         </a>
       </Topicos>
+      <Aprofundamento path={PATH} />
       <LeiaTambem
         titulo="Perguntas sobre urgência"
         links={linksDuvidas({ clusters: ["urgencia"] }, "Mais dúvidas sobre urgência")}

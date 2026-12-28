@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- A experiência usa transições nativas entre documentos. */
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Aprofundamento } from "@/components/experience/aprofundamento";
 import { Icon } from "@/components/experience/icon";
 import { Leituras } from "@/components/experience/apoio";
 import { Experience, Trail } from "@/components/experience/page";
@@ -417,6 +418,7 @@ export default async function TreatmentPage({ params }: { params: Params }) {
             </div>
           </section>
         </div>
+        <Aprofundamento path={path} />
         <div id="duvidas">
           <VisitFAQ items={faqs} />
         </div>

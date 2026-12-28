@@ -1,0 +1,132 @@
+{
+  "/tratamentos/avaliacao-odontologica": {
+    "tag": "Para entender melhor",
+    "titulo": "O exame, o plano e o que contar",
+    "blocos": [
+      {
+        "id": "o-que-e-observado",
+        "titulo": "O que é observado no exame clínico",
+        "paragrafos": [
+          "Dentes, gengivas, mordida e tecidos da boca, como língua, bochechas e céu da boca. O exame procura cáries, desgastes, restaurações antigas e sinais de inflamação ou sangramento na gengiva, e vem junto de perguntas sobre dor, hábitos de higiene e saúde geral.",
+          "Hábitos como ranger os dentes ou morder objetos deixam marcas. Contar desde quando o incômodo existe e o que o piora ou alivia deixa o exame mais direcionado."
+        ]
+      },
+      {
+        "id": "o-exame-machuca",
+        "titulo": "O exame clínico machuca?",
+        "paragrafos": [
+          "Em geral é um exame de observação e toque leve com instrumentos, sem cortes. Quem tem sensibilidade, gengiva inflamada ou dor pode sentir desconforto em alguns pontos, inclusive com o sopro de ar usado para secar o dente.",
+          "Antes de começar, combine um gesto para pedir pausa. Dor forte durante um exame de rotina não é esperada: avise na hora."
+        ]
+      },
+      {
+        "id": "radiografia",
+        "titulo": "Quando a radiografia é pedida",
+        "paragrafos": [
+          "Ela mostra o que o olho não alcança: cáries entre os dentes, raízes, o osso ao redor e dentes que ainda não nasceram. É pedida quando há indicação, não em toda consulta, e o exame clínico vem primeiro. Se você já tem radiografias recentes, mesmo de outro consultório, leve.",
+          "Pode perguntar por que o exame é necessário no seu caso. Os aparelhos usados na odontologia emitem doses baixas, com as proteções adequadas. Se há gravidez, informe antes de qualquer imagem."
+        ]
+      },
+      {
+        "id": "plano-de-tratamento",
+        "titulo": "O que é o plano de tratamento",
+        "paragrafos": [
+          "É o roteiro montado depois do exame: o que foi encontrado, o que precisa ser feito, em que ordem, com quantos retornos e quais alternativas existem. O orçamento vem junto. Você pode levar o plano para casa, pensar e pedir outra opinião.",
+          "Etapas funcionais costumam vir antes das estéticas, porque uma boca doente não sustenta um resultado duradouro. O plano pode mudar ao longo do tratamento, se algo novo aparecer, e isso é conversado com você."
+        ]
+      },
+      {
+        "id": "entender-o-diagnostico",
+        "titulo": "Como entender o diagnóstico",
+        "paragrafos": [
+          "Peça para ver, na radiografia, na foto ou no espelho, o que foi encontrado. Pergunte o que é urgente, o que pode esperar, o que acontece se nada for feito e quais são as alternativas, com vantagens e limites de cada uma.",
+          "Termos como lesão, recessão, infiltração ou mobilidade podem assustar, mas muitas vezes descrevem situações comuns e tratáveis. Peça a tradução de cada um, ou um resumo escrito."
+        ]
+      },
+      {
+        "id": "remedios-e-doencas",
+        "titulo": "Remédios, alergias e doenças",
+        "paragrafos": [
+          "Informe os remédios de uso contínuo e os sem receita, suplementos e chás, as alergias a medicamentos ou materiais, as doenças e as cirurgias anteriores. Alguns afetam a coagulação, a cicatrização, a saliva ou a reação a anestésicos, como os que afinam o sangue e os que tratam osteoporose. Não interrompa nenhum por conta própria: converse com quem prescreveu.",
+          "Pressão alta e diabetes não impedem a avaliação, mas podem mudar o cuidado. No diabetes, a gengiva costuma responder pior a inflamações e o controle da glicemia faz diferença na cicatrização. Na pressão alta, há atenção ao uso de anestésicos e ao estresse do atendimento. Antes de procedimentos mais invasivos, pode ser preciso conversar com o seu médico."
+        ]
+      },
+      {
+        "id": "gravidez",
+        "titulo": "Estou grávida. Posso fazer a avaliação?",
+        "paragrafos": [
+          "Em geral sim. Conte logo no primeiro contato e informe o tempo de gestação, os remédios e as vitaminas. A gengiva tende a ficar mais vermelha e a sangrar com facilidade por causa dos hormônios, e o exame ajuda a acompanhar isso. A posição na cadeira pode ser ajustada para evitar tontura.",
+          "Procedimentos eletivos, como o clareamento, são adiados. Em caso de dor, a avaliação não deve esperar. O que fazer e quando é decidido por quem examina você, junto com o pré-natal."
+        ]
+      }
+    ],
+    "fontes": [
+      "https://bvsms.saude.gov.br/bvs/publicacoes/abcad17.pdf",
+      "https://website.cfo.org.br/wp-content/uploads/2018/03/codigo_etica.pdf"
+    ],
+    "absorvidas": [
+      "para-que-serve-a-radiografia-na-avaliacao-odontologica",
+      "o-que-o-dentista-observa-na-boca-durante-o-exame-clinico",
+      "o-exame-clinico-odontologico-machuca",
+      "posso-fazer-a-avaliacao-odontologica-estando-gravida",
+      "o-que-e-um-plano-de-tratamento-odontologico",
+      "como-entender-o-diagnostico-que-o-dentista-me-explicou",
+      "remedios-que-tomo-importam-na-avaliacao-odontologica",
+      "pressao-alta-ou-diabetes-mudam-a-avaliacao-odontologica"
+    ]
+  },
+  "/urgencia-odontologica": {
+    "tag": "Caso a caso",
+    "titulo": "O que fazer até o atendimento",
+    "blocos": [
+      {
+        "id": "pronto-socorro-ou-dentista",
+        "titulo": "Dor de dente: dentista ou pronto-socorro?",
+        "paragrafos": [
+          "Em geral, dor de dente é caso de dentista. Dificuldade para respirar, engolir ou abrir a boca, inchaço que cresce rápido no rosto ou no pescoço, febre alta com inchaço, desmaio, trauma na cabeça ou sangramento que não para pedem pronto-socorro ou o SAMU 192.",
+          "O SAMU 192 atende urgências com risco. Para situações sem risco, como a dor de dente, o Ministério da Saúde indica o posto de saúde ou a UPA. O pronto-socorro geral costuma ter estrutura limitada para tratar o dente em si. Na dúvida sobre a gravidade, ligue 192."
+        ],
+        "guia": "dor-de-dente-e-caso-de-pronto-socorro-ou-de-dentista"
+      },
+      {
+        "id": "inchaco-no-rosto",
+        "titulo": "Inchaço no rosto por causa de um dente",
+        "paragrafos": [
+          "Costuma indicar infecção, que pode se espalhar. Se cresce rápido, atinge o pescoço, vem com febre alta ou dificulta respirar, engolir ou abrir a boca, procure pronto-socorro agora. Se tiver dúvida sobre a gravidade, trate como grave.",
+          "Um inchaço pequeno e localizado, sem esses sinais, precisa de avaliação rápida. Enquanto isso, compressa fria por fora do rosto, nunca calor. Anote quando começou e como evoluiu. Antibiótico só com prescrição."
+        ]
+      },
+      {
+        "id": "abscesso",
+        "titulo": "Abscesso na gengiva",
+        "paragrafos": [
+          "É um acúmulo de pus, geralmente por infecção em um dente ou na gengiva, que pode aparecer como um caroço, com dor, inchaço e às vezes gosto ruim. Não fure nem esprema, e não se automedique.",
+          "Mesmo que o pus escoe e a dor passe, a causa continua ativa. O tratamento é definido depois do exame e, em geral, de uma radiografia. Antibiótico, quando indicado, não substitui a avaliação."
+        ]
+      },
+      {
+        "id": "dente-quebrado",
+        "titulo": "Dente quebrado",
+        "paragrafos": [
+          "Guarde o fragmento, se houver. Lave a boca com cuidado, sem esfregar, evite mastigar do lado afetado e alimentos duros, quentes ou gelados. Se houver inchaço, compressa fria por fora do rosto.",
+          "Uma borda áspera pode ferir a língua e a bochecha: evite mexer no local com a língua ou os dedos. Quanto mais cedo o dente for avaliado, maior a chance de um tratamento conservador, principalmente se ele já tinha restauração."
+        ]
+      },
+      {
+        "id": "restauracao-que-caiu",
+        "titulo": "Restauração, faceta ou coroa que caiu",
+        "paragrafos": [
+          "Costuma pedir avaliação em breve, mas não é emergência. Guarde a peça, evite mastigar do lado afetado, mantenha a região limpa com escovação suave e não use cola nem produtos caseiros para fixá-la.",
+          "A queda costuma ter causas como cárie por baixo, fratura do dente ou desgaste do material, e é a causa que define o tratamento. Havendo dor, dente quebrado ou sensibilidade forte, procure atendimento."
+        ]
+      }
+    ],
+    "fontes": ["https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/samu-192"],
+    "absorvidas": [
+      "dente-quebrado-o-que-fazer-antes-de-chegar-ao-dentista",
+      "inchaco-no-rosto-por-causa-de-um-dente-quando-e-grave",
+      "restauracao-que-caiu-e-urgencia",
+      "o-que-e-um-abscesso-na-gengiva-e-o-que-fazer"
+    ]
+  }
+}

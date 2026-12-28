@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import path from "path";
 import { fileURLToPath } from "url";
 
@@ -104,7 +105,15 @@ const nextConfig = {
       "perder-um-dente-afeta-o-osso-e-a-mastigacao",
       "quem-tem-gengivite-pode-colocar-implante",
     ].map((slug) => ({ source: `/duvidas/${slug}`, destination: "/duvidas", permanent: true }));
+    // Respostas juntadas a uma página de destino (src/content/fusoes.json): 301 para ela.
+    const fusoes = JSON.parse(
+      readFileSync(new URL("./src/content/fusoes.json", import.meta.url), "utf8"),
+    );
+    const fundidas = Object.entries(fusoes).flatMap(([destination, f]) =>
+      f.absorvidas.map((slug) => ({ source: `/duvidas/${slug}`, destination, permanent: true })),
+    );
     const duvidasRetiradas = [
+      ...fundidas,
       {
         source: "/duvidas/moro-em-outra-regiao-de-sao-paulo",
         destination: "/dentista-particular-sao-paulo",

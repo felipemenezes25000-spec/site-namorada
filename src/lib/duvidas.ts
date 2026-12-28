@@ -6,6 +6,7 @@
  */
 import publicadas from "@/content/duvidas-publicadas.json";
 import { TITULO_DA_FONTE } from "./fontes-titulos";
+import { DUVIDAS_FUNDIDAS } from "./fusoes";
 import { treatmentSlugs, treatments } from "./treatments";
 import { contentHash, isValidSlug, type DraftContent } from "./editorial";
 
@@ -112,12 +113,23 @@ export function validateDuvidas(raw: unknown): DuvidaPublicada[] {
   return raw as DuvidaPublicada[];
 }
 
-export const duvidas: readonly DuvidaPublicada[] = validateDuvidas(publicadas);
+/** Todas as do arquivo aprovado, conferidas (aprovação e hash). */
+export const duvidasAprovadas: readonly DuvidaPublicada[] = validateDuvidas(publicadas);
+
+/** As aprovadas que ainda têm página própria: as juntadas a um destino (fusoes.ts) saem daqui. */
+export const duvidas: readonly DuvidaPublicada[] = duvidasAprovadas.filter(
+  (d) => !DUVIDAS_FUNDIDAS.has(d.conteudo.slug),
+);
 
 /**
  * As dúvidas que o Google pode indexar. As demais continuam disponíveis nos endereços antigos, com
  * `noindex` e fora do sitemap: são respostas curtas publicadas de uma vez, a juntar às páginas de
  * tratamento (plano de 14/12/2026). Dúvida nova nasce fora do índice até entrar nesta lista.
+ *
+ * O segundo grupo voltou em 28/12/2026 por demanda medida no Search Console (13 a 26/12/2026): cada
+ * uma teve clique, ou 35 exibições ou mais com posição média até 12 na última semana. Juntas eram
+ * cerca de dois terços das exibições e dos cliques do site, inclusive nas respostas de IA do Google.
+ * Quem não passa nesse corte segue o plano das fusões.
  */
 const DUVIDAS_INDEXAVEIS: ReadonlySet<string> = new Set([
   "FAQ-118", // por que a gengiva sangra
@@ -128,6 +140,20 @@ const DUVIDAS_INDEXAVEIS: ReadonlySet<string> = new Set([
   "FAQ-257", // como conferir o registro no CRO
   "FAQ-305", // sensibilidade nos dentes
   "FAQ-306", // mau hálito
+  // Demanda medida em 13 a 26/12/2026 (exibições; cliques).
+  "FAQ-246", // dor de dente: pronto-socorro ou dentista (724; 6)
+  "FAQ-156", // rosto inchado depois da cirurgia do siso (539)
+  "FAQ-153", // o que a radiografia mostra sobre o siso (357; 1)
+  "FAQ-131", // mordida estranha depois da restauração (270; 2)
+  "FAQ-125", // restaurar ou extrair (152; 1)
+  "FAQ-181", // dormência depois de remover dente incluso (126; 1)
+  "FAQ-147", // trocar restaurações depois de clarear (115)
+  "FAQ-196", // contar ao dentista que fuma ou bebe (51)
+  "FAQ-178", // tomografia de dente incluso (44)
+  "FAQ-145", // dentes que escurecem com a idade (42)
+  "FAQ-222", // vergonha do estado dos dentes (38)
+  "FAQ-219", // medo de agulha e anestesia (36)
+  "FAQ-231", // ânsia de vômito no dentista (24; 2)
 ]);
 
 export function duvidaIndexavel(d: DuvidaPublicada): boolean {
@@ -235,14 +261,15 @@ export function linksDuvidas(
       ? d.tratamento === filtro.tratamento && d.cluster === "tratamento"
       : (filtro.clusters ?? []).includes(d.cluster ?? "");
   const grupo = duvidas.find(doGrupo);
-  if (!grupo) return undefined;
   const { tratamento } = filtro;
   const lista = duvidas
     .filter((d) => duvidaIndexavel(d) && (tratamento ? sobreTratamento(d, tratamento) : doGrupo(d)))
     .sort((a, b) => Number(b.tratamento === tratamento) - Number(a.tratamento === tratamento));
+  // Tratamento com todas as respostas próprias já juntadas à página: resta o guia de outro grupo.
+  if (!grupo && !lista.length) return undefined;
   return {
     titulo,
     itens: lista.slice(0, n).map((d) => ({ pergunta: d.conteudo.pergunta, slug: d.conteudo.slug })),
-    verTodas: `${DUVIDAS_PATH}#${grupoId(grupoDe(grupo))}`,
+    verTodas: grupo ? `${DUVIDAS_PATH}#${grupoId(grupoDe(grupo))}` : DUVIDAS_PATH,
   };
 }

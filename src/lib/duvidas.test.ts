@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   destinoLabel,
-  duvidas,
+  duvidasAprovadas,
   fontesPublicas,
   validateDuvidas,
   type DuvidaPublicada,
@@ -37,20 +37,20 @@ function entrada(over: Partial<DuvidaPublicada> = {}): DuvidaPublicada {
 
 describe("duvidas-publicadas.json", () => {
   it("o arquivo do repositório é válido (142 páginas; FAQ-318, FAQ-119, FAQ-161 e implante fora do ar)", () => {
-    expect(duvidas).toHaveLength(142);
+    expect(duvidasAprovadas).toHaveLength(142);
     const fora = [
       "FAQ-318",
       "FAQ-119",
       "FAQ-161",
       ...Array.from({ length: 8 }, (_, i) => `FAQ-${165 + i}`),
     ];
-    expect(duvidas.some((d) => fora.includes(d.id))).toBe(false);
-    expect(duvidas.some((d) => d.tratamento === "implante")).toBe(false);
+    expect(duvidasAprovadas.some((d) => fora.includes(d.id))).toBe(false);
+    expect(duvidasAprovadas.some((d) => d.tratamento === "implante")).toBe(false);
     // a Dra. Ana não faz implantes: nenhuma resposta publicada fala de implante
-    expect(duvidas.some((d) => /implant/i.test(JSON.stringify(d.conteudo)))).toBe(false);
-    expect(duvidas.some((d) => d.conteudo.destino_url.startsWith("/tratamentos/implante"))).toBe(
-      false,
-    );
+    expect(duvidasAprovadas.some((d) => /implant/i.test(JSON.stringify(d.conteudo)))).toBe(false);
+    expect(
+      duvidasAprovadas.some((d) => d.conteudo.destino_url.startsWith("/tratamentos/implante")),
+    ).toBe(false);
   });
 
   it("aceita entrada aprovada e íntegra", () => {
@@ -118,7 +118,7 @@ describe("fontes das dúvidas (aprovadas em 13/12/2026)", () => {
   });
 
   it("nenhuma resposta publicada ficou com a fonte pendente quando há fonte aprovada", async () => {
-    const { duvidas: lista } = await import("./duvidas");
+    const { duvidasAprovadas: lista } = await import("./duvidas");
     const comFonte = lista.filter((d) => /https:\/\//.test(d.conteudo.fontes));
     expect(comFonte.length).toBe(34 + 63);
     // 63 com fontes aprovadas + FAQ-196 sem a menção a implante (FAQ-274 está nas 63 e foi a v3),

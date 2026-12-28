@@ -80,7 +80,6 @@ describe("respostas curtas incorporadas aos tratamentos", () => {
     }
     expect(incorporadas).toEqual(
       new Set([
-        "FAQ-093",
         "FAQ-103",
         "FAQ-107",
         "FAQ-138",
@@ -94,9 +93,9 @@ describe("respostas curtas incorporadas aos tratamentos", () => {
   });
 
   it("não repete uma pergunta já incluída no catálogo", () => {
-    const d = duvidas.find((guia) => guia.id === "FAQ-093")!;
+    const d = duvidas.find((guia) => guia.id === "FAQ-138")!;
     const existente = { q: d.conteudo.pergunta, a: d.conteudo.resposta_direta };
-    const lista = faqsDoTratamento("avaliacao-odontologica", [existente]);
+    const lista = faqsDoTratamento("clareamento-dental", [existente]);
     expect(lista.filter((f) => f.q === existente.q)).toEqual([existente]);
   });
 });

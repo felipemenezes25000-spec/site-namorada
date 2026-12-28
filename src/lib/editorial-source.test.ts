@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { faqRowToSeed, loadFaqSeeds } from "./editorial-source";
 import { parseCsv, toCsv } from "./csv";
-import { duvidas } from "./duvidas";
+import { duvidasAprovadas } from "./duvidas";
 
 const linha = {
   faq_id: "FAQ-007",
@@ -110,8 +110,8 @@ describe("linha de FAQ para rascunho", () => {
   it("cada página publicada tem o mesmo texto (hash) do rascunho que entra na central", async () => {
     const { seeds } = await loadFaqSeeds();
     const porId = new Map(seeds.map((x) => [x.item.external_id, x]));
-    expect(duvidas.length).toBe(142);
-    for (const d of duvidas) {
+    expect(duvidasAprovadas.length).toBe(142);
+    for (const d of duvidasAprovadas) {
       const seed = porId.get(d.id);
       expect(seed?.item.status).toBe("PUBLISHED");
       expect(seed?.content_hash).toBe(d.hash);
