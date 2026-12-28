@@ -24,7 +24,10 @@ export const TERMS_VERSION = "2026-11-12";
 export const CONTENT_UPDATED = "2026-12-13";
 // Datas editoriais específicas. As revisões clínicas dos guias mantêm as datas de aprovação.
 export const PRIMEIRA_CONSULTA_UPDATED = "2026-12-14";
+/** Urgência e avaliação receberam as respostas juntadas (src/content/fusoes.json). */
+export const URGENCIA_UPDATED = "2026-12-28";
 export function atualizacaoTratamento(slug: string) {
+  if (slug === "avaliacao-odontologica") return "2026-12-28";
   return slug === "cirurgia-oral" ? CONTENT_UPDATED : "2026-12-15";
 }
 

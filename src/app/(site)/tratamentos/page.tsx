@@ -35,7 +35,7 @@ export default function TratamentosPage() {
         <div>
           <span className="tag">Tratamentos</span>
           <h1>
-            Cuidados para o seu <em>sorriso.</em>
+            Tratamentos <em>odontológicos</em> na {locale.bairro}
           </h1>
           <p>
             Conheça os procedimentos, o que acontece em cada etapa e quais perguntas levar à

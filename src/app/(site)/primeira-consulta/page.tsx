@@ -90,7 +90,7 @@ export default function PrimeiraConsultaPage() {
         <div>
           <span className="tag">Primeira consulta</span>
           <h1>
-            Sua primeira <em>consulta.</em>
+            Sua primeira consulta no <em>dentista.</em>
           </h1>
           <p>
             Reserve de 30 a 45 minutos para conversar, fazer o exame e entender as prioridades. Você

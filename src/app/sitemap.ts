@@ -7,6 +7,7 @@ import {
   PRIMEIRA_CONSULTA_UPDATED,
   PRIVACY_POLICY_VERSION,
   TERMS_VERSION,
+  URGENCIA_UPDATED,
   atualizacaoTratamento,
 } from "@/lib/content";
 import { DUVIDAS_PATH, duvidaIndexavel, duvidaRevisadaEm, duvidas } from "@/lib/duvidas";
@@ -33,7 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ].map((path) => ({ url: absoluteUrl(path) }));
 
   const comData: MetadataRoute.Sitemap = [
-    { url: absoluteUrl("/urgencia-odontologica"), lastModified: conteudo },
+    { url: absoluteUrl("/urgencia-odontologica"), lastModified: new Date(URGENCIA_UPDATED) },
     { url: absoluteUrl("/primeira-consulta"), lastModified: new Date(PRIMEIRA_CONSULTA_UPDATED) },
     { url: absoluteUrl("/medo-de-dentista"), lastModified: conteudo },
     { url: absoluteUrl("/valores"), lastModified: conteudo },

@@ -15,6 +15,7 @@ import {
   medicalWebPageSchema,
 } from "@/lib/seo";
 import { comFaqsAprovadas } from "@/lib/faqs-aprovadas";
+import { URGENCIA_UPDATED } from "@/lib/content";
 import { linksDuvidas } from "@/lib/duvidas";
 import { Experience } from "@/components/experience/page";
 import { AuthorshipLine } from "@/components/ui/authorship-line";
@@ -61,6 +62,7 @@ export default function UrgenciaOdontologicaPage() {
             path: PATH,
             name: TITLE,
             description: `Orientação e atendimento de urgência odontológica com a Dra. Ana Beatriz, na ${localeTexto("bairroRegiaoCidade")}.`,
+            updatedAt: URGENCIA_UPDATED,
           }),
           faqSchema(exclusiveFaqs(todasFaqs)),
           breadcrumbSchema([
@@ -73,7 +75,7 @@ export default function UrgenciaOdontologicaPage() {
         <div>
           <span className="tag">Atendimento conforme a agenda</span>
           <h1>
-            Urgência <em>odontológica.</em>
+            Urgência <em>odontológica</em> na {locale.regiao}
           </h1>
           <p>
             Para verificar um encaixe, ligue ou envie uma mensagem. O consultório não oferece
@@ -86,6 +88,19 @@ export default function UrgenciaOdontologicaPage() {
               febre alta com inchaço, desmaio, trauma na cabeça ou sangramento intenso que não para,
               procure um pronto-socorro agora ou <a href="tel:192">ligue para o SAMU 192</a>. Não
               espere resposta pelo WhatsApp.
+            </p>
+            {/* Fonte: lista da Secretaria Municipal da Saúde (14/05/2026), conferida em 28/12/2026. */}
+            <p>
+              À noite, no fim de semana e em feriados, o PS Municipal Freguesia do Ó (21 de Junho),
+              na Av. João Paulo I, 421, atende urgência odontológica 24 horas, segundo a{" "}
+              <a
+                href="https://prefeitura.sp.gov.br/web/saude/w/veja-como-buscar-atendimento-para-urg%C3%AAncias-odontol%C3%B3gicas-10"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                lista da Prefeitura de São Paulo
+              </a>
+              . Confira a lista antes de sair.
             </p>
           </div>
           <div className="actions">
@@ -187,7 +202,7 @@ export default function UrgenciaOdontologicaPage() {
       />
       <VisitFAQ items={todasFaqs} />
       <div className="wrap pt-8">
-        <AuthorshipLine />
+        <AuthorshipLine updatedAt={URGENCIA_UPDATED} />
       </div>
       <Invite message={waContextForPath(PATH).message} />
     </Experience>
