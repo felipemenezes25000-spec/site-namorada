@@ -121,20 +121,19 @@ describe("fontes das dúvidas (aprovadas em 13/12/2026)", () => {
     const { duvidasAprovadas: lista } = await import("./duvidas");
     const comFonte = lista.filter((d) => /https:\/\//.test(d.conteudo.fontes));
     expect(comFonte.length).toBe(34 + 63);
-    // 63 com fontes aprovadas + FAQ-196 sem a menção a implante (FAQ-274 está nas 63 e foi a v3),
-    // menos as corrigidas de novo em 14/12.
-    const aplicadas = lista.filter(
-      (d) => d.versao >= 2 && d.revisao_editorial.data === "2026-12-13",
-    );
-    expect(aplicadas).toHaveLength(57);
-    for (const d of aplicadas) {
+    for (const d of comFonte) {
       expect(d.conteudo.fontes).not.toContain("Externa: fonte a definir na revisão");
     }
-    // 14/12: fatos confirmados pela Dra. Ana e notas de revisão retiradas
-    expect(lista.filter((d) => d.revisao_editorial.data === "2026-12-14")).toHaveLength(25);
+    // Lotes com versão nova: fontes aprovadas (13/12), fatos confirmados e notas retiradas (14/12) e
+    // voz direta (28/12), que manteve as fontes e os fatos dos lotes anteriores.
+    const lote = (data: string) =>
+      lista.filter((d) => d.versao >= 2 && d.revisao_editorial.data === data);
+    expect(lote("2026-12-13")).toHaveLength(15);
+    expect(lote("2026-12-14")).toHaveLength(6);
+    expect(lote("2026-12-28")).toHaveLength(99);
     const publicado = JSON.stringify(lista.map((d) => d.conteudo.resposta_completa));
     expect(publicado).not.toMatch(
-      /em validação|a confirmar\.|na revisão|revisão jurídica|comprovação documental|esta resposta será|dependem? de confirmação|em confirmação com/i,
+      /em validação|a confirmar\.|na revisão|revisão jurídica|comprovação documental|esta resposta será|dependem? de confirmação|em confirmação com|o site (da Dra|não|diz|cita|informa)|no site da Dra/i,
     );
     // a norma revogada (Portaria SVS/MS 453/1998) não é citada
     expect(lista.some((d) => /Portaria-SVS-MS|portaria-453/i.test(d.conteudo.fontes))).toBe(false);

@@ -81,3 +81,10 @@ A Dra. Ana aprovou a lista `fontes_sugeridas_2026-12-13.md` (informado pela equi
 - **13 guias voltaram ao índice do Google** (de 8 para 21). Regra: receberam clique, ou pelo menos 35 exibições entre 13 e 26/12 com posição média até 12 na última semana. A lista está em `DUVIDAS_INDEXAVEIS` (`src/lib/duvidas.ts`).
 - **7 notas internas** saíram do ar (FAQ-002, 021, 142, 155, 162, 183 e 212): frases como "ainda depende de confirmação da Dra. Ana". Completa o pedido de 14/12/2026, sem acrescentar informação. A idade mínima e a duração da consulta já estavam confirmadas desde essa data. Os testes passam a recusar essas notas.
 - **Urgência:** entrou o PS Municipal Freguesia do Ó (24 horas), com link da lista da Secretaria Municipal da Saúde.
+
+## Aprovação de 28/12/2026: voz direta em 147 respostas
+
+- 147 respostas falavam do consultório em terceira pessoa ("o site da Dra. Ana diz…", "o site não informa"). Passaram a dizer a mesma coisa em voz direta. **Nenhum fato clínico novo.**
+- A folha com as frases, antes e depois, foi entregue ao Felipe em 28/12/2026. A aprovação foi **informada por ele na conversa do mesmo dia**: "Tá tudo aprovado, pode aplicar".
+- Cada linha do CSV ganhou versão nova, a data de 28/12/2026 e a origem da aprovação.
+- As perguntas da mesma folha (acompanhante, flúor, sedação, recibo, horário de atendimento e outras) seguem sem resposta. Onde o fato não está confirmado, o texto convida a perguntar ao consultório.
