@@ -133,7 +133,7 @@ describe("fontes das dúvidas (aprovadas em 13/12/2026)", () => {
     expect(lote("2026-12-28")).toHaveLength(99);
     const publicado = JSON.stringify(lista.map((d) => d.conteudo.resposta_completa));
     expect(publicado).not.toMatch(
-      /em validação|a confirmar\.|na revisão|revisão jurídica|comprovação documental|esta resposta será|dependem? de confirmação|em confirmação com|o site (da Dra|não|diz|cita|informa)|no site da Dra/i,
+      /em validação|a confirmar\.|na revisão|revisão jurídica|comprovação documental|esta resposta será|dependem? de confirmação|em confirmação com|ainda não divulg|o site (da Dra|não|diz|cita|informa)|no site da Dra/i,
     );
     // a norma revogada (Portaria SVS/MS 453/1998) não é citada
     expect(lista.some((d) => /Portaria-SVS-MS|portaria-453/i.test(d.conteudo.fontes))).toBe(false);

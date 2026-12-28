@@ -77,7 +77,7 @@ A Dra. Ana aprovou a lista `fontes_sugeridas_2026-12-13.md` (informado pela equi
 
 ## 28/12/2026: respostas juntadas, guias de volta ao índice e notas internas que sobraram
 
-- **12 respostas aprovadas** passaram a morar em `/tratamentos/avaliacao-odontologica` (8) e `/urgencia-odontologica` (4), com redirecionamento permanente dos endereços antigos (`src/content/fusoes.json`). A equipe informou em 28/12/2026 que a leitura foi feita. O texto é o que já estava aprovado, sem afirmação nova.
+- **12 respostas aprovadas** passaram a morar em `/tratamentos/avaliacao-odontologica` (8) e `/urgencia-odontologica` (4), com redirecionamento permanente dos endereços antigos (`src/content/fusoes.json`). A equipe informou em 28/12/2026 que a leitura foi feita. O texto é uma versão condensada das respostas aprovadas, sem fato clínico novo. Na conferência final, os avisos de pronto-socorro das respostas originais (abscesso, dente quebrado e restauração que caiu) voltaram aos blocos.
 - **13 guias voltaram ao índice do Google** (de 8 para 21). Regra: receberam clique, ou pelo menos 35 exibições entre 13 e 26/12 com posição média até 12 na última semana. A lista está em `DUVIDAS_INDEXAVEIS` (`src/lib/duvidas.ts`).
 - **7 notas internas** saíram do ar (FAQ-002, 021, 142, 155, 162, 183 e 212): frases como "ainda depende de confirmação da Dra. Ana". Completa o pedido de 14/12/2026, sem acrescentar informação. A idade mínima e a duração da consulta já estavam confirmadas desde essa data. Os testes passam a recusar essas notas.
 - **Urgência:** entrou o PS Municipal Freguesia do Ó (24 horas), com link da lista da Secretaria Municipal da Saúde.
@@ -87,4 +87,5 @@ A Dra. Ana aprovou a lista `fontes_sugeridas_2026-12-13.md` (informado pela equi
 - 147 respostas falavam do consultório em terceira pessoa ("o site da Dra. Ana diz…", "o site não informa"). Passaram a dizer a mesma coisa em voz direta. **Nenhum fato clínico novo.**
 - A folha com as frases, antes e depois, foi entregue ao Felipe em 28/12/2026. A aprovação foi **informada por ele na conversa do mesmo dia**: "Tá tudo aprovado, pode aplicar".
 - Cada linha do CSV ganhou versão nova, a data de 28/12/2026 e a origem da aprovação.
+- Duas frases mudaram depois da folha, para não dizer mais do que o consultório confirmou: FAQ-233 (a anestesia local é usada quando o procedimento pede, e não em todo atendimento) e FAQ-219 (saiu a nota "ainda não divulgou sedação").
 - As perguntas da mesma folha (acompanhante, flúor, sedação, recibo, horário de atendimento e outras) seguem sem resposta. Onde o fato não está confirmado, o texto convida a perguntar ao consultório.

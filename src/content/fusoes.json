@@ -100,7 +100,8 @@
         "id": "abscesso",
         "titulo": "Abscesso na gengiva",
         "paragrafos": [
-          "É um acúmulo de pus, geralmente por infecção em um dente ou na gengiva, que pode aparecer como um caroço, com dor, inchaço e às vezes gosto ruim. Não fure nem esprema, e não se automedique.",
+          "É um acúmulo de pus, geralmente por infecção em um dente ou na gengiva, que pode aparecer como um caroço, com dor, inchaço e às vezes gosto ruim. Precisa de avaliação rápida. Não fure nem esprema, e não se automedique.",
+          "Dificuldade para respirar ou engolir, inchaço que cresce rápido no rosto ou no pescoço ou febre alta com inchaço pedem pronto-socorro ou o SAMU 192, sem esperar.",
           "Mesmo que o pus escoe e a dor passe, a causa continua ativa. O tratamento é definido depois do exame e, em geral, de uma radiografia. Antibiótico, quando indicado, não substitui a avaliação."
         ]
       },
@@ -108,7 +109,8 @@
         "id": "dente-quebrado",
         "titulo": "Dente quebrado",
         "paragrafos": [
-          "Guarde o fragmento, se houver. Lave a boca com cuidado, sem esfregar, evite mastigar do lado afetado e alimentos duros, quentes ou gelados. Se houver inchaço, compressa fria por fora do rosto.",
+          "Se houver sangramento que não para, dificuldade para respirar ou trauma na cabeça, vá ao pronto-socorro ou ligue 192.",
+          "Nos outros casos, guarde o fragmento, se houver. Lave a boca com cuidado, sem esfregar, evite mastigar do lado afetado e alimentos duros, quentes ou gelados. Se houver inchaço, compressa fria por fora do rosto.",
           "Uma borda áspera pode ferir a língua e a bochecha: evite mexer no local com a língua ou os dedos. Quanto mais cedo o dente for avaliado, maior a chance de um tratamento conservador, principalmente se ele já tinha restauração."
         ]
       },
@@ -117,7 +119,7 @@
         "titulo": "Restauração, faceta ou coroa que caiu",
         "paragrafos": [
           "Costuma pedir avaliação em breve, mas não é emergência. Guarde a peça, evite mastigar do lado afetado, mantenha a região limpa com escovação suave e não use cola nem produtos caseiros para fixá-la.",
-          "A queda costuma ter causas como cárie por baixo, fratura do dente ou desgaste do material, e é a causa que define o tratamento. Havendo dor, dente quebrado ou sensibilidade forte, procure atendimento."
+          "A queda costuma ter causas como cárie por baixo, fratura do dente ou desgaste do material, e é a causa que define o tratamento. Havendo dor, dente quebrado ou sensibilidade forte, procure atendimento. Dificuldade para respirar ou engolir, inchaço que cresce rápido ou trauma com sangramento exigem pronto-socorro ou o SAMU 192."
         ]
       }
     ],

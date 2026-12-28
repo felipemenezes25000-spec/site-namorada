@@ -30,7 +30,7 @@ describe("respostas aprovadas nas páginas", () => {
   it("nenhuma resposta leva nota interna de revisão ao paciente", async () => {
     const { default: lista } = await import("../content/faqs-aprovadas.json");
     expect(JSON.stringify(lista.map((f) => f.conteudo.resposta_completa))).not.toMatch(
-      /em validação|a confirmar\.|dependem? de confirmação|em confirmação com|o site (da Dra|não|diz|cita|informa)|no site da Dra/i,
+      /em validação|a confirmar\.|dependem? de confirmação|em confirmação com|ainda não divulg|o site (da Dra|não|diz|cita|informa)|no site da Dra/i,
     );
   });
 

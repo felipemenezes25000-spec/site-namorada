@@ -1167,7 +1167,7 @@
   },
   {
     "id": "FAQ-233",
-    "hash": "7af6b0a82e3de9f180ee63b967bad65508e2449f72237f41a94b2d57962f3a21",
+    "hash": "8e6e6f7da8421e44feb3dfc3362cbdcaa99523af7f6738266162b392bfb4064f",
     "cluster": "medo",
     "requer_revisao_clinica": true,
     "revisao_clinica": {
@@ -1182,8 +1182,8 @@
     },
     "conteudo": {
       "pergunta": "O consultório oferece sedação para quem tem muito medo?",
-      "resposta_direta": "O atendimento é feito com anestesia local, pausas combinadas e acolhimento. Se a sedação é importante para você, pergunte pelo WhatsApp antes de agendar.",
-      "resposta_completa": "O atendimento é feito com anestesia local, pausas combinadas e acolhimento. Se a sedação é importante para você, pergunte pelo WhatsApp antes de agendar.\n\nSe a sedação for importante para você, procure um profissional que a ofereça e que tenha habilitação para isso, e pergunte como funciona. Para quem tem medo intenso, outras estratégias, como pausas e conversa, também ajudam.",
+      "resposta_direta": "O atendimento tem acolhimento e pausas combinadas, e a anestesia local é usada quando o procedimento pede. Sobre sedação, pergunte pelo WhatsApp antes de agendar.",
+      "resposta_completa": "O atendimento tem acolhimento e pausas combinadas, e a anestesia local é usada quando o procedimento pede. Sobre sedação, pergunte pelo WhatsApp antes de agendar.\n\nSe a sedação for importante para você, procure um profissional que a ofereça e que tenha habilitação para isso, e pergunte como funciona. Para quem tem medo intenso, outras estratégias, como pausas e conversa, também ajudam.",
       "title_seo": "",
       "meta_description": "",
       "slug": "",
